@@ -28,15 +28,25 @@ h1 mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 88%/
 .show img{display:block;width:100%;height:auto;border-radius:20px 20px 0 0;margin-bottom:-8%}
 ul{list-style:none;padding:96px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:56px 24px}
 li{display:flex;flex-direction:column;align-items:center;gap:16px}
+li p{font-size:1rem;line-height:1.5rem;color:var(--soft);font-weight:400;max-width:16em;margin-top:-4px;text-wrap:balance}
+.title{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.03em;max-width:none;margin-bottom:40px}
+.film{padding-bottom:96px}
+.film video{display:block;width:100%;height:auto;border-radius:32px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.all{padding-bottom:96px}
+.group{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start;text-align:left;padding:32px 0;border-top:1px solid var(--line)}
+.group h3{display:flex;align-items:center;gap:12px;font-size:1.25rem;line-height:1.75rem;font-weight:700;letter-spacing:-.3px}
+.group h3 svg{width:28px;height:28px;stroke-width:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.9375rem;line-height:1.25rem;font-weight:600;padding:10px 16px;border-radius:999px;background:var(--tint)}
 li svg{width:56px;height:56px;stroke-width:1.5}
 h2{font-size:1.5rem;line-height:1.75rem;font-weight:700;letter-spacing:-.4px;text-wrap:balance;max-width:11em}
 footer{text-align:center;padding:72px 24px 0;overflow:hidden}
 footer p{font-size:.875rem;line-height:1.25rem;color:var(--soft);font-weight:400}
 footer p a{color:var(--text);font-weight:500}
 .word{margin-top:40px;height:.72em;font-size:min(34vw,28rem);line-height:.9;font-weight:800;letter-spacing:-.05em;color:transparent;background:linear-gradient(var(--line),transparent 78%);-webkit-background-clip:text;background-clip:text;user-select:none}
-@media (max-width:860px){ul{grid-template-columns:repeat(2,1fr);padding:72px 0}.show{padding:32px 32px 0;border-radius:32px}}
-@media (max-width:560px){header{padding:12px 16px}.brand small,header .dl{display:none}main{padding:0 16px}h1{padding:48px 0 32px}.show{margin-top:48px;padding:20px 0 0 20px;border-radius:24px}.show img{width:190%;max-width:none;border-radius:12px 0 0 0;margin-bottom:0}h2{font-size:1.125rem;line-height:1.5rem}li svg{width:44px;height:44px}ul{gap:40px 16px}}
+@media (max-width:860px){ul{grid-template-columns:repeat(2,1fr);padding:72px 0}.group{grid-template-columns:1fr;gap:16px}.film video{border-radius:24px}.show{padding:32px 32px 0;border-radius:32px}}
+@media (max-width:560px){li p{font-size:.875rem;line-height:1.25rem}.film video{border-radius:16px}.chips span{font-size:.875rem;padding:8px 12px}header{padding:12px 16px}.brand small,header .dl{display:none}main{padding:0 16px}h1{padding:48px 0 32px}.show{margin-top:48px;padding:20px 0 0 20px;border-radius:24px}.show img{width:190%;max-width:none;border-radius:12px 0 0 0;margin-bottom:0}h2{font-size:1.125rem;line-height:1.5rem}li svg{width:44px;height:44px}ul{gap:40px 16px}}
 @media (prefers-reduced-motion:no-preference){
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 h1,.cta,.show{animation:up .6s cubic-bezier(.34,1.32,.64,1) backwards}.hero .cta{animation-delay:70ms}.show{animation-delay:140ms}
-@supports (animation-timeline:view()){li{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
+@supports (animation-timeline:view()){li,.group,.film video{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}

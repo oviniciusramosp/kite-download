@@ -1,0 +1,6 @@
+{
+  "name": "kite-filme",
+  "private": true,
+  "description": "Filme de apresentação do Kite: animação HTML renderizada quadro a quadro",
+  "dependencies": { "@tabler/icons": "^3" }
+}
