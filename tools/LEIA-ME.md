@@ -9,6 +9,8 @@ cd tools/filme && npm install
 python3 tools/site.py
 ```
 
+O Kite que aparece dentro do MacBook não é imagem: o `demo.js` desenha o app com os textos e ícones que o `site.py` põe no JSON da página (`DEMO`, `TOUR`) e toca uma cena por recurso, só enquanto o MacBook está à vista. Para mudar uma cena, mexa na função dela em `SCENES` e no tempo em `DURS`. Os cartões numerados (`MORE`) são animações só de CSS, no fim do `style.css`. Com "Reduzir movimento" ligado no sistema, o cursor some e nada se desloca.
+
 A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
 
 ## Filme
