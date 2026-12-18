@@ -116,12 +116,13 @@ h1 mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 88%/
 .lt{border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:16px 16px 32px;overflow:hidden}
 .lt h3{margin:24px 16px 0;font-size:1.375rem;line-height:1.75rem;font-weight:700;letter-spacing:-.3px}
 .lt p{margin:8px 16px 0;color:var(--soft);font-weight:400}
-.glass{height:260px;border-radius:18px;display:grid;place-items:center;perspective:700px;background:radial-gradient(60% 60% at 50% 55%,#173a74,#0b1424 70%);overflow:hidden}
+.glass{--g1:#dcebff;--g2:#f5f9ff;--gl:rgb(40 100 200/.14);--gb:rgb(40 90 180/.35);--gt:#1f5fc4;--gs:rgb(59 134 240/.45);height:260px;border-radius:18px;display:grid;place-items:center;perspective:700px;background:radial-gradient(60% 60% at 50% 55%,var(--g1),var(--g2) 70%);overflow:hidden;transition:background .4s var(--ease)}
+@media (prefers-color-scheme:dark){.glass{--g1:#10264d;--g2:#000;--gl:rgb(120 170 255/.16);--gb:rgb(40 80 160/.5);--gt:#eaf3ff;--gs:rgb(110 170 255/.9)}}
 .spin{position:relative;width:132px;height:132px;transform-style:preserve-3d;animation:spin 9s linear infinite}
 .lt:nth-child(2) .spin{animation-delay:-3s}.lt:nth-child(3) .spin{animation-delay:-6s}
-.spin svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;transform:translateZ(calc((var(--i) - 6.5) * 1.1px));stroke:rgb(120 170 255/.16)}
-.spin svg:first-child{stroke:rgb(40 80 160/.5)}
-.spin svg:last-child{stroke:#eaf3ff;filter:drop-shadow(0 0 6px rgb(110 170 255/.9));animation:pulse 3s ease-in-out infinite}
+.spin svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;transform:translateZ(calc((var(--i) - 6.5) * 1.1px));stroke:var(--gl)}
+.spin svg:first-child{stroke:var(--gb)}
+.spin svg:last-child{stroke:var(--gt);filter:drop-shadow(0 0 6px var(--gs));animation:pulse 3s ease-in-out infinite}
 @keyframes spin{from{transform:rotateX(12deg) rotateY(0)}to{transform:rotateX(12deg) rotateY(360deg)}}
 @keyframes pulse{50%{stroke:#5aa0ff;filter:drop-shadow(0 0 14px rgb(59 134 240/1))}}
 
