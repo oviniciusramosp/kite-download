@@ -128,142 +128,63 @@
   track.addEventListener('scroll', ends, { passive: true });
   ends();
 
-  const cards = [...track.querySelectorAll('.card')];
-  const fitStage = c => {
-    const st = c.querySelector('.st');
-    st.style.setProperty('--s', Math.min(1, (c.querySelector('.stage').clientWidth - 32) / st.offsetWidth));
-  };
-  const ro = new ResizeObserver(es => es.forEach(e => fitStage(e.target.closest('.card'))));
-  cards.forEach(c => ro.observe(c.querySelector('.stage')));
+})();
 
-  const M = window.Motion;
-  const SPRING = { type: 'spring', bounce: 0.28, duration: 0.6 };
-  const EASE = { duration: 0.45, ease: [0.22, 1, 0.36, 1] };
-  const anim = (el, kf, o = EASE) => (RM.matches ? M.animate(el, kf, { duration: 0 }) : M.animate(el, kf, o)).finished;
-  const set = (el, kf) => M.animate(el, kf, { duration: 0 });
-
-  // Cursor do Mac: vai até o ponto e clica, com um halo azul.
-  async function cursorTo(c, w, x, y) {
-    const cur = c.querySelector('.cur');
-    await anim(cur, { opacity: 1, x, y }, { duration: RM.matches ? 0 : 0.7, ease: [0.45, 0, 0.25, 1] });
+// O MacBook fica preso na tela: começa embaixo do texto e cresce com a rolagem até ocupar a tela, sempre no centro.
+(() => {
+  const tour = document.querySelector('.tour'), pin = tour && tour.querySelector('.pin');
+  if (!pin) return;
+  const mac = pin.querySelector('.mac'), intro = pin.querySelector('.intro'), dock = pin.querySelector('.dock');
+  const head = document.querySelector('header');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const A = 2840 / 1893;
+  let g = {};
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  function measure() {
+    const vw = document.documentElement.clientWidth, vh = pin.clientHeight, hh = head.offsetHeight;
+    pin.style.setProperty('--head', hh + 'px');
+    document.documentElement.style.setProperty('--hh', hh + 'px');
+    const db = dock.offsetHeight + 24;
+    // Cheio: a tela do MacBook (80% da altura dele) ocupa o espaço entre o topo e o seletor.
+    const W1 = Math.min(vw * 1.25, ((vh - hh - db) / 0.8) * A);
+    const top0 = intro.offsetTop + intro.offsetHeight + 12, bot0 = vh - db;
+    const W0 = Math.min(W1, Math.max(160, bot0 - top0) * A, vw + 32);
+    g = { W1, s0: W0 / W1, y0: top0 + W0 / A / 2, y1: Math.max(hh + (vh - hh - db) / 2, bot0 - W1 / A / 2), vh, hh };
+    mac.style.setProperty('--mw', W1 + 'px');
+    update();
   }
-  async function press(c, w) {
-    const cur = c.querySelector('.cur');
-    const st = c.querySelector('.st');
-    const { x, y } = { x: +cur.dataset.x || 0, y: +cur.dataset.y || 0 };
-    const h = document.createElement('i');
-    h.className = 'halo';
-    const m = new DOMMatrixReadOnly(getComputedStyle(cur).transform);
-    h.style.left = m.m41 + 'px'; h.style.top = m.m42 + 'px';
-    st.appendChild(h);
-    anim(h, { scale: [0.2, 1.4], opacity: [1, 0] }, { duration: 0.5 }).then(() => h.remove());
-    await anim(cur, { scale: [1, 0.82, 1] }, { duration: 0.25 });
+  function update() {
+    const r = tour.getBoundingClientRect();
+    const travel = tour.offsetHeight - g.vh;
+    const raw = Math.min(1, Math.max(0, -r.top / (travel * 0.7)));
+    const p = RM.matches ? 0 : ease(raw);
+    mac.style.setProperty('--s', g.s0 + (1 - g.s0) * p);
+    mac.style.setProperty('--y', (g.y0 + (g.y1 - g.y0) * p) + 'px');
+    intro.style.opacity = Math.max(0, 1 - raw * 4);
+    intro.style.transform = RM.matches ? '' : `translateY(${-raw * 80}px)`;
+    intro.style.visibility = raw > 0.3 ? 'hidden' : '';
   }
-  const hideCursor = c => anim(c.querySelector('.cur'), { opacity: 0 }, { duration: 0.3 });
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', measure);
+  RM.addEventListener('change', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+})();
 
-  const SCENES = {
-    async opcoes(c, w) {
-      const pop = c.querySelector('.pop'), on = c.querySelector('.chave');
-      set(pop, { opacity: 0, scale: 0.92, y: -6 }); set(on, { opacity: 0 });
-      set(c.querySelector('.cur'), { x: 300, y: 330, opacity: 0 });
-      await w(500);
-      await cursorTo(c, w, 42, 26); await press(c, w);
-      await anim(pop, { opacity: 1, scale: 1, y: 0 }, SPRING);
-      await w(400);
-      await cursorTo(c, w, 306, 192); await press(c, w);
-      await anim(on, { opacity: 1 }, { duration: 0.25 });
-      await w(1400);
-      hideCursor(c);
-      await anim(pop, { opacity: 0, scale: 0.96 }, { duration: 0.25 });
-      await w(700);
-    },
-    async player(c, w) {
-      const pop = c.querySelector('.pop');
-      set(pop, { opacity: 0, scale: 0.3 });
-      set(c.querySelector('.cur'), { x: 140, y: 300, opacity: 0 });
-      await w(500);
-      await cursorTo(c, w, 262, 26); await press(c, w);
-      await anim(pop, { opacity: 1, scale: 1 }, { type: 'spring', bounce: 0.3, duration: 0.7 });
-      await cursorTo(c, w, 262, 160);
-      await w(1800);
-      hideCursor(c);
-      await anim(pop, { opacity: 0, scale: 0.3 }, { duration: 0.35, ease: [0.4, 0, 0.2, 1] });
-      await w(800);
-    },
-    async ia(c, w) {
-      const scroll = c.querySelector('.scroll'), ask = c.querySelector('.ask'), dots = c.querySelector('.dots');
-      const lines = [...c.querySelectorAll('.ln')];
-      set(scroll, { y: 0 }); set(ask, { opacity: 0, x: 30 }); lines.forEach(l => set(l, { opacity: 0, y: 8 }));
-      await w(400);
-      await anim(ask, { opacity: 1, x: 0 }, SPRING);
-      set(dots, { opacity: 1 });
-      await w(1100);
-      set(dots, { opacity: 0 });
-      for (const l of lines) {
-        anim(l, { opacity: 1, y: 0 }, { duration: 0.35 });
-        const bottom = l.offsetTop + l.offsetHeight + 60;
-        if (bottom > 400) anim(scroll, { y: 400 - bottom - 12 }, { duration: 0.4 });
-        await w(170);
-      }
-      await w(1600);
-      await anim(lines.concat(ask), { opacity: 0 }, { duration: 0.3 });
-      set(scroll, { y: 0 });
-      await w(300);
-    },
-    async meet(c, w) {
-      const lines = [...c.querySelectorAll('.ln')];
-      lines.forEach(l => set(l, { opacity: 0, y: 24, scale: 0.98 }));
-      await w(500);
-      for (const l of lines) { anim(l, { opacity: 1, y: 0, scale: 1 }, SPRING); await w(900); }
-      await w(1600);
-      await anim(lines, { opacity: 0 }, { duration: 0.3 });
-      await w(300);
-    },
-    async privada(c, w) {
-      const lk = c.querySelector('.lk'), ln = [...c.querySelectorAll('.ln')], btn = c.querySelector('.btn');
-      set(lk, { opacity: 0, scale: 0.5 }); ln.forEach(l => set(l, { opacity: 0, y: 8 })); set(btn, { opacity: 0, scale: 0.8 });
-      set(c.querySelector('.cur'), { x: 330, y: 380, opacity: 0 });
-      await w(500);
-      await anim(lk, { opacity: 1, scale: 1 }, { type: 'spring', bounce: 0.45, duration: 0.7 });
-      for (const l of ln) { anim(l, { opacity: 1, y: 0 }); await w(120); }
-      await anim(btn, { opacity: 1, scale: 1 }, SPRING);
-      await w(500);
-      await cursorTo(c, w, 210, 278); await press(c, w);
-      await anim(btn, { scale: [1, 0.94, 1] }, { duration: 0.3 });
-      await w(300);
-      hideCursor(c);
-      await anim([lk, ...ln, btn], { opacity: 0, scale: 0.96 }, { duration: 0.35 });
-      await w(500);
-    },
-    async memoria(c, w) {
-      const ln = [...c.querySelectorAll('.ln')], btn = c.querySelector('.btn'), fill = c.querySelector('.bar i');
-      ln.forEach(l => set(l, { opacity: 0, y: 20 })); set(btn, { opacity: 0 }); set(fill, { width: '0px' });
-      set(c.querySelector('.bar'), { opacity: 0 });
-      set(c.querySelector('.cur'), { x: 300, y: 380, opacity: 0 });
-      await w(400);
-      anim(ln[0], { opacity: 1, y: 0 }, SPRING);
-      set(btn, { opacity: 1 }); set(c.querySelector('.bar'), { opacity: 1 });
-      await anim(fill, { width: '300px' }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] });
-      await cursorTo(c, w, 452, 188); await press(c, w);
-      await anim(btn, { filter: ['brightness(1)', 'brightness(0.92)', 'brightness(1)'] }, { duration: 0.3 });
-      await anim(fill, { width: '13px' }, { duration: 1, ease: [0.22, 1, 0.36, 1] });
-      anim(ln[1], { opacity: 1, y: 0 }, SPRING);
-      await w(1800);
-      hideCursor(c);
-      await anim([...ln, btn, c.querySelector('.bar')], { opacity: 0 }, { duration: 0.3 });
-      await w(300);
-    },
-  };
-
-  if (M) cards.forEach(c => {
-    const play = SCENES[c.dataset.kind];
-    let g = 0;
-    M.inView(c, () => {
-      const me = ++g;
-      const w = ms => new Promise((ok, no) => setTimeout(() => (me === g ? ok() : no(new Stop())), ms));
-      fitStage(c);
-      (async () => { try { for (;;) await play(c, w); } catch (e) { if (!(e instanceof Stop)) throw e; } })();
-      return () => { g++; };
-    }, { amount: 0.5 });
+// Tema claro ou escuro: segue o Mac até a pessoa escolher, e a escolha fica guardada.
+(() => {
+  const b = document.querySelector('.theme');
+  if (!b) return;
+  const root = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)');
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches;
+  const paint = () => root.classList.toggle('dark-on', dark());
+  b.addEventListener('click', () => {
+    const next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next === (sys.matches ? 'dark' : 'light') ? '' : next;
+    if (!root.dataset.theme) delete root.dataset.theme;
+    try { root.dataset.theme ? localStorage.setItem('kite-theme', next) : localStorage.removeItem('kite-theme'); } catch (e) {}
+    paint();
   });
+  sys.addEventListener('change', paint);
+  paint();
 })();

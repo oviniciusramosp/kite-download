@@ -45,8 +45,8 @@ l, t, r, b = SCREEN
 mesa = Image.new('RGBA', frame.size, (0, 0, 0, 0))
 mesa.paste(wallpaper(r - l, b - t), (l, t))
 # A janela do Kite entra na própria mesa (mesmo lugar do .win no style.css), para o MacBook nunca existir sem o app na tela.
-mw = round(frame.width * .6357); mh = round(mw / 1.6)
-mesa.alpha_composite(raw('01-janela').resize((mw, mh), Image.LANCZOS), (round(frame.width * .18215), round(frame.height * .205)))
+mw = round(frame.width * .795); mh = round(mw / 1.6)
+mesa.alpha_composite(raw('01-janela').resize((mw, mh), Image.LANCZOS), (round(frame.width * .1025), round(frame.height * .14)))
 mesa.alpha_composite(frame)
 mesa.resize((W, round(frame.height * W / frame.width)), Image.LANCZOS).save(os.path.join(OUT, 'mesa.webp'), 'WEBP', quality=86, method=6)
 

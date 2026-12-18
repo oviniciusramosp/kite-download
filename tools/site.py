@@ -51,7 +51,7 @@ TOUR = [
 MENU = {'en': ['File', 'Edit', 'View', 'History', 'Profiles', 'Window', 'Help'], 'pt': ['Arquivo', 'Editar', 'Visualizar', 'Histórico', 'Perfis', 'Janela', 'Ajuda']}
 CLOCK = {'en': 'Fri Dec 18  9:41 AM', 'pt': 'sex. 18 de dez.  9:41'}
 
-# Cartões numerados do carrossel. Cada um anima, com a Motion, pedaços recortados dos prints reais (pecas/, do tools/pecas.py).
+# Cartões numerados do carrossel. Os palcos são a interface do Kite redesenhada em vetor (tools/cartoes.py), animada pelo cartoes.js.
 MORE = [
  ('opcoes', ('Options for Each Site', 'Opções de Cada Site'),
   ('Zoom, dark mode, ad blocking and permissions, one click away from the address bar.', 'Zoom, modo escuro, bloqueio e permissões, a um clique da barra de endereço.')),
@@ -66,7 +66,7 @@ MORE = [
  ('memoria', ('Memory You Can See', 'Memória à Vista'),
   ('See what Kite uses right now and free it with one click.', 'Veja quanto o Kite usa agora e libere com um clique.')),
 ]
-PECAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pecas', 'tamanhos.json')))
+from cartoes import build as cartoes
 
 LIGHT = [
  ('cpu', ('Light on Memory', 'Leve na Memória'),
@@ -120,7 +120,7 @@ T = {
    other=('pt/', 'pt-BR', 'Português'), dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
    sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
    req='macOS 14 or later, Apple silicon. No account required.', alt='Kite on a MacBook Pro, showing its features one by one',
-   tour='Kite features', pause='Pause', play='Play',
+   tour='Kite features', theme='Light or Dark Theme', pause='Pause', play='Play',
    moreT='More Ways to Make It Yours', prev='Previous', next='Next',
    lightT='Built to Stay Light', film='See Kite in Motion', filmalt='Kite feature film', faq='Questions', more='Everything in Kite',
    end='Ready to Fly?',
@@ -129,39 +129,13 @@ T = {
    other=('../', 'en', 'English'), dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
    sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
    req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Kite num MacBook Pro, mostrando os recursos um a um',
-   tour='Recursos do Kite', pause='Pausar', play='Continuar',
+   tour='Recursos do Kite', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
    moreT='Mais Jeitos de Usar o Kite', prev='Anterior', next='Próximo',
    lightT='Feito para Continuar Leve', film='Veja o Kite em Movimento', filmalt='Filme dos recursos do Kite', faq='Perguntas', more='Tudo no Kite',
    end='Pronto para Voar?',
    credit='Telas do Kite rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.', p='../'),
 }
 VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[0]
-
-# Palco de cada cartão: as peças nas posições reais da janela, em pontos (metade dos pixels Retina).
-def pc(p, name, x, y, cls=''):
-    w, h = PECAS['size'][name]
-    return f'<img class="pc {cls}" src="{p}pecas/{name}.webp" width="{w}" height="{h}" style="left:{x}px;top:{y}px" alt="" loading="lazy" decoding="async">'
-
-CURSOR = '<svg class="cur" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-6 4 9 4-2-4-9h8z"/></svg>'
-
-def stage(kind, p):
-    if kind == 'opcoes':
-        return 448, 420, '', pc(p, 'fundo-opcoes', 0, 0) + pc(p, 'opcoes', 25, 52, 'pop') + pc(p, 'chave-on', 283, 181, 'chave') + CURSOR
-    if kind == 'player':
-        return 448, 420, '', pc(p, 'fundo-player', 0, 0) + pc(p, 'player', 91, 9, 'pop') + CURSOR
-    if kind == 'ia':
-        lines = ''.join(pc(p, n, x, y - 60, 'ln') for n, (x, y) in PECAS['pos'].items() if n != 'ia-00')
-        return 414, 420, '#f4f4f4', (pc(p, 'fundo-ia', 0, 0) + '<div class="scroll">' + pc(p, 'ia-00', 9, 0, 'ask') +
-                                     '<div class="dots"><i></i><i></i><i></i></div>' + lines + '</div>')
-    if kind == 'meet':
-        cards = ''.join(pc(p, f'meet-{n}', 12, y, 'ln') for n, y in enumerate([118, 186, 271, 356]))
-        return 364, 420, '#f4f4f4', pc(p, 'meet-topo', 0, 0) + '<i class="rec" style="left:39px;top:17px"></i>' + cards
-    if kind == 'privada':
-        return 448, 420, '#25232f', (pc(p, 'priv-cadeado', 192, 124, 'lk') + pc(p, 'priv-titulo', 129, 204, 'ln') +
-                                     pc(p, 'priv-sub', 139, 226, 'ln') + pc(p, 'priv-botao', 171, 260, 'btn') + CURSOR)
-    if kind == 'memoria':
-        return 547, 420, '#fff', (pc(p, 'mem-agora', 12, 12, 'ln') + '<div class="bar" style="left:22px;top:63px;width:503px"><i></i></div>' +
-                                  pc(p, 'mem-botao', 382, 170, 'btn') + pc(p, 'mem-recursos', 12, 228, 'ln') + CURSOR)
 
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
@@ -170,10 +144,10 @@ def page(k):
         f'<button class="chip" type="button" role="tab" title="{name[i]}" data-scene="{s}" aria-selected="{"true" if n == 0 else "false"}">{icon(ic)}<span>{name[i]}</span><i class="bar"></i></button>'
         for n, (s, ic, name, d, *_) in enumerate(TOUR))
     caps = '\n'.join(f'<div class="cap" data-scene="{s}"{"" if n == 0 else " hidden"}><h2>{name[i]}</h2><p>{d[i]}</p></div>' for n, (s, ic, name, d, *_) in enumerate(TOUR))
+    S = cartoes(icon, filled, k)
     def card(n, kd, name, d):
-        w, h, bg, inner = stage(kd, p)
         return (f'<article class="card" data-kind="{kd}"><span class="num">{n + 1:02d}</span><h3>{name[i]}</h3><p>{d[i]}</p>'
-                f'<div class="stage" aria-hidden="true"><div class="st" style="width:{w}px;height:{h}px;background:{bg or "transparent"}">{inner}</div></div></article>')
+                f'<div class="stage" aria-hidden="true"><div class="st">{S[kd]}</div></div></article>')
     cards = '\n'.join(card(n, kd, name, d) for n, (kd, name, d) in enumerate(MORE))
     # Ícone de vidro em 3D: a mesma figura repetida em camadas, girando (o CSS faz o volume e o brilho).
     glass = lambda ic: '<div class="glass" aria-hidden="true"><div class="spin">' + ''.join(
@@ -201,30 +175,35 @@ def page(k):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="icon" href="{p}icon.png">
+<script>try{{var m=localStorage.getItem('kite-theme');if(m)document.documentElement.dataset.theme=m}}catch(e){{}}</script>
 <link rel="stylesheet" href="{p}style.css">
+<link rel="stylesheet" href="{p}cartoes.css">
 <script src="{p}vendor/motion.js" defer></script>
 <script src="{p}demo.js" defer></script>
+<script src="{p}cartoes.js" defer></script>
 </head>
 <body>
 <header>
 <div class="brand"><img src="{p}icon.png" alt="">Kite <small>Beta {VERSION}</small></div>
-<nav><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
+<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
 </header>
 <main>
-<section class="hero">
+<section class="tour" aria-label="{t['tour']}">
+<div class="pin">
+<div class="intro">
 <h1>{t['h1']}</h1>
 <p class="sub">{t['sub']}</p>
 {cta}
-</section>
-<section class="tour" aria-label="{t['tour']}">
+</div>
 <div class="mac" role="img" aria-label="{t['alt']}">
 <img class="mesa" src="{p}telas/mesa.webp" width="2840" height="1893" alt="">
 <div class="menubar"><b>Kite</b>{menu}<span class="mr">{icon('search')}{icon('wifi')}{icon('battery-3')}<span>{CLOCK[k]}</span></span></div>
 <div class="win">
 {shots}
 </div>
-<svg class="cursor" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-6 4 9 4-2-4-9h8z"/></svg>
+<svg class="cursor" viewBox="0 0 24 32" aria-hidden="true"><path d="M3.5 2.5v22.2l5.3-5.1 3.6 8.4 3.9-1.7-3.6-8.2h7.4z"/></svg>
 </div>
+<div class="dock">
 <div class="picker">
 <div class="chiprow" role="tablist">
 {chips}
@@ -233,6 +212,8 @@ def page(k):
 </div>
 <div class="caps" aria-live="polite">
 {caps}
+</div>
+</div>
 </div>
 </section>
 <section class="more">

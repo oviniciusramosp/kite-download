@@ -13,13 +13,14 @@ O tour mostra prints reais do Kite dentro do MacBook Pro dos "Product Bezels" da
 
 ```
 python3 tools/telas.py /pasta/com/os/prints   # tem macbook-pro.png e os PNGs de 2880 x 1800 do Kite
-python3 tools/pecas.py /pasta/com/os/prints   # recorta as peças dos cartões em pecas/
 python3 tools/site.py
 ```
 
-Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. O MacBook fica parado, com barra de menus em HTML e a janela no centro. A ordem das cenas, os prints de cada uma e onde o cursor clica ficam em `TOUR`, no `site.py`, e o `demo.js` move o cursor e troca os prints.
+Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. O MacBook fica parado, com barra de menus em HTML e a janela ocupando quase toda a tela. Ele começa embaixo do título e cresce com a rolagem até encher a tela (fim do `demo.js`). A ordem das cenas, os prints de cada uma e onde o cursor clica ficam em `TOUR`, no `site.py`, e o `demo.js` move o cursor e troca os prints.
 
-Os cartões numerados (`MORE`) usam peças recortadas dos mesmos prints (`pecas/`, posições em `pecas/tamanhos.json`), animadas pela Motion (`vendor/motion.js`, MIT, licença em `vendor/motion-LICENSE.md`). Os cartões de leveza (`LIGHT`) são ícones do Tabler empilhados em 3D, só com CSS. Com "Reduzir movimento", nada se desloca.
+Os cartões numerados (`MORE`) são a interface do Kite redesenhada em HTML e SVG pelo `tools/cartoes.py`, com as medidas, cores e transições do código do app (`Sources/Kite/UI`), e animada pelo `cartoes.js` com a Motion (`vendor/motion.js`, MIT, licença em `vendor/motion-LICENSE.md`): hover, cliques, dicas e troca de símbolos. Os cartões de leveza (`LIGHT`) são ícones do Tabler empilhados em 3D, só com CSS. Com "Reduzir movimento", nada se desloca.
+
+As cores seguem a paleta da Apple (#f5f5f7, #1d1d1f, #0071e3 e as do escuro). O botão do topo troca entre claro e escuro e guarda a escolha; sem escolha, segue o Mac.
 
 A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
 
