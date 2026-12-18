@@ -9,7 +9,14 @@ cd tools/filme && npm install
 python3 tools/site.py
 ```
 
-O Kite que aparece dentro do MacBook não é imagem: o `demo.js` desenha o app com os textos e ícones que o `site.py` põe no JSON da página (`DEMO`, `TOUR`) e toca uma cena por recurso, só enquanto o MacBook está à vista. Para mudar uma cena, mexa na função dela em `SCENES` e no tempo em `DURS`. Os cartões numerados (`MORE`) são animações só de CSS, no fim do `style.css`. Com "Reduzir movimento" ligado no sistema, o cursor some e nada se desloca.
+O tour mostra prints reais do Kite dentro do MacBook Pro dos "Product Bezels" da Apple (developer.apple.com/design/resources). A licença da Apple só permite a moldura junto de um print do app, nunca o PNG sozinho, então o `macbook-pro.png` não entra no repositório: o `tools/telas.py` junta cada print com a moldura e grava `telas/*.webp`.
+
+```
+python3 tools/telas.py /pasta/com/os/prints   # tem macbook-pro.png e os PNGs de 2880 x 1800 do Kite
+python3 tools/site.py
+```
+
+Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. A ordem das cenas, os prints de cada uma e o ponto onde a câmera aproxima ficam em `TOUR`, no `site.py`. O `demo.js` troca os prints e aproxima a câmera, só com o MacBook à vista. Os cartões numerados (`MORE`) são animações só de CSS. Com "Reduzir movimento", nada se desloca.
 
 A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
 
