@@ -16,61 +16,65 @@ def filled(n):
 
 DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2M7 11l5 5l5 -5M12 4l0 12"/></svg>'
 
-# Cada cena do tour: ícone, nome, frase curta, os prints (telas/*.webp, feitos pelo telas.py)
-# e o ponto da tela onde a câmera aproxima (x e y de 0 a 1 dentro da tela, e o zoom).
+# Cada cena do tour: ícone, nome, frase curta e os passos. Cada passo é um print da janela (telas/*.webp)
+# e, se houver, o ponto onde o cursor clica antes dele aparecer (x e y de 0 a 1 dentro da janela de 1440 x 900).
+P = lambda x, y: (round(x / 1440, 4), round(y / 900, 4))
 TOUR = [
  ('profiles', 'user-circle', ('Separate Profiles', 'Perfis Separados'),
   ('Each one with its own tabs, logins and color. Switch with one click.', 'Cada um com suas abas, logins e cor. Troque com um clique.'),
-  ['01-janela', '02-perfis', '02b-perfis'], (0.02, 0.55, 1.22)),
+  [('01-janela', None), ('02-perfis', P(125, 844)), ('02b-perfis', P(139, 844))]),
  ('ai', 'sparkles', ('AI With Your Own Account', 'IA com a Sua Conta'),
   ('Claude Code and Codex next to the page, with the subscription you already have.', 'Claude Code e Codex ao lado da página, com a assinatura que você já tem.'),
-  ['03-ia'], (0.98, 0.4, 1.25)),
+  [('01-janela', None), ('03-ia', P(1411, 26))]),
  ('groups', 'folders', ('Tab Groups', 'Grupos de Abas'),
   ('Folders and subfolders for your tabs, or let the AI sort them for you.', 'Pastas e subpastas para as abas, ou deixe a IA arrumar para você.'),
-  ['04-grupos'], (0.02, 0.4, 1.28)),
+  [('01-janela', None), ('04-grupos', P(233, 494))]),
  ('memory', 'cpu', ('Light on Memory', 'Leve na Memória'),
   ('Idle tabs hibernate, and what you switch off gives its memory back.', 'Abas paradas hibernam, e o que você desliga devolve a memória.'),
-  ['10-memoria'], (0.5, 0.4, 1.15)),
+  [('01-janela', None), ('10-memoria', None)]),
  ('meet', 'microphone', ('Meet Notes', 'Notas do Meet'),
   ('Captions and notes from every call, with minutes and tasks written by the AI.', 'Legendas e notas de cada reunião, com ata e tarefas escritas pela IA.'),
-  ['11-notas-meet'], (0.98, 0.35, 1.25)),
+  [('01-janela', None), ('11-notas-meet', None)]),
  ('dark', 'moon', ('Dark Mode for Every Site', 'Modo Escuro em Todo Site'),
   ('Even the sites that never had one, set per site.', 'Até nos sites que nunca tiveram, ajustado por site.'),
-  ['06-escuro'], (0.55, 0.35, 1.15)),
+  [('06-escuro', None)]),
  ('block', 'shield-check', ('Ad and Tracker Blocking', 'Bloqueio de Anúncios'),
   ('Built in with the WebKit blocker, with options for each site.', 'Já vem pronto, com o bloqueador do WebKit e opções para cada site.'),
-  ['05-opcoes-do-site', '07-bloqueio'], (0.25, 0.3, 1.3)),
+  [('01-janela', None), ('05-opcoes-do-site', P(582, 26)), ('07-bloqueio', None)]),
  ('music', 'music', ('Music Player', 'Player de Música'),
   ('A pill in the top bar for your tabs, Spotify and Music.', 'Uma pílula na barra do topo para as abas, o Spotify e o Music.'),
-  ['08-player-pilula', '08b-player-aberto'], (0.72, 0.08, 1.3)),
+  [('01-janela', None), ('08-player-pilula', None), ('08b-player-aberto', P(1111, 26))]),
  ('private', 'fingerprint', ('Touch ID for Private Windows', 'Touch ID nas Janelas Privadas'),
   ('Nothing saved, and locked when you step away.', 'Nada fica salvo, e trancam quando você sai.'),
-  ['09-privada', '09b-privada-trancada'], (0.5, 0.45, 1.15)),
+  [('09-privada', None), ('09b-privada-trancada', None)]),
 ]
+MENU = {'en': ['File', 'Edit', 'View', 'History', 'Profiles', 'Window', 'Help'], 'pt': ['Arquivo', 'Editar', 'Visualizar', 'Histórico', 'Perfis', 'Janela', 'Ajuda']}
+CLOCK = {'en': 'Fri Dec 18  9:41 AM', 'pt': 'sex. 18 de dez.  9:41'}
 
-# Cartões numerados do carrossel, cada um com uma animação pequena em CSS.
+# Cartões numerados do carrossel. Cada um anima, com a Motion, pedaços recortados dos prints reais (pecas/, do tools/pecas.py).
 MORE = [
- ('pins', ('Comment on Elements', 'Comentar Elementos'),
-  ('Pin numbered notes on any part of a page and send them all to the AI at once.', 'Marque notas numeradas em qualquer parte da página e mande todas para a IA de uma vez.')),
- ('ext', ('Chrome Extensions', 'Extensões do Chrome'),
-  ('Install them from the Chrome Web Store and pick the profiles that use each one.', 'Instale pela Chrome Web Store e escolha os perfis que usam cada uma.')),
- ('event', ('Next Event', 'Próximo Evento'),
-  ('A countdown to your next meeting, from every account in the macOS Calendar.', 'Uma contagem até a próxima reunião, de todas as contas do Calendário do macOS.')),
- ('vault', ('Vault', 'Cofre'),
-  ('An encrypted window for what is yours alone, with a decoy password.', 'Uma janela criptografada só para você, com senha de fachada.')),
- ('pip', ('Picture in Picture', 'Imagem Sobre Imagem'),
-  ('Videos float above everything when you leave their tab.', 'Os vídeos flutuam por cima de tudo quando você sai da aba.')),
- ('mcp', ('MCP Server', 'Servidor MCP'),
-  ('Claude Code, Codex and Cursor can use the tabs of every profile.', 'Claude Code, Codex e Cursor podem usar as abas de todos os perfis.')),
+ ('opcoes', ('Options for Each Site', 'Opções de Cada Site'),
+  ('Zoom, dark mode, ad blocking and permissions, one click away from the address bar.', 'Zoom, modo escuro, bloqueio e permissões, a um clique da barra de endereço.')),
+ ('player', ('Music in the Top Bar', 'Música na Barra do Topo'),
+  ('Whatever is playing in a tab turns into a pill. Click it for the full player.', 'O que toca numa aba vira uma pílula. Clique para abrir o player.')),
+ ('ia', ('Ask About the Page', 'Pergunte Sobre a Página'),
+  ('The AI reads the page you are on and answers right next to it.', 'A IA lê a página aberta e responde bem ao lado dela.')),
+ ('meet', ('Meet Notes, Live', 'Notas do Meet ao Vivo'),
+  ('Every line of the call lands in the panel while you talk, ready for the minutes.', 'Cada fala da reunião chega ao painel enquanto vocês conversam, pronta para a ata.')),
+ ('privada', ('Locked When You Step Away', 'Trancada Quando Você Sai'),
+  ('Private windows cover themselves and only come back with Touch ID.', 'As janelas privadas se cobrem e só voltam com o Touch ID.')),
+ ('memoria', ('Memory You Can See', 'Memória à Vista'),
+  ('See what Kite uses right now and free it with one click.', 'Veja quanto o Kite usa agora e libere com um clique.')),
 ]
+PECAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pecas', 'tamanhos.json')))
 
 LIGHT = [
+ ('cpu', ('Light on Memory', 'Leve na Memória'),
+  ('Idle tabs hibernate and give memory back, and a feature you switch off uses nothing at all.', 'Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada.')),
+ ('shield-check', ('Ads and Trackers, Blocked', 'Anúncios e Rastreadores Bloqueados'),
+  ('The WebKit content blocker, the same as Safari, built in and set per site.', 'O bloqueador do WebKit, o mesmo do Safari, já vem pronto e se ajusta por site.')),
  ('brand-swift', ('Native, Not Chromium', 'Nativo, Sem Chromium'),
-  ('Written in Swift with WebKit, the same engine as Safari. No Electron, no hidden copy of Chrome.', 'Feito em Swift com o WebKit, o mesmo motor do Safari. Sem Electron e sem um Chrome escondido.')),
- ('feather', ('Off Means Off', 'Desligado É Desligado'),
-  ('Every feature can be switched off in Settings, and what you switch off gives its memory back.', 'Todo recurso pode ser desligado nos Ajustes, e o que você desliga devolve a memória.')),
- ('lock-access', ('Yours, on Your Mac', 'Seu, no Seu Mac'),
-  ('No account and no Kite server. The AI runs with the subscriptions already signed in on your Mac.', 'Sem conta e sem servidor do Kite. A IA usa as assinaturas que já estão no seu Mac.')),
+  ('Written in Swift with WebKit, the same engine as Safari. No Electron, no hidden copy of Chrome.', 'Feito em Swift com o WebKit, o mesmo motor do Safari. Sem Electron e sem um Chrome escondido.'))
 ]
 
 FAQ = [
@@ -133,25 +137,31 @@ T = {
 }
 VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[0]
 
-# Animações pequenas dos cartões numerados. Só HTML, o movimento está no style.css.
-def mini(kind, i):
-    if kind == 'pins':
-        return ('<div class="m-page"><i class="m-l w80"></i><i class="m-l w60"></i><div class="m-img"></div><i class="m-l w70"></i><i class="m-l w40"></i>'
-                '<b class="m-pin p1">1</b><b class="m-pin p2">2</b><b class="m-pin p3">3</b><div class="m-send">' + icon('arrow-up') + '</div></div>')
-    if kind == 'ext':
-        return ('<div class="m-bar"><i class="m-addr"></i><span class="m-slot s1"></span><span class="m-slot s2"></span><span class="m-slot s3"></span></div>'
-                '<div class="m-ext e1">' + icon('puzzle') + '</div><div class="m-ext e2">' + icon('palette') + '</div><div class="m-ext e3">' + icon('language') + '</div>')
-    if kind == 'event':
-        ev = ('Design Review', 'in 4 min') if i == 0 else ('Revisão de Design', 'em 4 min')
-        return ('<div class="m-event"><svg class="m-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle class="m-run" cx="20" cy="20" r="16"/></svg>'
-                f'<div><b>{ev[0]}</b><small>{ev[1]}</small></div>{icon("video")}</div>')
-    if kind == 'vault':
-        return ('<div class="m-vault"><div class="m-lock">' + icon('lock-password') + '</div><div class="m-dots">' + '<i></i>' * 6 + '</div></div>')
-    if kind == 'pip':
-        return '<div class="m-win"><i class="m-l w60"></i><i class="m-l w80"></i><i class="m-l w50"></i></div><div class="m-video">' + icon('player-play') + '</div>'
-    if kind == 'mcp':
-        lines = ['$ claude', '› kite_list_tabs', '  12 tabs, 3 profiles', '› kite_read_page', '  ok'] if i == 0 else ['$ claude', '› kite_list_tabs', '  12 abas, 3 perfis', '› kite_read_page', '  ok']
-        return '<div class="m-term">' + ''.join(f'<span style="--d:{n}">{html.escape(s)}</span>' for n, s in enumerate(lines)) + '</div>'
+# Palco de cada cartão: as peças nas posições reais da janela, em pontos (metade dos pixels Retina).
+def pc(p, name, x, y, cls=''):
+    w, h = PECAS['size'][name]
+    return f'<img class="pc {cls}" src="{p}pecas/{name}.webp" width="{w}" height="{h}" style="left:{x}px;top:{y}px" alt="" loading="lazy" decoding="async">'
+
+CURSOR = '<svg class="cur" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-6 4 9 4-2-4-9h8z"/></svg>'
+
+def stage(kind, p):
+    if kind == 'opcoes':
+        return 448, 420, '', pc(p, 'fundo-opcoes', 0, 0) + pc(p, 'opcoes', 25, 52, 'pop') + pc(p, 'chave-on', 283, 181, 'chave') + CURSOR
+    if kind == 'player':
+        return 448, 420, '', pc(p, 'fundo-player', 0, 0) + pc(p, 'player', 91, 9, 'pop') + CURSOR
+    if kind == 'ia':
+        lines = ''.join(pc(p, n, x, y - 60, 'ln') for n, (x, y) in PECAS['pos'].items() if n != 'ia-00')
+        return 414, 420, '#f4f4f4', (pc(p, 'fundo-ia', 0, 0) + '<div class="scroll">' + pc(p, 'ia-00', 9, 0, 'ask') +
+                                     '<div class="dots"><i></i><i></i><i></i></div>' + lines + '</div>')
+    if kind == 'meet':
+        cards = ''.join(pc(p, f'meet-{n}', 12, y, 'ln') for n, y in enumerate([118, 186, 271, 356]))
+        return 364, 420, '#f4f4f4', pc(p, 'meet-topo', 0, 0) + '<i class="rec" style="left:39px;top:17px"></i>' + cards
+    if kind == 'privada':
+        return 448, 420, '#25232f', (pc(p, 'priv-cadeado', 192, 124, 'lk') + pc(p, 'priv-titulo', 129, 204, 'ln') +
+                                     pc(p, 'priv-sub', 139, 226, 'ln') + pc(p, 'priv-botao', 171, 260, 'btn') + CURSOR)
+    if kind == 'memoria':
+        return 547, 420, '#fff', (pc(p, 'mem-agora', 12, 12, 'ln') + '<div class="bar" style="left:22px;top:63px;width:503px"><i></i></div>' +
+                                  pc(p, 'mem-botao', 382, 170, 'btn') + pc(p, 'mem-recursos', 12, 228, 'ln') + CURSOR)
 
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
@@ -160,21 +170,27 @@ def page(k):
         f'<button class="chip" type="button" role="tab" title="{name[i]}" data-scene="{s}" aria-selected="{"true" if n == 0 else "false"}">{icon(ic)}<span>{name[i]}</span><i class="bar"></i></button>'
         for n, (s, ic, name, d, *_) in enumerate(TOUR))
     caps = '\n'.join(f'<div class="cap" data-scene="{s}"{"" if n == 0 else " hidden"}><h2>{name[i]}</h2><p>{d[i]}</p></div>' for n, (s, ic, name, d, *_) in enumerate(TOUR))
-    cards = '\n'.join(
-        f'<article class="card" data-kind="{kd}"><div class="mini mini-{kd}" aria-hidden="true">{mini(kd, i)}</div><span class="num">{n + 1:02d}</span><h3>{name[i]}</h3><p>{d[i]}</p></article>'
-        for n, (kd, name, d) in enumerate(MORE))
-    light = '\n'.join(f'<div class="lt">{icon(ic)}<h3>{name[i]}</h3><p>{d[i]}</p></div>' for ic, name, d in LIGHT)
+    def card(n, kd, name, d):
+        w, h, bg, inner = stage(kd, p)
+        return (f'<article class="card" data-kind="{kd}"><span class="num">{n + 1:02d}</span><h3>{name[i]}</h3><p>{d[i]}</p>'
+                f'<div class="stage" aria-hidden="true"><div class="st" style="width:{w}px;height:{h}px;background:{bg or "transparent"}">{inner}</div></div></article>')
+    cards = '\n'.join(card(n, kd, name, d) for n, (kd, name, d) in enumerate(MORE))
+    # Ícone de vidro em 3D: a mesma figura repetida em camadas, girando (o CSS faz o volume e o brilho).
+    glass = lambda ic: '<div class="glass" aria-hidden="true"><div class="spin">' + ''.join(
+        f'<svg viewBox="0 0 24 24" style="--i:{k}"><path d="{paths(ic)}"/></svg>' for k in range(14)) + '</div></div>'
+    light = '\n'.join(f'<div class="lt">{glass(ic)}<h3>{name[i]}</h3><p>{d[i]}</p></div>' for ic, name, d in LIGHT)
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
     groups = '\n'.join(
         f'<div class="group"><h3>{icon(n)}{(en, pt)[i]}</h3><div class="chips">' + ''.join(f'<span>{html.escape(x[i], quote=False)}</span>' for x in items) + '</div></div>'
         for n, en, pt, items in GROUPS)
     seen = []
-    for *_, shots, f in TOUR:
-        seen += [x for x in shots if x not in seen]
+    for *_, steps in TOUR:
+        seen += [x for x, _ in steps if x not in seen]
     shots = '\n'.join(
-        f'<img class="shot{" on" if n == 0 else ""}" {"src" if n == 0 else "data-src"}="{p}telas/{x}.webp" width="2840" height="1893" alt=""{" fetchpriority=high" if n == 0 else ""}>'
+        f'<img class="shot{" on" if n == 0 else ""}" {"src" if n == 0 else "data-src"}="{p}telas/{x}.webp" width="2880" height="1800" alt=""{" fetchpriority=high" if n == 0 else ""}>'
         for n, x in enumerate(seen))
-    demo = dict(scenes=[dict(id=s, shots=sh, f=f) for s, ic, nm, d, sh, f in TOUR], pause=t['pause'], play=t['play'])
+    menu = ''.join(f'<span>{m}</span>' for m in MENU[k])
+    demo = dict(scenes=[dict(id=s, steps=st) for s, ic, nm, d, st in TOUR], pause=t['pause'], play=t['play'])
     data = json.dumps(demo, ensure_ascii=False, separators=(',', ':'))
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -186,6 +202,7 @@ def page(k):
 <meta name="description" content="{t['desc']}">
 <link rel="icon" href="{p}icon.png">
 <link rel="stylesheet" href="{p}style.css">
+<script src="{p}vendor/motion.js" defer></script>
 <script src="{p}demo.js" defer></script>
 </head>
 <body>
@@ -200,9 +217,14 @@ def page(k):
 {cta}
 </section>
 <section class="tour" aria-label="{t['tour']}">
-<div class="mac" role="img" aria-label="{t['alt']}"><div class="cam">
+<div class="mac" role="img" aria-label="{t['alt']}">
+<img class="mesa" src="{p}telas/mesa.webp" width="2840" height="1893" alt="">
+<div class="menubar"><b>Kite</b>{menu}<span class="mr">{icon('search')}{icon('wifi')}{icon('battery-3')}<span>{CLOCK[k]}</span></span></div>
+<div class="win">
 {shots}
-</div></div>
+</div>
+<svg class="cursor" viewBox="0 0 22 30" aria-hidden="true"><path d="M2 2v22l6-6 4 9 4-2-4-9h8z"/></svg>
+</div>
 <div class="picker">
 <div class="chiprow" role="tablist">
 {chips}

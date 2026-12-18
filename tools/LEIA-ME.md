@@ -9,14 +9,17 @@ cd tools/filme && npm install
 python3 tools/site.py
 ```
 
-O tour mostra prints reais do Kite dentro do MacBook Pro dos "Product Bezels" da Apple (developer.apple.com/design/resources). A licença da Apple só permite a moldura junto de um print do app, nunca o PNG sozinho, então o `macbook-pro.png` não entra no repositório: o `tools/telas.py` junta cada print com a moldura e grava `telas/*.webp`.
+O tour mostra prints reais do Kite dentro do MacBook Pro dos "Product Bezels" da Apple (developer.apple.com/design/resources). A licença da Apple só permite a moldura junto de um print do app, nunca o PNG sozinho, então o `macbook-pro.png` não entra no repositório. O `tools/telas.py` grava `telas/mesa.webp` (a moldura com um papel de parede nosso e a primeira janela do Kite já na tela) e as janelas de cada cena em `telas/*.webp`, em 2880 x 1800.
 
 ```
 python3 tools/telas.py /pasta/com/os/prints   # tem macbook-pro.png e os PNGs de 2880 x 1800 do Kite
+python3 tools/pecas.py /pasta/com/os/prints   # recorta as peças dos cartões em pecas/
 python3 tools/site.py
 ```
 
-Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. A ordem das cenas, os prints de cada uma e o ponto onde a câmera aproxima ficam em `TOUR`, no `site.py`. O `demo.js` troca os prints e aproxima a câmera, só com o MacBook à vista. Os cartões numerados (`MORE`) são animações só de CSS. Com "Reduzir movimento", nada se desloca.
+Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. O MacBook fica parado, com barra de menus em HTML e a janela no centro. A ordem das cenas, os prints de cada uma e onde o cursor clica ficam em `TOUR`, no `site.py`, e o `demo.js` move o cursor e troca os prints.
+
+Os cartões numerados (`MORE`) usam peças recortadas dos mesmos prints (`pecas/`, posições em `pecas/tamanhos.json`), animadas pela Motion (`vendor/motion.js`, MIT, licença em `vendor/motion-LICENSE.md`). Os cartões de leveza (`LIGHT`) são ícones do Tabler empilhados em 3D, só com CSS. Com "Reduzir movimento", nada se desloca.
 
 A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
 
