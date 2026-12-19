@@ -51,11 +51,11 @@ GROUPS = [
 
 T = {
  'en': dict(lang='en', title='Kite, a Web Browser for Mac', desc='A light native web browser for Mac, with separate profiles, AI with your own account, Meet notes and much more.',
-   other=('pt/', 'pt-BR', 'Português'), dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
+   other=('pt/', 'pt-BR', 'Português'), docs='Docs', dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
    req='macOS 14 or later, Apple silicon. No account required.', alt='Kite window with tab groups in the sidebar, the address bar and an open web page',
    film='See Kite in Motion', filmalt='Kite feature film', more='Everything in Kite', credit='Page in the preview: <a href="https://en.wikipedia.org/wiki/Kite">Kite, on Wikipedia</a>, CC BY-SA 4.0.', p=''),
  'pt': dict(lang='pt-BR', title='Kite, um Navegador para Mac', desc='Um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta, notas do Meet e muito mais.',
-   other=('../', 'en', 'English'), dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
+   other=('../', 'en', 'English'), docs='Documentação', dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
    req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='Janela do Kite com grupos de abas na barra lateral, a barra de endereço e uma página aberta',
    film='Veja o Kite em Movimento', filmalt='Filme dos recursos do Kite', more='Tudo no Kite', credit='Página na imagem: <a href="https://pt.wikipedia.org/wiki/Pipa_(brinquedo)">Pipa, na Wikipédia</a>, CC BY-SA 4.0.', p='../'),
 }
@@ -83,7 +83,7 @@ def page(k):
 <body>
 <header>
 <div class="brand"><img src="{p}icon.png" alt="">Kite <small>Beta {VERSION}</small></div>
-<nav><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
+<nav><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
 </header>
 <main>
 <section class="hero">
