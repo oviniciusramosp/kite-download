@@ -144,12 +144,20 @@
     const vw = document.documentElement.clientWidth, vh = pin.clientHeight, hh = head.offsetHeight;
     pin.style.setProperty('--head', hh + 'px');
     document.documentElement.style.setProperty('--hh', hh + 'px');
-    const db = dock.offsetHeight + 24;
-    // Cheio: a tela do MacBook (80% da altura dele) ocupa o espaço entre o topo e o seletor.
-    const W1 = Math.min(vw * 1.25, ((vh - hh - db) / 0.8) * A);
-    const top0 = intro.offsetTop + intro.offsetHeight + 12, bot0 = vh - db;
-    const W0 = Math.min(W1, Math.max(160, bot0 - top0) * A, vw + 32);
-    g = { W1, s0: W0 / W1, y0: top0 + W0 / A / 2, y1: Math.max(hh + (vh - hh - db) / 2, bot0 - W1 / A / 2), vh, hh };
+    // A parte visível da mesa (o MacBook, sem a sobra transparente): 98,6% da largura e 89,6% da altura, começando em 8,35%.
+    const VW = 0.9859, VH = 0.896, VT = 0.0835;
+    const pad = parseFloat(getComputedStyle(document.querySelector('main')).paddingLeft) || 24;
+    const maxW = (vw - 2 * pad) / VW;
+    const db = dock.offsetHeight + 12 + 16;
+    // Cheio: o MacBook cabe entre o topo e o seletor, sem passar da largura da tela menos o respiro do conteúdo.
+    const top1 = hh + 16, bot = vh - db;
+    const W1 = Math.min(maxW, ((bot - top1) / VH) * A);
+    const H1 = W1 / A;
+    const top0 = intro.offsetTop + intro.offsetHeight + 12;
+    const W0 = Math.min(W1, (Math.max(120, bot - top0) / VH) * A);
+    const H0 = W0 / A;
+    const center = (top, h, room) => top + (room - h * VH) / 2 - h * VT + h / 2;
+    g = { W1, s0: W0 / W1, y0: center(top0, H0, bot - top0), y1: center(top1, H1, bot - top1), vh, hh };
     mac.style.setProperty('--mw', W1 + 'px');
     update();
   }
