@@ -11,7 +11,7 @@ import os, re, sys, html, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, '..'))
 APP = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('KITE_BROWSER', os.path.join(SITE, '..', 'kite-browser')))
-BASE = 'https://oviniciusramosp.github.io/kite-download/'
+BASE = 'https://savannabrowser.com/'
 ICD = os.path.join(HERE, 'filme/node_modules/@tabler/icons/icons/outline/')
 
 for need in (ICD, os.path.join(APP, 'Resources/Ajuda/pt')):

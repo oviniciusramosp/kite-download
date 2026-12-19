@@ -38,7 +38,7 @@ In a new chat, the panel suggests prompts that fit the open site, like **Summari
 
 ## Pick the AI and the Model
 
-The name at the top of the panel switches the AI. Next to it, the model and effort show what will answer, already with each account's default. For several accounts, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+The name at the top of the panel switches the AI. Next to it, the model and effort show what will answer, already with each account's default. For several accounts, see [Connect More Claude and Codex Accounts](https://savannabrowser.com/docs/contas-da-ia.md).
 
 ## Work in a Folder
 

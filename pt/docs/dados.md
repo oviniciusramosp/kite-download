@@ -35,4 +35,4 @@ O ditado, a transcrição das reuniões e o modelo da Apple rodam no próprio Ma
 
 ## Memória
 
-Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada. Veja o que cada um faz em [Recursos que Você Liga e Desliga](https://oviniciusramosp.github.io/kite-download/pt/docs/recursos.md).
+Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada. Veja o que cada um faz em [Recursos que Você Liga e Desliga](https://savannabrowser.com/pt/docs/recursos.md).

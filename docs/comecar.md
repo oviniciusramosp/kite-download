@@ -6,7 +6,7 @@ Savanna Browser is a native web browser for Mac, written in Swift with WebKit, t
 
 ## Install
 
-1. [Download the zip](https://oviniciusramosp.github.io/kite-download/Kite.zip) and open it.
+1. [Download the zip](https://savannabrowser.com/Kite.zip) and open it.
 2. Drag **Savanna Browser** to your **Applications** folder.
 3. Open it from Launchpad or Spotlight.
 
@@ -17,7 +17,7 @@ An old `Kite.app` in Applications renames itself to `Savanna Browser.app` the fi
 ## Bring Your Data
 
 - **Bookmarks**: Savanna imports bookmarks from Safari, Chrome, Arc, Brave, Edge and Vivaldi into the profile you choose, from **Bookmarks › Import Bookmarks…**
-- **Passwords**: they live in macOS Passwords (the same Keychain as Safari). See [Settings](https://oviniciusramosp.github.io/kite-download/docs/ajustes.md).
+- **Passwords**: they live in macOS Passwords (the same Keychain as Safari). See [Settings](https://savannabrowser.com/docs/ajustes.md).
 - **Default browser**: in **Settings › General › System**.
 
 ## Language
@@ -35,4 +35,4 @@ The highlights of each version show up in **What's New**, which opens by itself 
 - **Help › Help Center** has the same articles as this page, inside the app and offline.
 - **⌘?** shows every keyboard shortcut.
 - **Help › Report a Bug…** builds a report with the app details.
-- The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md).
+- The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://savannabrowser.com/docs/central-de-ajuda.md).

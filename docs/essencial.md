@@ -31,7 +31,7 @@ Groups are folders of tabs, with subgroups inside. **⇧⌘G** creates a group w
 
 ## Options for Each Site
 
-The lock in the address bar opens the options of the current site: zoom, dark mode, ad blocking, camera, microphone, notifications and your own scripts. See [Adjust Each Site from the Address Lock](https://oviniciusramosp.github.io/kite-download/docs/opcoes-do-site.md).
+The lock in the address bar opens the options of the current site: zoom, dark mode, ad blocking, camera, microphone, notifications and your own scripts. See [Adjust Each Site from the Address Lock](https://savannabrowser.com/docs/opcoes-do-site.md).
 
 ## Bookmarks
 
@@ -41,4 +41,4 @@ The lock in the address bar opens the options of the current site: zoom, dark mo
 
 ## Private Windows and Vault
 
-**⇧⌘N** opens a private window, which keeps nothing. The **Vault** (**⌥⇧⌘N**) is the opposite: a window that keeps tabs and logins encrypted and only opens with a password. See [Private Windows](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md) and [Vault](https://oviniciusramosp.github.io/kite-download/docs/cofre.md).
+**⇧⌘N** opens a private window, which keeps nothing. The **Vault** (**⌥⇧⌘N**) is the opposite: a window that keeps tabs and logins encrypted and only opens with a password. See [Private Windows](https://savannabrowser.com/docs/janelas-privadas.md) and [Vault](https://savannabrowser.com/docs/cofre.md).
