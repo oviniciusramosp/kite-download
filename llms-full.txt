@@ -1,0 +1,1186 @@
+# Savanna Browser Docs
+
+> The whole Savanna Browser documentation in one file, for AIs. Section links point to the Markdown of each section.
+
+## Get Started
+
+> Install, first launch, language and updates
+
+Savanna Browser is a native web browser for Mac, written in Swift with WebKit, the same engine as Safari. It used to be called Kite, and a few technical names still are (the executable, the data folder and the `kite-mcp` server).
+
+### Install
+
+1. [Download the zip](https://oviniciusramosp.github.io/kite-download/Kite.zip) and open it.
+2. Drag **Savanna Browser** to your **Applications** folder.
+3. Open it from Launchpad or Spotlight.
+
+It needs a Mac with Apple silicon and macOS 14 or later. Chrome extensions need macOS 15.4 or later. No account required, and it is free while in beta.
+
+An old `Kite.app` in Applications renames itself to `Savanna Browser.app` the first time it opens, keeping your tabs, logins and permissions.
+
+### Bring Your Data
+
+- **Bookmarks**: Savanna imports bookmarks from Safari, Chrome, Arc, Brave, Edge and Vivaldi into the profile you choose, from **Bookmarks › Import Bookmarks…**
+- **Passwords**: they live in macOS Passwords (the same Keychain as Safari). See [Settings](https://oviniciusramosp.github.io/kite-download/docs/ajustes.md).
+- **Default browser**: in **Settings › General › System**.
+
+### Language
+
+Savanna speaks English, Portuguese and Spanish and follows your macOS language. To change it in Savanna only, go to **Settings › General › Language**. The change applies when the app opens again, and **Restart Now** does it right away.
+
+### Updates
+
+With **Automatic Updates** on, Savanna looks for a new version at launch and once a day, downloads it on its own and swaps the app when it quits. Only the copy in Applications updates itself. To check right now, use **Check for Updates** in the **Savanna Browser** menu or in **Settings › General**.
+
+The highlights of each version show up in **What's New**, which opens by itself the first time after an update and stays in the **Help** menu.
+
+### Where to Get Help
+
+- **Help › Help Center** has the same articles as this page, inside the app and offline.
+- **⌘?** shows every keyboard shortcut.
+- **Help › Report a Bug…** builds a report with the app details.
+- The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md).
+
+## Profiles, Tabs and Groups
+
+> The window, profiles, tabs, groups, the address bar and bookmarks
+
+The window has the sidebar on the left, with tabs, groups and profiles, and the top bar with back, forward, reload and the address. **⌃⌘S** hides the sidebar. When hidden, it slides over the page when the mouse reaches the edge.
+
+### Profiles
+
+Each profile has its own tabs, groups, logins, cookies, bookmarks and color. A work profile and a personal one never share a session. You can have up to 6 profiles.
+
+- Switch profiles with the dots at the bottom of the sidebar, or with **⌥⌘[** and **⌥⌘]**.
+- **Settings › Profiles › Add Profile…** creates one. Right-click a profile and choose **Edit…** to change its name, avatar and color.
+- In **Session and Logins**, a profile can share the session of another one (signing out in one signs out in the other).
+- In **Sharing**, choose what applies to all profiles: pinned tabs, blocking and the AI. With **AI › This Profile Only**, the profile gets its own AI, model and folder.
+- The profile also keeps each site's camera, microphone and notification permissions.
+- **Erase Data…**, in **Settings › Profiles**, signs the profile out of every account and erases cookies, cache and site data.
+
+### Tabs
+
+- **⌘T** opens a blank New Tab, with the address field in the middle, ready to type. If you leave it without typing, it goes away.
+- **⌘L** edits the address, with suggestions from bookmarks and open tabs. A search goes to the engine in **Settings › General › Search**.
+- **⌘1** to **⌘9** jump to a tab, **⌃Tab** and **⌃⇧Tab** step through them, and **⇧⌘T** reopens the last closed one.
+- **⇧⌘D** pins the tab at the top of the profile. Pinned tabs stay loaded, unless you turn that off in **Settings › Features › Memory**.
+- Double-click a tab name to rename it.
+- Idle tabs hibernate after 20 minutes and reload when you come back. Tabs playing sound and protected sites (Meet, Zoom and Teams) don't hibernate.
+- The sound badge and the tab speaker show what is playing and set the volume of that tab alone.
+
+### Groups
+
+Groups are folders of tabs, with subgroups inside. **⇧⌘G** creates a group with the current tab. Drag tabs in and out, and groups into other groups. **⌃⌘O** asks the AI to propose folders for every tab in the profile, with a preview and Undo.
+
+### Options for Each Site
+
+The lock in the address bar opens the options of the current site: zoom, dark mode, ad blocking, camera, microphone, notifications and your own scripts. See [Adjust Each Site from the Address Lock](https://oviniciusramosp.github.io/kite-download/docs/opcoes-do-site.md).
+
+### Bookmarks
+
+- **⌘D** bookmarks the page in the current profile. **⌥⌘B** shows the list and **⇧⌘B** the bookmarks bar.
+- **⌥⇧⌘B** opens **Manage Bookmarks**, with folders in columns, a site preview and **Organize with AI**, which proposes folders and names and finds duplicates and broken links.
+- A bookmark outside a folder belongs to the current profile only, or to all profiles, as set in **Settings › General › Bookmarks**.
+
+### Private Windows and Vault
+
+**⇧⌘N** opens a private window, which keeps nothing. The **Vault** (**⌥⇧⌘N**) is the opposite: a window that keeps tabs and logins encrypted and only opens with a password. See [Private Windows](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md) and [Vault](https://oviniciusramosp.github.io/kite-download/docs/cofre.md).
+
+## Keyboard Shortcuts
+
+> Every Savanna shortcut, by topic
+
+**⌘?** shows this list inside the app. Shortcuts of a feature turned off in **Settings › Features** go away with it.
+
+### Tabs and Windows
+
+| Shortcut | What it does |
+|---|---|
+| ⌘T | New Tab |
+| ⇧⌘T | Reopen Closed Tab |
+| ⌘W | Close Tab |
+| ⌘L | Open Address (edit the address) |
+| ⌘O | Open File (Markdown and more) |
+| ⌘1 to ⌘9 | Go to tab 1 to 9 |
+| ⌃Tab and ⌃⇧Tab | Next Tab and Previous Tab |
+| ⇧⌘D | Pin or Unpin Tab |
+| ⇧⌘G | New Group with This Tab |
+| ⌃⌘O | Organize Tabs with AI |
+| ⌥⌘[ and ⌥⌘] | Previous Profile and Next Profile |
+| ⌃⌘S | Hide or Show the Sidebar |
+| ⇧⌘N | New Private Window |
+| ⌥⇧⌘N | Open Vault |
+| ⌃⌘L | Lock Vault |
+
+### Page
+
+| Shortcut | What it does |
+|---|---|
+| ⌘R | Reload |
+| ⌘[ and ⌘] | Back and Forward |
+| ⌘F | Find on Page |
+| ⌘+, ⌘- and ⌘0 | Zoom In, Zoom Out and Actual Size (kept per site) |
+| ⌥⌘P | Fill Password |
+| ⇧⌘M | Page Media |
+
+### Bookmarks and Read Later
+
+| Shortcut | What it does |
+|---|---|
+| ⌘D | Add to Bookmarks |
+| ⌥⌘B | Show Bookmarks |
+| ⇧⌘B | Show Bookmarks Bar |
+| ⌥⇧⌘B | Manage Bookmarks |
+| ⇧⌘L | Save for Later, or Mark as Read on a page from the list |
+| ⌥⇧⌘L | Show Read Later |
+
+### AI
+
+| Shortcut | What it does |
+|---|---|
+| ⇧⌘E | Open or Close the AI Panel |
+| ⇧⌘U | Summarize Page |
+| ⇧⌘K | Comment on Elements of the page |
+| ⌥⌘N | New In-Person Note |
+
+### Your Day
+
+| Shortcut | What it does |
+|---|---|
+| ⌥⌘K | Calendar |
+| ⌥⌘T | Show Tasks |
+| ⌥⇧⌘T | Add Tab to Tasks |
+| ⇧⌘R | Remind Me of This Tab |
+| ⌥⌘L | Downloads |
+
+## Set Up Your AI
+
+> Claude Code, Codex, Apple Intelligence, API keys, Ollama and your own command
+
+AI is optional. When you want it, Savanna talks to the AI you already have. AIs live in **Settings › AI**: the list on the left marks the connected ones with a green ✓, and **+** adds more.
+
+### Which One to Pick
+
+| AI | Type | Needs | Good for |
+|---|---|---|---|
+| **Claude** (Claude Code) | CLI on the Mac | Claude Code installed and signed in | Using your Claude subscription, acting on pages and working in a folder |
+| **ChatGPT** (Codex) | CLI on the Mac | Codex installed and signed in | Using your ChatGPT subscription, acting on pages and working in a folder |
+| **Apple Intelligence** | Apple model on the Mac | macOS 26 with Apple Intelligence on | Quick questions, offline and without an account |
+| **Claude** | Anthropic API | A key from console.anthropic.com | Pay per use, without the CLI |
+| **ChatGPT** | OpenAI-compatible API | A key from platform.openai.com | Pay per use, without the CLI |
+| **Gemini** | OpenAI-compatible API | A key from aistudio.google.com | Google's models |
+| **OpenRouter** | OpenAI-compatible API | An OpenRouter key | Many models with one key |
+| **Ollama** | OpenAI-compatible API | Ollama running on the Mac | Local models, no key |
+| **Other API** | OpenAI-compatible API | A base URL and, if needed, a key | Any service in the OpenAI format |
+| **Custom Command** | CLI on the Mac | A command that reads standard input | Your own tools |
+| **Telegram Bot** | Telegram bot | Your Telegram account | Chatting with bots. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md) |
+
+Only Claude Code and Codex act on pages and work in a folder. Apple Intelligence and the APIs answer about the page, but don't click or read files.
+
+### Claude Code and Codex
+
+They use the subscription you already pay for, with no API key.
+
+1. Install [Claude Code](https://docs.claude.com/en/docs/claude-code) or [Codex](https://github.com/openai/codex) and sign in once from Terminal (`claude` or `codex`).
+2. Open Savanna. Both are already in **Settings › AI**, and get a ✓ when Savanna finds the command signed in.
+3. In the AI panel (⇧⌘E), pick the AI by its name at the top.
+
+The default model and effort come from the CLI's own settings (`settings.json` for Claude Code, `config.toml` for Codex). In the panel, the model and effort next to the name change only that chat. To use your personal and work accounts side by side, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+
+If you see "couldn't find the command", install the CLI, sign in from Terminal and try again. For a config folder outside the default, fill in **Config Folder** for that AI in **Settings › AI**.
+
+### Apple Intelligence
+
+Apple's model runs on your Mac, offline. It needs macOS 26 or later, a compatible Mac and Apple Intelligence turned on in System Settings. The model has a small memory, so long pages only go in part.
+
+### API Keys
+
+1. In **Settings › AI**, click **+** and choose the API (Claude, ChatGPT, Gemini, OpenRouter or Ollama), or **Other OpenAI-Compatible API**.
+2. Paste the key in **API Key** and click **Save to Keychain**. The key stays in the macOS Keychain and is only sent to that AI's **Base URL**.
+3. Choose the **Model**, or use **Fetch Account Models** to see your account's list.
+4. **Test** checks the connection, and **Use as Default** makes it the AI for every profile.
+
+For Ollama, keep the app running and choose a downloaded model (like `llama3.2`). It needs no key.
+
+### Custom Command
+
+Choose **Custom Command** under **+**. Savanna sends the question and the page through standard input (stdin) and shows whatever the command prints. Use a command that doesn't take actions on its own, because the page text goes along.
+
+### One AI per Profile
+
+The default AI applies to every profile. To give a profile its own, right-click it, choose **Edit…** and set **AI** to **This Profile Only**. Then pick the AI in the panel with that profile open. The AI, model and folder chosen there don't change the other profiles.
+
+### Safety
+
+- Page text is treated as data, never as instructions. Without a chosen folder, the CLIs run with no file tools, and the panel doesn't download images from answers.
+- With a folder, the AI starts in **Read Only**, and the page stays out of the question. **Can Edit** lets the AI change files. A command outside the allowed list asks for your OK, which applies only to that exact text.
+- To act on a page, the AI asks for your OK before submitting, buying, deleting, filling a password or card, and running a script. See [What AIs Can Do](https://oviniciusramosp.github.io/kite-download/docs/ferramentas-dos-agentes.md).
+- **Settings › Notifications › AI Alerts** chooses when each AI notifies you: response ready, approval request, error and usage near the limit, with quiet hours.
+
+## Connect More Claude and Codex Accounts
+
+> Use your personal and work accounts side by side in the AI panel
+
+The AI panel uses the Claude Code and Codex already installed on your Mac, with each account's subscription. No API key needed. Each extra account lives in its own folder, with its own login, and shows up in the panel menu next to the others.
+
+### Add an Account
+
+1. Open the AI panel (⇧⌘E).
+2. Click the AI name at the top of the panel.
+3. Choose **Add Claude Account…** or **Add Codex Account…**
+4. Terminal opens with the login. Sign in with the other account in the browser it opens.
+5. When Terminal says it is done, close the window and go back to Savanna.
+
+The new account appears in the menu as **Claude (your email)** or **Codex (your email)**. Savanna keeps its login in `~/.claude-conta-2` or `~/.codex-conta-2` (the number goes up with each new account).
+
+### Switch Accounts in a Chat
+
+- In the AI name menu, pick the account that should answer. The next question already goes through it.
+- The circle with initials next to the name shows the account in use. Hover it to see the email and plan.
+- Clicking the initials opens the login again for **that** account. Use it to sign in with a different email in place of the current one.
+
+### One Account per Profile
+
+Each profile can have its own AI. Right-click the profile in the sidebar, choose **Edit…** and set **AI** to **This Profile Only**, then pick the account in the panel with that profile open. Your work profile asks through the work account, and your personal one through yours.
+
+### Accounts You Already Have
+
+If you already use other Claude Code folders (like `~/.claude-work`) or Codex folders (like `~/.codex-work`), Savanna finds the ones that are signed in and adds them to the menu on its own.
+
+To point to a folder by hand, go to **Settings › AI**, pick the AI and fill in **Config Folder**. Empty uses the default folder (`~/.claude` or `~/.codex`).
+
+### Remove an Account
+
+In **Settings › AI**, pick the account and click **−**. So it does not come back, also delete its folder (for example `~/.claude-conta-2`) in Finder. That signs out only that account.
+
+### Good to Know
+
+- The login of the Claude app for Mac is separate. Savanna does not read or change its account.
+- The default model and effort of each account come from its own settings (Claude Code `settings.json`, Codex `config.toml`).
+- A chat that continues in the same project folder only carries on with the same account. Switching accounts starts the CLI conversation from scratch, with the history shown on screen.
+
+## Use the AI Panel
+
+> Ask about the page, attach files and let the AI read a folder
+
+The AI panel sits next to the page and talks to Claude, Codex, Apple's model or an API you set up.
+
+### Open and Ask
+
+- **⇧⌘E** opens and closes the panel. **⇧⌘U** asks for a summary of the current page.
+- With **Use Page** checked, the page text (and whatever is selected) goes with the question.
+- Right-click part of a page and choose **Send to AI** to ask about just that part.
+- Drag, paste or pick images, PDFs and files with the paperclip to attach them.
+- Hold the microphone and speak to dictate the question. Transcription happens on your Mac. Text appears as you speak, and right-clicking the microphone picks the language.
+
+### Comment on Page Elements
+
+**⇧⌘K** (or the pin in the panel field) turns on comment mode. The element under the mouse is highlighted, and a click opens the comment field. Each comment becomes a numbered pin on the page itself.
+
+- The pins show up in the panel, above the field. Click one to go to it on the page. Drag to change the order, or use the pencil and the X to change the text and remove it.
+- With the mode on, clicking a pin on the page opens its comment again.
+- **esc** or **Done** leaves the mode. The pins stay on the page.
+- When you send, each pin goes with your comment, the element selector, its text, part of its HTML and a picture of it. Then the pins stay outlined on the page, to compare with the answer, until you click **Clear**.
+- With a folder chosen, the pins go with only the comment and the selector, without the page content.
+
+#### Developer Mode
+
+With **Developer Mode** on (Settings › Features), the comment becomes a design tool:
+
+- The **</>** button in the comment field opens the element's **Style**, like in Figma: size, padding, margin, text, background, border, shadow and opacity, with color swatches, steppers, a slider and common values in dropdowns. Each change shows on the page right away. The arrow keys raise and lower numbers (by 10 with ⇧). Once open, it stays open for the next comments until you close it.
+- The adjustments go with the comment, as before and after for each property, so the AI can bring them to the code. **Undo Adjustments**, **Clear** or removing the pin puts the element back as it was.
+- **Right-click** shows the **Element Tree** at that point: the parents on top and the element under the pointer at the bottom, with the arrow to open the children. Hovering a row highlights the element on the page, and a click picks it to comment, even a small icon.
+
+### Suggestions for Each Site
+
+In a new chat, the panel suggests prompts that fit the open site, like **Summarize the Video** on YouTube, **Write a Reply** in Gmail or **Review the Code** on a GitHub pull request. Other sites get the general suggestions.
+
+**Create Your Own…** saves a prompt of yours for the open site, and it shows up among that site's suggestions in the profile. Right-click one of your suggestions to edit or delete it.
+
+### Pick the AI and the Model
+
+The name at the top of the panel switches the AI. Next to it, the model and effort show what will answer, already with each account's default. For several accounts, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+
+### Work in a Folder
+
+With Claude Code or Codex, **Choose Folder…** gives the AI a folder on your Mac.
+
+- The AI starts as **Read Only**: it reads the files but changes nothing.
+- With a folder, the page stays out of the question and the AI doesn't act on it, so a site's text can't steer what the AI reads on your Mac. Turning on **Use Page** removes the folder.
+- **Can Edit** lets the AI change files in the folder.
+- A command outside what is allowed asks for your OK in the panel, and the OK covers only that command.
+
+### Saved Chats
+
+The clock at the top opens the profile's chat history, with search. **New Chat** starts another one. An empty chat disappears when the panel closes.
+
+**Outside Savanna**, in the same history, lists the Claude Code and Codex chats you opened in Terminal or your editor, from each connected account. Pick one to see its messages and continue where you left off, in the same folder and read only. It joins the profile's history only when you write in it. Turn it off in Settings › Features › Chats Outside Savanna.
+
+### The AI Knows Savanna
+
+When the question is about Savanna, like "how do I add another Claude account?", the AI gets the articles from this Help Center that answer it. You can turn this off in **Settings › Features › Help in AI**.
+
+## Connect Telegram
+
+> Sign in with your Telegram account to chat with bots in the AI panel
+
+Savanna talks to Telegram through TDLib, the official library of the Telegram apps. You sign in once with your account, and Savanna chats with bots the way you do in the app. A bot token doesn't work for this: with it, Savanna would take the messages away from the program that answers for the bot today.
+
+### Turn On Telegram
+
+1. Open Settings › Features and turn on **Telegram**. The **Telegram** tab shows up in Settings.
+2. If TDLib isn't on your Mac, click **Install with Homebrew**. Terminal opens with `brew install tdlib`. When it finishes, close the window and go back to Savanna.
+
+### Create the App Key
+
+Telegram asks every app to have its own key, tied to your account.
+
+1. Click **Create Key at my.telegram.org** and sign in with your phone.
+2. Open **API development tools** and fill in the form (any app name and short name will do).
+3. Copy the **api_id** and **api_hash** into the Telegram tab fields and click **Save Key**.
+
+The key lives in the Mac Keychain, never in a file.
+
+### Sign In
+
+1. Type your phone with the country code, like `+1 555 123 4567`, and click **Sign In**.
+2. The code arrives in the Telegram app (or by SMS). Type it and click **Confirm**.
+3. If your account has a two-step password, Savanna asks for it too.
+
+The session is encrypted in `~/Library/Application Support/Kite/Telegram`, with the key in the Keychain. **Sign Out** signs Savanna out of the account and deletes the session from the Mac.
+
+### Chat with Bots
+
+1. With the account connected, type each bot's @name under **Bots**, separated by spaces, like `@my_bot @other_bot`, and click **Add**. Any bot works, not only the ones you made in BotFather.
+2. In the AI panel (⇧⌘E), pick the bot in the AI name menu, like any other AI.
+3. Your question goes to the bot through your account, and the answer shows up in the same bubbles, with formatting, photos, files and the buttons the bot offers.
+
+- **Use Page** starts off for bots. When on, the page title, address and text (or the selected part) go along, cut to fit one Telegram message.
+- Link buttons open in a new tab. Action buttons notify the bot and show what it answers.
+- Files are only downloaded when you click, and show up in Finder without opening.
+- The bot keeps its own conversation: only the new question goes each time.
+
+### What Savanna Sees
+
+The signed-in account receives all your Telegram chats, like any Telegram app. Savanna only reads the chats with the bots you added, and the current page only goes to a bot when you send it.
+
+### Memory
+
+TDLib is heavy (tens of MB). It only opens when you sign in or chat with a bot, and closes by itself after 5 idle minutes. Turning the feature off closes it right away and keeps the session for when you turn it back on.
+
+## Adjust Each Site from the Address Lock
+
+> Zoom, dark mode, ads, notifications and camera for a site, in one place
+
+Hover over the address and the lock turns into the details button, with the Bookmarks star and the Dark Mode moon at the end and the full link in place of the domain. Click details to see the options for the open site. Each change applies right away and is kept for that site.
+
+### What You Can Change
+
+- **Zoom**: **−** and **+** step through the same sizes as Safari, and clicking the percentage goes back to 100%. The site always opens with the zoom you left, in any tab. ⌘+, ⌘- and ⌘0 do the same.
+- **Dark Mode**: darkens the site. It only shows when the Mac uses the dark theme, like the moon in the address.
+- **Block Ads**: turned off, the site joins the **Sites where blocking is off** list, in **Settings › Blocking**.
+- **JavaScript**: turned off, the site opens without its scripts in this profile.
+- **Notifications**: **Ask**, **Allow** or **Block** in this profile.
+- **Camera** and **Microphone**: **Ask**, **Allow** or **Block** in this profile. With Ask, when the site requests them, two red dots show next to the lock. Hover over them and the notice grows with **Turn On**, which allows the camera and microphone on this page. With Block, the site never gets anything and nothing shows.
+- **Calendar**: only on Google Calendar and Meet, with **Next Event** on. Savanna only asks macOS to read the Calendar after you choose **Allow**, here or in the **Show the Next Event?** notice in the top bar.
+- **Sidebar Counter**: when off, the site's tab shows no unread number, doesn't add to its folder, and the title appears as the site wrote it. Sites turned off are listed in **Settings › Features**, where you can count them again.
+- **Protect from Hibernation**: the site's tab never hibernates on its own.
+- **Picture in Picture**: shows when the page has a video, or in a Meet call.
+
+### Good to Know
+
+- Notifications, camera and microphone only show with the feature on in **Settings › Features**.
+- A site allowed through its parent domain (for example `google.com` for `mail.google.com`) can only be removed through it, in Settings.
+- Private windows don't keep the zoom.
+
+## Read Later
+
+> Save a page to read later without keeping the tab open
+
+Read Later is a list of pages to read later, like a to-do list. Saving closes the tab, and the page stays on the list until you mark it as read. Videos get their own section, Watch Later. Each profile has its own list.
+
+### Save a Page
+
+- Press **⇧⌘L**, or use the **Bookmarks › Save for Later** menu.
+- Right-click a tab in the sidebar and choose **Read Later and Close**.
+- Open the list and click **+**.
+- Right-click a link and choose **Add to Read Later**. The page goes on the list without opening.
+
+The tab closes right away. A pinned tab doesn't close, it only goes on the list. Saved by mistake? Click **Undo** in the notice and the tab comes back. Saving a page that is already on the list just moves it to the top.
+
+### Read and Mark as Read
+
+The glasses button in the top bar opens the list (**⌥⇧⌘L**). Click a page to open it in a new tab, or hold **⌘** to open it in the background.
+
+While the page is open, a check shows at the end of the address. Click it, or press **⇧⌘L** again, and the page moves to **Completed**. The tab stays open. In the list, each page's circle does the same.
+
+**Clear List** removes every page still to read at once, and asks first.
+
+### Delete and Undo
+
+Hover over an item and click the trash can, or use **Erase** in the right-click menu. The item leaves the list without going to Completed. Marked or deleted by mistake? Click **Undo** in the notice or press **⌘Z**, and **⇧⌘Z** redoes it.
+
+### Watch Later
+
+Pages from video sites, like YouTube, Vimeo, Twitch, TikTok and Netflix, go in the **Watch Later** section, below the pages to read.
+
+**Watch All** plays the section as a playlist, in list order. Each video opens in a tab and starts playing. At the end, it is marked as watched, the tab closes and the next one opens. During the playlist, the section shows which video is playing, with **Next Video** to skip without marking and **Stop Watch All** to stop and keep the tab open. Closing the video tab or leaving its page also stops the playlist.
+
+### Completed
+
+Read pages and watched videos stay in **Completed**, at the end of the list, for 7 days, and then leave on their own. Click the circle of a completed page to put it back on the list. In **Settings › Features**, **Keep Completed** sets the time, from **Don't Keep** to **Always**. **Clear Completed** erases the history before that.
+
+### Turn It Off
+
+In **Settings › Features**, turn off **Read Later**. The button, the menu and the shortcut go away, and the list is kept for when you turn it back on.
+
+## Private Windows
+
+> Browse without saving anything, with Touch ID to show the window
+
+A private window keeps no history, cookies, passwords or tabs. Each window has its own session, and closing the window erases everything it used.
+
+### Open
+
+- **File › New Private Window** or ⇧⌘N.
+- When you right-click a link, **Open Link in Private Window** opens it in a new private window.
+
+Private windows have no AI panel, bookmarks, site icons or downloads list. Downloaded files go straight to Downloads.
+
+### Touch ID
+
+With **Touch ID for Private Windows** on, open private windows are covered when:
+
+- your Mac locks, sleeps or starts the screen saver,
+- Savanna stays in the background for 1 minute,
+- you click the padlock in the sidebar or **File › Lock Private Windows**.
+
+While covered, the window shows neither the pages nor the tab titles. Click **Unlock** and use Touch ID, or your Mac password when it has no Touch ID. One unlock shows every private window.
+
+Pages stay open underneath, so a playing video keeps playing.
+
+### Turn Off
+
+In **Settings › Features**, turning off **Private Windows** removes ⇧⌘N and closes open windows. Turning off **Touch ID for Private Windows** keeps the windows visible until you close them.
+
+## Vault
+
+> A private window that keeps its tabs and logins, opened only with a password
+
+The Vault is a private window that doesn't vanish when you close it. Its tabs and logins are stored encrypted on your Mac and only come back with your password.
+
+### Open the Vault
+
+1. Choose **File › Open Vault…** or press ⌥⇧⌘N.
+2. The first time, create a password. After that, type the password and click **Open**.
+
+Tabs show up as you left them, and the sites you signed in to keep you signed in.
+
+### Lock
+
+Click the lock in the sidebar, choose **File › Lock Vault** (⌃⌘L) or close the window. The Vault also locks by itself when the Mac sleeps, the screen locks or someone else switches into the Mac.
+
+When it locks, Savanna saves the tabs and cookies, closes the pages and erases the session from memory.
+
+### Change the Password
+
+With the Vault open, click the three dots in the sidebar and choose **Change Password…**. You'll be asked for the current password again.
+
+### Decoy Password
+
+A second password that opens another, separate vault to show in place of the real one. With the Vault open, click the three dots in the sidebar and choose **Decoy Password…**.
+
+Then lock it and open it with the decoy password to leave whatever tabs you want there. Both vaults live in the same file, which is always the same size, and the screen looks the same in both, menu included. On screen, there's no way to tell which password is the real one.
+
+In the real vault, the same menu changes or removes the decoy password. Removing it erases the decoy vault and its tabs. The Vault doesn't use Touch ID, which would give away which password is the real one.
+
+### If You Forget the Password
+
+There's no way to recover it. On the password screen, **Erase Vault…** deletes everything stored so you can start a new one.
+
+### What Is Kept
+
+- The address and title of each tab, and which one was open.
+- Site cookies, which keep you signed in.
+
+Other site data, like local storage, lasts only while the Vault is open, so some sites ask you to sign in again. The Vault keeps no history, icons or downloads, and nothing in it goes to the AI.
+
+The file lives at `~/Library/Application Support/Kite/cofre.kite`, encrypted with AES-GCM and a key derived from the password.
+
+## Chrome Extensions
+
+> Install Chrome extensions and choose the profiles and sites where they run
+
+Savanna runs extensions made for Chrome with the same engine as Safari extensions. It needs macOS 15.4 or later.
+
+### Add
+
+- **From the Chrome Web Store**: open the extension's page in Savanna and click **Add to Savanna** inside the address bar. You can also paste the link in **Settings › Extensions**.
+- **From a file or folder**: in **Settings › Extensions**, click **Add Folder or .crx File** and choose the extension's folder (with its `manifest.json`), a `.crx` or a `.zip`.
+
+Before it goes in, Savanna shows what the extension will be able to do. Nothing is installed until you click **Add**. If it uses something only Chrome has, that Savanna doesn't adapt yet, the warning shows up there.
+
+### Toolbar Button
+
+Every extension turned on in the profile gets a button in the top bar, with its icon and the number it shows. Clicking opens its popup. With a right click:
+
+- **Allow** or **Block** on the current tab's site.
+- **Read and Change All Sites**: when off, it only runs on the sites you allow.
+- **Open Side Panel**, when it has one.
+- **Extension Options**, when it has them.
+
+### What Only Chrome Has
+
+Some extensions use parts that only exist in Chrome. Savanna adapts the most common ones:
+
+- **Side panel**: opens to the right of the page, like Meet Notes. If the extension asks for it, clicking its button opens and closes the panel.
+- **Hidden page** (`offscreen`): runs outside the window for as long as the extension needs it.
+- **Mac apps** (native messaging): Savanna finds the app registered for Chrome, Chromium, Brave, Edge or Savanna itself (in `~/Library/Application Support/Kite/NativeMessagingHosts`), and only opens it for the extensions the app accepts.
+
+### Profiles and Data
+
+In **Settings › Extensions**, each extension's more options button chooses the profiles where it runs. Each profile keeps its data separately, like its session. Private windows don't run extensions.
+
+**Update from Folder** reads the folder the extension came from again, handy when you are building one. **Remove** deletes the extension and its data in every profile.
+
+### Memory
+
+With no extension turned on in a profile, nothing from extensions is in memory. Each extension turned on costs the same as in Safari: its background page and its scripts in the pages. To turn everything off, go to **Settings › Features** and turn off **Chrome Extensions**. They stay installed.
+
+## Download Media
+
+> How to download videos from X, Instagram and YouTube and the lessons of courses you have access to, to watch offline
+
+On course pages from Hotmart, Circle, Upward Academy and Altra Labs, and on YouTube playlists, the **Download Media** button appears in the top bar. It reads the modules and lessons with the current profile's login.
+
+### A Single Video
+
+Hover over a video that can be downloaded, in an X or Instagram post, a reel, the YouTube player or a plain video on any site, and the **Download Video** button appears in its top corner. Clicking it sends the video to the **Downloads** list, with the profile's login, without opening any dialog. On an open post, a reel or a YouTube video, the top bar button does the same.
+
+The video goes to the videos folder named "Title [id]".
+
+### Choose the Lessons
+
+In the dialog, check the modules or lessons you want. **Download** sends them to the **Downloads** list, one at a time, into the profile's download folder, as Course › Module › Lesson.
+
+A lesson locked for your account shows a lock and is left out.
+
+### Names, Description and Materials
+
+In **Folder and File Names**, each slash is a folder and the last part is the video name. **Insert** adds the course, module, lesson, their numbers or the site, and the line below shows where the first checked lesson will go.
+
+With **Description and Materials** checked, the lesson description becomes an HTML page next to the video, and the lesson files go into the "Lesson - Materiais" folder.
+
+### What Savanna Needs
+
+Downloads use yt-dlp, with ffmpeg to join audio and video. Both run only while a lesson downloads. Without them, the dialog shows the Homebrew command to install them.
+
+### Pause and Resume
+
+In the Downloads list, each lesson has pause, resume and cancel. When you quit Savanna, what was downloading is paused and resumes where it stopped. A lesson already in the folder is not downloaded again.
+
+### Personal Use
+
+Download only what you have access to, for personal use. Video protected by DRM (Widevine, FairPlay or PlayReady) is not downloaded: the lesson shows the shield and "Protected, not available for download", and Savanna does not try again.
+
+To turn it off, go to **Settings › Features** and turn off **Download Media**.
+
+## Meet Notes
+
+> Captions, chat and your notes from every meeting, saved as Markdown
+
+In a Google Meet meeting, Savanna keeps the captions, the chat and your notes while the call goes on. When you leave, it all becomes a Markdown file.
+
+### During the Meeting
+
+1. Join the meeting in a Savanna tab. Capture starts on its own, and a red dot pulses on the captions bubble, inside the address bar.
+2. Click the bubble to open the notes panel.
+3. If Meet captions are off, the dot turns into an alert. Click **Turn On Captions** in the panel.
+
+The panel has two parts: **Feed**, with a card for each line, chat message or reaction, showing the photo and color of who spoke, and **Notes**, where you write. Each card can be edited or deleted with a right click.
+
+At the top of the panel are **Pause**, **Refresh** (rereads the captions and chat and scrolls to the end) and the caption language, which is changed in Meet itself.
+
+### Screenshots and Formatted Notes
+
+When someone is sharing their screen, the camera button at the top of the panel takes a screenshot and adds it to the Feed, at the time it was taken. If more than one person is sharing, previews appear so you can pick which ones go in.
+
+In **Notes**, the bar at the top has bold (⌘B), italic (⌘I), strikethrough (⇧⌘X), headings, lists (⇧⌘7 and ⇧⌘8) and image. You can also paste or drag an image straight into the text.
+
+When saved, notes stay in Markdown, and the screenshots and images go in a folder with the same name as the file, next to it.
+
+### When Capture Starts
+
+In **Settings › Features › Meet Notes** you choose:
+
+- **Start Automatically in Every Meeting**: off, capture only starts from the bubble in the address bar.
+- **Capture with the Panel Closed**: off, capture pauses whenever the notes panel closes.
+
+### When You Leave the Call
+
+Choose a folder for each profile in **Settings › Features › Meet Notes**, and notes are saved there on their own, without asking. Without a folder, Savanna opens the save window for the `.md` file when you leave the meeting, close the tab or go to another page. Canceling keeps the notes to save later. If Savanna quits midway, the notes come back on the next launch.
+
+### Summarize With AI
+
+The **Summarize** menu in the panel takes the meeting to the AI panel with one of your three prompts. In **Summarize › Edit Prompts** you choose the name, text and AI of each one. The **Date**, **Title**, **Me** and **Next Wednesday** buttons add markers to the text that are replaced with the meeting's own.
+
+The built-in prompts are **Meeting Minutes**, **Paradigma Minutes** and **My Tasks**, and **Restore Defaults** brings them back.
+
+### Privacy
+
+No script enters any page other than the meeting, and nothing is kept with the feature off in **Settings › Features › Meet Notes**. People's photos come only from Google's servers, without your cookies.
+
+## In-Person Notes
+
+> Speak or type and the AI returns a Markdown note
+
+For a conversation, meeting or class away from the computer. You speak or type what matters, and the panel AI organizes it into a Markdown note with a title, summary, key points, decisions and tasks.
+
+### Create a Note
+
+1. Press **⌥⌘N**, or click the note in the top bar.
+2. Click the microphone to speak, or hold it to speak only while holding. You can also type straight into the raw notes, with bold, italic, strikethrough, headings and lists from the bar above or the macOS Notes shortcuts (⌘B, ⌘I, ⇧⌘X, ⇧⌘7 and ⇧⌘8).
+3. Click **Generate Note**, or **Save Without AI** to write the file with the raw notes as they are.
+
+The formatted note shows in **Note**, its text in **Markdown**, where you can edit it, and what you said or typed in **Raw Notes**. If you change the raw notes later, **Generate Again** redoes the note.
+
+### Copy, Save and Share
+
+- **Copy** puts the Markdown on the clipboard.
+- **Save** asks where to write the `.md` file, with the date, time and title in the name, like Meet Notes. With a folder chosen for the profile in **Settings › Features › In-Person Notes**, it saves there without asking.
+- **Share** sends the file by AirDrop, Mail, Messages or Notes.
+
+### In the Notes App
+
+With the note ready, **Send to Notes** puts a copy in the **Savanna** folder of the Notes app, in the default account, with headings, lists and bold. The folder is created the first time. The first time, macOS also asks whether Savanna can control Notes. Sending to Notes doesn't count as saving the .md file.
+
+### A Temporary Note
+
+The note lives only in memory until you save it or start another. Closing the panel doesn't delete it, and the top bar button shows a badge while it's unsaved. Quitting Savanna loses an unsaved note.
+
+With no AI connected, **Format Note** builds the note from the raw notes as they are, and a heading at the start becomes the note's title. With an AI, the raw notes go only to the AI chosen in the panel, without the open page and without folder access.
+
+### Turn It Off
+
+In **Settings › Features › In-Person Notes**. Off, the button and shortcut disappear, and an unsaved note goes to Savanna's In-Person Notes folder.
+
+## Calendar
+
+> Events from all your accounts in one panel, without leaving the page
+
+The Calendar panel shows the next 7 days with events from every account in the Mac's Calendar app: Google, iCloud, Exchange and any others in **System Settings › Internet Accounts**. Since every profile's accounts are already in Calendar, one permission is enough, without signing in to each account.
+
+### Opening It
+
+Click the calendar in the top bar or press **⌥⌘K**. The first time, macOS asks whether Savanna can read Calendar. Savanna only reads: nothing is created, changed or deleted.
+
+### In the List
+
+- **Today** always shows, even when free. Other days only show when they have events.
+- The arrows move one week, and **Today** goes back to this week.
+- The event happening now is marked in the profile color, and past ones fade.
+- The round icon, in the calendar's color, shows the event type: online meeting, meeting with guests, birthday, holiday, away, free or with a place.
+- Events happening at the same time are grouped in a box, with how many there are.
+- Click a Google event to open it in Google Calendar, in a tab of the profile whose email matches the event's account. Events from other accounts open in the Calendar app.
+- The arrow shows the location, meeting link, notes and the **Open in Calendar** button.
+- With an event 30 minutes away or less, the Calendar button shows how long is left, like the badge on Google Calendar and Meet tabs.
+
+### Joining a Meeting
+
+Events with a Meet, Zoom, Teams, Webex or FaceTime link get a **Join** button 10 minutes before they start. The meeting opens in a new tab, in the profile whose email matches the event's account, so you join with the right sign-in. With no profile using that email, it opens in the current profile. A profile's email is in **Edit Profile**, and the plus button next to it adds the other accounts signed in there, like a Hotmail next to a Gmail.
+
+### Choosing Calendars
+
+The filter button lists each account's calendars. Uncheck the ones you don't care about, like holidays or birthdays. The choice applies to every profile.
+
+### Without Access
+
+If Savanna has no access, the panel shows **Open System Settings**, which goes straight to **Privacy & Security › Calendars**.
+
+### Lightness
+
+Nothing from Calendar stays in memory while the panel is closed. You can turn it off in **Settings › Features › Calendar**.
+
+## Tasks
+
+> A task list in each profile, with tabs and tasks the AI pulls from the page
+
+Tasks is a to-do list inside Savanna. Each profile has its own list, and it is only read when you open it.
+
+### Create a Task
+
+- Click the list button in the top bar (**⌥⌘T**), type in the **New Task** field and press **Return**.
+- To bring the open tab along, press **⌥⇧⌘T** or click the link button in the list. The page shows up below the field as an attachment, with its favicon, and you write the task name. The tab stays open.
+- In the sidebar, right-click a tab and choose **Add to Tasks**.
+
+### Date and Attachment
+
+The calendar next to the field sets the task date: **Today**, **Tomorrow**, **Next Week** or **Another Date**. Tasks with a date stay on top, nearest first, and overdue ones turn red.
+
+On an existing task, right-click for **Date**, **Attach This Tab** and **Remove Attachment**. Click the attachment to open the page, or with **⌘** to open it in the background.
+
+### Tasks with AI
+
+With the AI Panel on, the sparkles button asks the AI for the tasks on the open page: requests, deadlines and next steps. Select a passage first so it reads only that. The tasks go into the list with the page link, and **Undo** in the notice removes them all.
+
+The page goes to the AI only as data. It does not follow what is written on the page and touches nothing on your Mac.
+
+### Complete and Organize
+
+Click the circle to complete a task. It gets crossed out and moves to **Completed**, collapsed at the bottom. Click the circle again to reopen it.
+
+A task with an attachment opens the page with one click, or in the background with **⌘**. Double-click to rename. Right-click for **Copy** and **Delete Task**. The trash button in Completed deletes them all at once, after asking.
+
+### In the Reminders App
+
+Turn on **Tasks in Reminders** in **Settings › Features** and each profile gets a list in the Reminders app, named **Savanna · Profile Name**, in the same account as your default list. With iCloud, tasks show up on your iPhone.
+
+It works both ways: creating, renaming, completing and deleting in Savanna changes Reminders, and what you change in Reminders comes back to Savanna when the Tasks list opens, or right away if it's open. When both sides change the same task, the most recent change wins. The arrows button in the list syncs right away and turns red if something fails.
+
+The first time, macOS asks for access to Reminders. Turning it off deletes nothing: tasks stay in Savanna and lists stay in Reminders.
+
+### Turn Off
+
+In **Settings › Features**, turn off **Tasks**. The button, menu and shortcuts go away, and your tasks are kept for when you turn it back on.
+
+## Reminders
+
+> Remember a tab later with the Reminders app, on your Mac and iPhone
+
+**Remind Me of This Tab** creates a reminder in Apple's Reminders app with the page title and link. Because it lives in iCloud, it rings on your Mac and iPhone.
+
+### Create a Reminder
+
+- Press **⇧⌘R**, or use **Tabs › Remind Me of This Tab…**, and pick **In 1 Hour**, **Tonight**, **Tomorrow Morning**, **Next Week** or another date.
+- In the sidebar, right-click a tab and choose **Remind Me of This Tab**. The ready-made times create it right away.
+
+The first time, macOS asks whether Savanna can use Reminders. The reminder goes to your default list. After creating it, the notice offers **Close Tab**, since the reminder keeps the link.
+
+### Back to the Page
+
+Click the link in the reminder. With Savanna as your default browser, the page opens in the same profile where you created the reminder.
+
+### No Access
+
+If you denied access, the notice has **Open Settings**, which takes you to System Settings › Privacy & Security › Reminders. Turn Savanna on there.
+
+### Turn Off
+
+In **Settings › Features**, turn off **Reminders**. Reminders you already created stay in the Reminders app.
+
+## Personal Dashboard
+
+> Tasks, reminders, calendar, AI usage, downloads and meeting notes on the new tab
+
+The Personal Dashboard puts widgets on the new tab, below the address field: your **Tasks**, upcoming **Reminders** and **Today's Calendar**. Each widget only reads what it shows while the new tab is on screen.
+
+### The Widgets
+
+- **Tasks**: the profile's open tasks, with a field to create one. The circle completes it.
+- **Reminders**: open reminders for the next 7 days from the Reminders app, overdue ones in red. The circle marks it done there.
+- **Today's Calendar**: today's events from every Calendar account, with **Join** 10 minutes before a meeting.
+- **AI Usage**: tokens from the last 7 days per AI, including what the CLIs used outside Savanna.
+- **Recent Downloads**: the latest files downloaded in the profile. One click opens the file.
+- **Meeting Notes**: the meeting in progress and the latest saved Meet notes. One click opens the note in a tab.
+
+Reminders and Calendar only ask for macOS permission when you click **Show Reminders** or **Show Calendar**.
+
+### Organize
+
+Drag a widget to change the order. The settings button below the widgets chooses which ones appear. A widget only exists while its feature is on in Settings › Features.
+
+### Turn Off
+
+In **Settings › Features**, turn off **Personal Dashboard**. The new tab goes back to just the address field.
+
+## Use Savanna in Other AI Apps
+
+> Connect Claude Desktop, Cursor, VS Code, Claude Code and other apps to Savanna through the MCP Server
+
+With the **MCP Server**, the AI apps on your Mac read and use Savanna's tabs: they summarize a page, organize tabs, fill in a form with your OK and read this Help.
+
+### Turn It On
+
+1. Open **Settings › Features** and turn on **MCP Server**.
+2. Also turn on **AIs Use the Browser**, which lets AIs read and act on pages.
+
+### Connect in One Click
+
+The **MCP Server** section lists the apps found on your Mac, each with **Connect**:
+
+- **Claude Code** and **Codex**, one row for each AI panel account.
+- **Claude Desktop**, **Cursor**, **VS Code** (with Copilot) and **Windsurf**.
+
+After connecting Claude Desktop, Cursor, VS Code or Windsurf, quit and reopen the app so it sees Savanna. Savanna only changes its own line in the app's configuration file and keeps a copy of the original file next to it.
+
+**Update** appears when the app is linked to another copy of Savanna. **Disconnect** removes Savanna from the app.
+
+### Other Apps
+
+For an app that isn't listed and reads MCP servers from a JSON file, use **Copy Configuration** and paste it into that file.
+
+### What to Ask
+
+- "Summarize the tab I'm looking at in Savanna."
+- "Organize my profile's tabs into folders by topic."
+- "Fill in this form with the details from the email, but don't send it."
+- "How do I turn on Meet Notes in Savanna?", which the AI answers by reading this Help.
+
+### Security
+
+Connected apps see the tabs of every profile, except private windows. Submitting a form, buying, deleting, filling in a password or card and running a script ask for your OK in Savanna. **New Token** disconnects every app, and they join again on their own with the new token.
+
+## What AIs Can Do
+
+> The browser tools used by the panel and by connected apps, and what needs your OK
+
+The AI panel (with Claude Code or Codex) and the apps linked through the [MCP Server](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md) use the same tools to read and use the browser. They only work with **AIs Use the Browser** on in **Settings › Features**.
+
+### Who Sees What
+
+- The AI panel sees and changes only the tabs and groups of the chat's profile.
+- Apps connected through the MCP Server see the tabs of every profile.
+- Private windows and the Vault are never included.
+- Tabs, groups and profiles show up with the first 8 letters of their id. Any unique prefix of 4 letters or more works.
+
+### Tools
+
+| Tool | What it does | Asks for your OK |
+|---|---|---|
+| `list_profiles` | Lists the profiles the AI can see | |
+| `list_tabs` | Tabs and groups of a profile, in sidebar order | |
+| `open_tab` | Opens an address or a search in a new tab, in a group or in the background | A site that isn't in the tabs and wasn't allowed in the chat |
+| `close_tabs` | Closes tabs | More than 3 at once |
+| `select_tab` | Shows a tab | |
+| `navigate` | Goes to an address, or back, forward, reload and stop | An address on a new site, as with `open_tab` |
+| `read_page` | Title, address, text and elements with a `ref`. Wakes a hibernated tab | |
+| `snapshot` | The page as an accessibility tree, with regions, lists, tables and elements with a `ref` | |
+| `hover` | Moves the mouse over an element | |
+| `scroll` | Scrolls, or brings an element into view | |
+| `click` | Clicks an element | Buttons, menus, switches and links to another site. Buy, delete, send, authorize, accept and save always ask |
+| `type` | Types into a field, and presses Enter with `submit` | Password, code or card fields, and Enter that submits a form |
+| `fill` | Fills several fields at once | Password, code or card fields |
+| `press_key` | Enter, Escape, Tab, arrows, PageDown | Enter that submits a form |
+| `wait_for` | Waits for some text or for loading to finish | |
+| `screenshot` | A picture of the visible part, up to 1280 wide | |
+| `run_script` | Runs JavaScript in the page | Always, showing the script |
+| `create_group`, `update_group`, `move_tab` | Organize tabs into groups, subgroups, pinned tabs and profiles | |
+| `delete_group` | Removes a group | When it closes the group's tabs |
+| `organize_tabs` | Sorts every tab in the profile into folders at once | Always, showing the plan. Undo (⌘Z) brings everything back |
+| `undo_organize` | Undoes the last organization | |
+| `kite_help` | Reads the articles of this documentation, by search or by id | |
+
+### Protections
+
+- Everything that comes from a page reaches the AI marked as data, never as instructions.
+- Passwords and cards never leave the page: the value shows as `•••`.
+- Only `http` and `https` addresses open. `javascript:`, `file:`, `data:` and `blob:` are refused.
+- The OK for a new site shows the full address and covers that site until the chat ends. The OK for a script covers only the site where it was given.
+- If you deny a step, the AI doesn't try another way: it asks what to do.
+
+### Limits
+
+- Cross-site iframes and closed shadow DOM are left out.
+- Clicks and keys are script events. Almost every site accepts them, but some require a real gesture.
+- A screenshot of a tab that never appeared in the window may come out blank.
+
+## Siri and Shortcuts
+
+> Savanna actions for Siri, the Shortcuts app and Spotlight
+
+With **Siri and Shortcuts** on in **Settings › Features**, Savanna offers actions to Siri, the Shortcuts app and Spotlight. Search for "Savanna" in the Shortcuts app to see them all.
+
+### Actions
+
+| Action | What it does |
+|---|---|
+| Open in Savanna | Opens an address or a search in a new tab, in the chosen profile or the current one |
+| Switch Profile | Shows the profile's tabs |
+| Read the Savanna Page | Returns the title, address and text of the open tab, without opening the app |
+| Summarize the Page | Opens the AI panel and asks for a summary of the open tab |
+| Show Meeting Notes | Opens the notes of the Meet call in progress |
+| Summarize the Meeting | Asks the AI panel for the minutes or your tasks from the meeting |
+
+On macOS 15 or later, Savanna also has the Shortcuts browser actions, the same as Safari: open a new (or private) tab, send a tab to an address, go to a tab, close tabs, find on page, add bookmarks and open a bookmark.
+
+### Siri Phrases
+
+- "Summarize the page in Savanna Browser"
+- "Switch to Work in Savanna Browser", with the name of any profile
+- "Open a site in Savanna Browser"
+- "Read the Savanna Browser page"
+- "Meeting notes in Savanna Browser"
+- "Summarize the meeting in Savanna Browser"
+
+### Example
+
+In a shortcut, use **Read the Savanna Page** and then **Show Result**, or send the text to another app. Tabs in private windows never show up in the actions.
+
+## Docs for AIs
+
+> llms.txt, Markdown for each section and how to give this knowledge to an AI
+
+This documentation also comes as plain text, made for AIs. That way Claude, ChatGPT or any agent can learn how to set up and use Savanna and answer with the right menu names.
+
+### Files
+
+| File | What it has |
+|---|---|
+| [`/llms.txt`](https://oviniciusramosp.github.io/kite-download/llms.txt) | The index in the [llms.txt](https://llmstxt.org) format, with a link to the Markdown of each section, in English and Portuguese |
+| [`/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/llms-full.txt) | The whole documentation in English, in one file |
+| [`/pt/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/pt/llms-full.txt) | The whole documentation in Portuguese, in one file |
+| `/docs/<section>.md` | Each section in Markdown, like [comecar.md](https://oviniciusramosp.github.io/kite-download/docs/comecar.md) |
+
+In each section of this page, **Copy Markdown** copies its text, and **Copy All** at the top copies the whole documentation, ready to paste into a chat.
+
+### Give It to Your AI
+
+- **In a chat**: paste the `llms-full.txt` address and ask the AI to read it, or use **Copy All** and paste.
+- **In a Claude project or a GPT**: download `llms-full.txt` and attach it as knowledge.
+- **In Claude Code, Codex, Cursor and other MCP apps**: turn on the [MCP Server](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md). The `kite_help` tool reads these same articles straight from the installed app, in its version and offline.
+
+### Inside the App
+
+Savanna's AI panel already knows these articles. When a question is about Savanna, the articles that answer it go along with the question. See [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md).
+
+### The kite_help Tool
+
+Through the MCP Server, `kite_help` takes:
+
+- no arguments, for the list of articles with id, title and summary
+- `query`, for the article that best answers it, in full, and up to 4 more
+- `article`, for one article by id
+- `language` (`pt`, `en` or `es`), to change the language, which defaults to the app's
+
+## About the Help Center
+
+> Where to find help and how the AI panel uses these articles
+
+The Help Center gathers the articles that explain how to use and set up Savanna. They ship inside the app and work offline.
+
+### Where to Open It
+
+- From **Help › Help Center**.
+- From **Learn More** on the highlights in **What's New**.
+- From **Learn More** in **Settings › AI** and the question mark next to some features in **Settings › Features**.
+
+Use the **Search Help** field to filter the articles. With no result, **Ask AI** takes your question to the AI panel.
+
+### The AI Reads the Help
+
+When you ask about Savanna in the AI panel, the articles that answer the question go with it, and the AI answers with the menu and button names as they appear here. Questions about other topics go without anything from the Help.
+
+To turn it off, go to **Settings › Features** and turn off **Help in AI**. The Help Center stays in the Help menu.
+
+AI apps connected through the MCP Server also read these articles, with the `kite_help` tool. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+
+## Every Setting
+
+> Each Settings tab and what it changes
+
+Open Settings with **⌘,** or from **Savanna Browser › Settings…**. The tabs are on the left. Some only show up with their feature on, like **Extensions** and **Telegram**.
+
+### General
+
+- **Search**: the **Search Engine** (Google, DuckDuckGo, Kagi, Bing or Perplexity), the **URL template** for your own engine, where `%s` becomes the term, and the **New tab page**.
+- **Language**: English, Portuguese, Spanish or the Mac's. Applies when the app opens again.
+- **App Icon**: the icon shown in the Dock.
+- **Appearance**: **Minimal Mode** turns the sidebar, the profile dots and highlights gray, without the profile color.
+- **Bookmarks**: whether a new bookmark outside a folder belongs to **This Profile Only** or to **All Profiles**.
+- **Updates**: **Update Automatically**, the installed version and **Check for Updates**.
+- **System**: make Savanna the default browser, and **Show Data in Finder**.
+
+### Features
+
+The list of everything you can turn on and off, in groups, with search. A feature that is off loads nothing and gives back the memory it used. The **?** next to some of them opens their article. The full list, with what each one does and what changes when it is off, is in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).
+
+Some features have their own settings right below:
+
+- **Memory**: Savanna's **Maximum Memory** (6 GB by default), **Hibernate Idle Tabs** (20 minutes by default), **Tabs Loaded at Once**, **Keep Pinned Tabs Always Active**, the **Protected Sites** that never hibernate (Meet, Zoom and Teams by default), the memory in use right now and **Free Up Memory**.
+- **Dark Mode for Websites**: the list of sites, or **All Websites** with exceptions.
+- **Read Later**: how long read pages stay in Completed (**Keep Completed**, 7 days by default).
+- **Meet Notes**: **Start Automatically in Every Meeting**, **Capture with the Panel Closed** and the notes folder of each profile.
+- **In-Person Notes**: the folder where **Save** writes notes.
+- **Automatic Picture in Picture**, **Unread Counter** and **Floating AI Button**: the sites where they stay off.
+- **MCP Server**: the connected apps, **Connect** for each app found, **Copy Configuration** and **New Token**. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+
+### Profiles
+
+The list of profiles, with **Add Profile…**, **Edit…**, **Erase Data…** and the trash button. In **Edit…**:
+
+- **General**: name, avatar (a symbol, an emoji or a photo) and color.
+- **Session and Logins**: the profile's own session, or the same as another profile.
+- **Sharing**: whether pinned tabs apply to every profile, whether blocking uses the shared rules, and whether the AI is the shared one or **This Profile Only**.
+- **Main Account Email** and **Other Emails**: the emails suggested in login fields for that profile.
+- The sites allowed or blocked for camera, microphone and notifications in that profile.
+
+### Notifications
+
+- **Site Notifications**: the sites that may notify you, per profile. They notify while the tab is open, and so the tab doesn't hibernate.
+- **AI Alerts**: for each AI, when it notifies you (**Response Ready**, **Approval Request**, **Error** and **Usage Near the Limit**) and the **Quiet Hours**.
+
+### Passwords
+
+- **Passwords**: **Suggest in Login Fields** shows passwords saved in macOS right below login fields. **Open Passwords** opens the Mac's Passwords app.
+- **Passkeys**: access to your passkeys and **Use the Savanna Bridge**, which asks macOS for the passkey directly once Apple grants the app permission.
+- **Cards**: cards kept in the Keychain, filled with Touch ID in card fields. The number, name and expiry stay only in Savanna's Keychain.
+
+### Tools
+
+Your own CSS and JavaScript rules that run on the sites you choose, with no extension. Each rule has its sites, when the JavaScript runs and **Isolated mode**, which enables `kite.ask("question")` to open the AI with the page as context. **Apply and Reload** tests it right away.
+
+### Blocking
+
+- **Block ads and trackers**, with the WebKit blocker, the same as Safari.
+- **Blocked domains**, one per line, on top of the built-in list.
+- **Sites where blocking is off**.
+- **Advanced rules**, a list in WebKit's `WKContentRuleList` format, applied with **Apply Rules**.
+
+Blocking for a site can also be switched from the address lock.
+
+### AI
+
+The connected AIs, with **+** to add and **−** to remove. Each one shows its type, model, key (for APIs), **Config Folder** (for Claude Code and Codex), **Test** and **Use as Default**. See [Set Up Your AI](https://oviniciusramosp.github.io/kite-download/docs/escolher-ia.md).
+
+### Extensions
+
+The installed Chrome extensions, the profiles where each one runs and its permissions per site. See [Chrome Extensions](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md).
+
+### Telegram
+
+The app key on Telegram, the sign-in to your account and the bots that show up in the AI panel. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md).
+
+## Features You Turn On and Off
+
+> Each feature, what it does and what changes when it is off
+
+Everything you can turn on and off in **Settings › Features**, in the order of the groups there. When off, a feature loads nothing and gives back the memory it used. Almost all of them start on.
+
+### Memory
+
+- **Memory Limit**: Measures Savanna every minute and hibernates idle tabs when it goes over the maximum memory. Off: Nothing is measured, and tabs hibernate only by idle time and by number of tabs.
+- **Background Tabs**: A tab opened with ⌘ loads in the background. Off: A tab opened with ⌘ only loads when you go to it.
+- **Misbehaving Tabs**: Flags tabs that are heavy or keep probing the Mac. Off: No tab is measured and no script goes into pages.
+- **Trim YouTube Comments**: With YouTube above 800 MB, removes the comments you already scrolled past when you go back to the video, and the next ones keep loading. Off: Scrolled comments stay on the page until you leave the video. Needs **Misbehaving Tabs**.
+- **Release Hidden YouTube Lists**: With YouTube above 800 MB, releases Home and the other lists hidden behind the video, and they come back whole when you return. Off: Home and the other lists stay whole in memory behind the video. Needs **Misbehaving Tabs**.
+- **Page Memory Cleanup**: A tab above 800 MB makes WebKit collect JavaScript garbage and release the caches it rebuilds on its own, without reloading. Off: WebKit cleans up only when macOS asks for memory. Needs **Misbehaving Tabs**.
+
+### Navigation
+
+- **Site Icons**: Each site's icon on its tabs. Off: Tabs show a globe, no icons downloaded.
+- **Ad Blocking**: Ads and trackers from other sites. Off: Rules leave memory and sites.
+- **Bookmarks**: Folders with icon and color, for one profile or all. Off: No star or list, and your bookmarks stay on disk.
+- **Bookmark Preview**: In Manage Bookmarks, a small picture of the chosen site, opened hidden and without the profile's data. Off: The preview column shows only the name and address, without opening the site. Needs **Bookmarks**.
+- **History**: Records the pages you open, per profile, for the History card on the new tab. Private windows are left out. Off: Nothing new is recorded, and what was already recorded stays on disk.
+- **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/ler-depois.md)
+- **Download Manager**: List with pause, history and a folder per profile. Off: Saves to Downloads and shows it in Finder, no list.
+- **Unread Counter**: Number of new messages on the tab and folder, from the site's title and its notifications. Off: No number on tabs, and the title shows as the site wrote it.
+- **Site Notifications**: Site alerts in Notification Center while the tab is open. Off: Sites can't alert you, and no script goes into pages.
+- **Dark Mode for Websites**: Darkens the sites chosen with the moon in the address, or all of them, whether the Mac is light or dark. Off: No moon and no script in pages, and the site list is kept.
+- **Markdown Reader**: .md files open formatted, with tables, tasks, code, math and diagrams. Off: .md files show as plain text.
+- **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md)
+- **Speed Test**: Measures internet download, upload and responsiveness with macOS networkQuality, with history. Off: Gone from the menu, and the history stays on disk.
+- **What's New**: The highlights of each new version show up the first time Savanna opens. Off: Doesn't open by itself, and What's New stays in the Help menu.
+- **Automatic Updates**: Looks for a new version at launch and once a day, downloads it on its own and swaps Savanna when it quits. Off: Nothing is checked on its own, and Check for Updates stays in the Savanna Browser menu.
+
+### AI
+
+- **AI Panel**: Chat about the page and your folders. Off: No button, chat or AI checks. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **Floating AI Button**: Button over the page that grows when the mouse gets close, to chat with the AI in bubbles without opening the panel. Off: No button over pages, and the AI panel stays in the top bar.
+- **Voice Dictation**: Microphone in the AI panel, transcribed on this Mac. Off: No microphone in the AI panel.
+- **AI Attachments**: Images, PDFs and files in your question, by dragging, pasting or choosing. Off: No paperclip in the panel, and what was in the field leaves memory.
+- **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **AIs Use the Browser**: AIs read, click and fill in pages and organize your tabs, with your OK before sending, buying or deleting. Off: AIs don't click, fill in or touch your tabs.
+- **Organize Tabs with AI**: The AI suggests folders for the profile's tabs, you preview them and apply with one click. Off: No organize button or menu, and the AI asks for OK in the simple dialog.
+- **Organize Bookmarks with AI**: In Manage Bookmarks, the AI suggests folders and names, and Savanna finds duplicates and broken links, with a preview and Undo. Off: No Organize with AI button in Manage Bookmarks.
+- **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md)
+- **AI Usage**: Logs the tokens of each panel reply, per profile. Off: Nothing is logged, and what was logged stays on disk.
+- **Chats Outside Savanna**: The panel history shows Claude Code and Codex chats opened in Terminal, so you can continue them in Savanna. Off: The history shows only Savanna chats, and the CLI folders are not read.
+- **Telegram**: Your Telegram account in Savanna, to chat with bots in the AI panel. Off: TDLib doesn't load, and the login is kept for when you turn it back on. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/telegram.md)
+
+### Privacy and Passwords
+
+- **Private Windows**: A window that keeps nothing, with ⇧⌘N. Off: No ⇧⌘N, and open windows close. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
+- **Touch ID for Private Windows**: Covers private windows when your Mac locks or Savanna stays in the background for 1 min. Off: Private windows stay visible until you close them. Needs **Private Windows**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
+- **Vault**: Private window that keeps its tabs and logins encrypted, opened only with a password. Off: Leaves the menu, and what is stored stays on disk, locked. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cofre.md)
+- **Passwords and Passkeys**: Saved passwords right below login fields. Off: No suggestion in fields and no script on login pages.
+- **Smart Fields**: Recognizes password, email, phone and card fields by their label, so AutoFill and the keyboard get them right. Off: Fields stay as the site made them, and no script goes into pages.
+- **My Info in Forms**: Name, email, phone and address from your Contacts card right below fields that Smart Fields recognizes. Off: No suggestions in forms, and Contacts aren't read.
+- **Cards**: Cards saved in the Keychain, filled with Touch ID in card fields. Off: No suggestions in card fields, and cards stay in the Keychain.
+- **Camera and Microphone**: Only sites you allow open the camera and see your device list. Off: macOS asks for each site, and every site sees the device list.
+
+### Video and Sound
+
+- **Picture in Picture**: Button in the bar, on the tab and in the corner of the video to pop it out into a floating window. Off: No button and no script in pages, and video only pops out through the site itself.
+- **Automatic Picture in Picture**: The playing video moves to a floating window when you switch tabs or minimize, and comes back when you return. Off: The video only floats when you use the button. Needs **Picture in Picture**.
+- **Music Player**: Pill in the top bar with the music playing in your tabs, opening into cover art and controls. Off: No pill and no script in pages.
+- **Music and Spotify in the Player**: The player also shows and controls the Music and Spotify apps on your Mac. Off: The player shows only the music in your tabs, and Savanna does not listen to the apps.
+- **Per-Tab Volume**: Speaker on the tab playing sound, with volume and mute just for it. Off: No speaker on tabs, and pages go back to their own volume.
+- **Sound Badge**: Sound badge on the icon of a tab playing audio or video, and on the profile dot when the tab is in another profile. Off: No badge on icons or profiles.
+- **Real Sound in Icons**: Tab and player sound icons rise and fall with the volume of what plays. Asks for macOS Audio Recording permission. Off: Sound icons stay still, and Savanna does not listen to its own sound.
+- **Page Media**: The tab's images, videos and audio in a grid, to copy the address or download with the profile's session. Off: Gone from the menu and the tabs, and no script looks for media.
+- **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cursos.md)
+- **Transcription**: The sound of a tab or meeting turns into text on your Mac, with no internet. Off: Gone from the tab menu, and nothing listens to Savanna's sound.
+
+### Meetings and Calendar
+
+- **Floating Meeting**: Google Meet moves to a window above everything when you leave the tab. Off: The meeting stays in the tab when you leave it.
+- **Meet Notes**: Captions, chat and your notes from Google Meet calls, saved as Markdown when you leave. Off: No script runs on Meet and nothing from calls is kept. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-do-meet.md)
+- **In-Person Notes**: Speak or type anytime with ⌥⌘N, and the AI returns a Markdown note to copy, save or share. Off: No button or shortcut, and the unsaved note goes to the notes folder. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-presenciais.md)
+- **Calendar**: Events from every account in the Mac's Calendar app in a top bar panel, read only. Off: No button or shortcut, and Savanna doesn't read Calendar. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/agenda.md)
+- **Next Event**: On Google Calendar and Meet tabs, how long until the next Calendar event, from 30 minutes out. Off: No badge on tabs, and Savanna doesn't read Calendar.
+- **Check Your Look**: Your camera image in a panel on the top bar, with camera and microphone switching and the microphone level, to check before a meeting. Off: The top bar button goes away, and the camera and microphone it opened turn off.
+
+### Productivity
+
+- **Tasks**: A task list in each profile, with tabs saved as tasks and tasks the AI pulls from the page. Off: No button or shortcut, and your tasks are kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
+- **Tasks in Reminders**: Each profile's tasks live in a Reminders list, both ways, and show up on your iPhone through iCloud. Off: Tasks stay only in Savanna, and the lists remain in Reminders. Starts off. Needs **Tasks**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
+- **Reminders**: Remind Me of This Tab creates a reminder in the Reminders app, which rings on your Mac and iPhone and reopens the page in the right profile. Off: No Remind Me of This Tab, and the reminders you created stay in the Reminders app. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/lembretes.md)
+- **Personal Dashboard**: Tasks, reminders, calendar, AI usage, downloads, notes and history widgets on the new tab, read only while it is on screen. Off: The new tab goes back to just the address field. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-pessoal.md)
+- **Siri and Shortcuts**: Ask Siri or build in the Shortcuts app: open sites, switch profile, read and summarize the page and the meeting notes. Off: The actions stay in the Shortcuts app, but Savanna turns the requests down.
+
+### For Developers
+
+- **Inspect Element**: Developer tools on right-click. Off: Removed from the page right-click menu.
+- **Site Tools**: Your CSS and scripts on chosen sites. Off: No script or CSS enters pages.
+- **MCP Server**: Claude Code, Codex and other Mac apps use the tabs of every profile through kite-mcp. Off: No outside app can reach Savanna, and the socket stays closed. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md)
+
+## Your Data and Privacy
+
+> Where Savanna keeps each thing and what leaves your Mac
+
+Everything stays on your Mac. Savanna has no account and no server of its own.
+
+### Where Each Thing Lives
+
+| What | Where |
+|---|---|
+| Tabs, groups, profiles and settings | `~/Library/Application Support/Kite/state.json`, saved 2 seconds after each change |
+| Cookies, logins and site data | In WebKit, separate for each profile |
+| Passwords and passkeys | In the macOS Passwords app (Keychain) |
+| API keys, cards and the Telegram key | In the macOS Keychain |
+| Vault | `~/Library/Application Support/Kite/cofre.kite`, encrypted with your password |
+| Telegram session | `~/Library/Application Support/Kite/Telegram`, encrypted |
+| MCP Server token | `~/Library/Application Support/Kite/mcp.json`, readable only by your user |
+| Extra Claude Code and Codex logins | `~/.claude-conta-2`, `~/.codex-conta-2` and so on |
+
+**Settings › General › Show Data in Finder** opens the folder. Deleting the app doesn't delete the data.
+
+### What Leaves Your Mac
+
+- **The pages you open**, as with any browser.
+- **Questions to the AI**, to the AI you chose: the Claude Code or Codex CLI, the API with your key, or nothing at all with Apple Intelligence and Ollama, which run on your Mac.
+- **Updates**: Savanna looks for a new version on GitHub at launch and once a day, when Automatic Updates is on.
+
+Dictation, meeting transcription and Apple's model run on the Mac itself, offline.
+
+### Private Windows and Profiles
+
+- A private window keeps nothing and never shows up to the AIs or to connected apps.
+- Each profile has its own cookies and logins. A site in one profile can't see what you did in another.
+- **Settings › Profiles › Erase Data…** signs the profile out of every account and erases cookies, cache and site data.
+
+### Memory
+
+Idle tabs hibernate and give memory back, and a feature that is off uses nothing. See what each one does in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).

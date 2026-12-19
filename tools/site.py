@@ -117,7 +117,7 @@ GROUPS = [
 
 T = {
  'en': dict(lang='en', title='Kite, a Web Browser for Mac', desc='A light native web browser for Mac, with separate profiles, AI with your own account, Meet notes and much more.',
-   other=('pt/', 'pt-BR', 'Português'), dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
+   other=('pt/', 'pt-BR', 'Português'), docs='Docs', dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
    sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
    req='macOS 14 or later, Apple silicon. No account required.', alt='Kite on a MacBook Pro, showing its features one by one',
    tour='Kite features', theme='Light or Dark Theme', pause='Pause', play='Play',
@@ -126,7 +126,7 @@ T = {
    end='Ready to Fly?',
    credit='Screens taken from Kite running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.', p=''),
  'pt': dict(lang='pt-BR', title='Kite, um Navegador para Mac', desc='Um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta, notas do Meet e muito mais.',
-   other=('../', 'en', 'English'), dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
+   other=('../', 'en', 'English'), docs='Documentação', dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
    sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
    req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Kite num MacBook Pro, mostrando os recursos um a um',
    tour='Recursos do Kite', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
@@ -185,7 +185,7 @@ def page(k):
 <body>
 <header>
 <div class="brand"><img src="{p}icon.png" alt="">Kite <small>Beta {VERSION}</small></div>
-<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
+<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
 </header>
 <main>
 <section class="tour" aria-label="{t['tour']}">

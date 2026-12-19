@@ -151,7 +151,7 @@ footer p{font-size:.875rem;line-height:1.25rem;color:var(--soft);font-weight:400
 
 /* Telas menores */
 @media (max-width:860px){.lights{grid-template-columns:1fr}.lt{height:480px}.group{grid-template-columns:1fr;gap:16px}.film video{border-radius:24px}.picker{margin-top:28px}}
-@media (max-width:560px){header{padding:12px 16px}.brand small,header .dl{display:none}main{padding:0 16px}h1{padding:48px 0 16px}.sub{font-size:1.0625rem;line-height:1.5rem}.film video{border-radius:16px}.chips span{font-size:.875rem;padding:8px 12px}.card{width:86vw;padding:24px 24px 0}.stage{margin:24px -24px 0;height:360px}.more-head .arrows{display:none}.chiprow{justify-content:start}.caps{min-height:8.5rem}summary{font-size:1.0625rem}}
+@media (max-width:560px){header{padding:12px 16px}header nav .btn{padding:12px 8px}header nav .btn.theme{width:36px}.brand small,header .dl{display:none}main{padding:0 16px}h1{padding:48px 0 16px}.sub{font-size:1.0625rem;line-height:1.5rem}.film video{border-radius:16px}.chips span{font-size:.875rem;padding:8px 12px}.card{width:86vw;padding:24px 24px 0}.stage{margin:24px -24px 0;height:360px}.more-head .arrows{display:none}.chiprow{justify-content:start}.caps{min-height:8.5rem}summary{font-size:1.0625rem}}
 
 /* Entradas ao rolar e a tampa abrindo. Com "Reduzir movimento", nada se desloca. */
 @media (prefers-reduced-motion:no-preference){

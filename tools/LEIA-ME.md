@@ -47,3 +47,20 @@ Os ícones dentro das telas do Kite (cartões numerados) são os SF Symbols de v
 telas, como num print, e nunca como ícone solto do site. Os SVGs não entram neste repositório: ficam no branch privado
 `claude/site-shots-raw` do kite-browser, em `site-sf2/`. Para gerar o site, copie as quatro pastas para `tools/sf/`
 (ou aponte `KITE_SF` para elas). O `site.py` para com um erro se faltar algum símbolo.
+
+## Documentação
+
+`docs/index.html` (inglês), `pt/docs/index.html` e os arquivos para IAs (`llms.txt`, `llms-full.txt`, `pt/llms-full.txt` e o `.md` de cada seção) saem do `tools/docs.py`:
+
+```
+cd tools/filme && npm install
+python3 tools/docs.py /caminho/do/kite-browser
+```
+
+As seções vêm de três lugares:
+
+- `tools/docs/<idioma>/*.md`: as escritas para o site (começar, IA, atalhos, agentes, ajustes e dados).
+- `Resources/Ajuda/<idioma>/*.md` do kite-browser: os artigos da Central de Ajuda, os mesmos que o app mostra e que a ferramenta `kite_help` do Servidor MCP lê.
+- `Sources/Kite/Features/Features.swift` e `Resources/l10n/traducoes.tsv` do kite-browser: a lista de Recursos, com o que cada um faz e o que muda desligado.
+
+A ordem da barra lateral fica em `NAV`, no `docs.py`. Um artigo novo da Ajuda que não está lá entra no fim de Navegação, com um aviso. Rode de novo depois de cada versão do app para a documentação acompanhar. O estilo fica em `docs.css` e o comportamento (item atual, filtro, Copiar Markdown) em `docs.js`.
