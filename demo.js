@@ -185,14 +185,23 @@
   if (!b) return;
   const root = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)');
   const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches;
-  const paint = () => root.classList.toggle('dark-on', dark());
+  const paint = (d = dark()) => root.classList.toggle('dark-on', d);
+  const apply = next => {
+    if (next === (sys.matches ? 'dark' : 'light')) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try { root.dataset.theme ? localStorage.setItem('kite-theme', next) : localStorage.removeItem('kite-theme'); } catch (e) {}
+  };
+  // A troca de tema é um fade de 240 ms (VR.color). Sem View Transitions, as cores de cada elemento fazem a transição.
+  let tm;
   b.addEventListener('click', () => {
     const next = dark() ? 'light' : 'dark';
-    root.dataset.theme = next === (sys.matches ? 'dark' : 'light') ? '' : next;
-    if (!root.dataset.theme) delete root.dataset.theme;
-    try { root.dataset.theme ? localStorage.setItem('kite-theme', next) : localStorage.removeItem('kite-theme'); } catch (e) {}
-    paint();
+    paint(next === 'dark');
+    if (document.startViewTransition) { document.startViewTransition(() => apply(next)); return; }
+    root.classList.add('theming');
+    apply(next);
+    clearTimeout(tm);
+    tm = setTimeout(() => root.classList.remove('theming'), 300);
   });
-  sys.addEventListener('change', paint);
+  sys.addEventListener('change', () => paint());
   paint();
 })();

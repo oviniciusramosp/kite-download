@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-
 .brand img{width:40px;height:40px}
 .brand small{font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:0;color:var(--soft);padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);font-variant-numeric:tabular-nums}
 nav{display:flex;align-items:center;gap:8px}
-.theme{width:44px;padding:0;display:grid;place-items:center}.theme svg{grid-area:1/1;transition:opacity .24s,transform .32s var(--spring)}
+.btn.theme{width:44px;padding:0;display:grid;place-items:center}.theme svg{grid-area:1/1;transition:opacity .24s,transform .32s var(--spring)}
 .theme svg+svg,.dark-on .theme svg:first-child{opacity:0;transform:rotate(-60deg) scale(.5)}.dark-on .theme svg+svg{opacity:1;transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:12px 20px;border-radius:var(--r);font-weight:600;line-height:1.25rem;white-space:nowrap;box-shadow:inset 0 0 0 999px color-mix(in srgb,currentColor var(--hv),transparent);transition:--hv 150ms ease-out}
 .btn:hover{--hv:10%}.btn:active{--hv:16%}
@@ -101,7 +101,7 @@ h1 mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 88%/
 .card h3{margin-top:12px;font-size:1.5rem;line-height:1.875rem;font-weight:700;letter-spacing:-.4px}
 .card p{margin-top:8px;color:var(--soft);font-weight:400;line-height:1.5rem;min-height:3em}
 /* O palco tem o tamanho real da janela, em pontos, e encolhe para caber no cartão */
-.stage{position:relative;margin:28px -32px 0;height:400px;overflow:hidden;container-type:inline-size;background:linear-gradient(180deg,var(--stage1),var(--stage2))}
+.stage{position:relative;margin:28px -32px 0;height:460px;overflow:hidden;container-type:inline-size;background:linear-gradient(180deg,var(--stage1),var(--stage2))}
 
 /* Leveza: três cartões, cada um com um ícone de vidro em 3D girando */
 .light{padding-top:128px}
@@ -161,4 +161,6 @@ footer p{font-size:.875rem;line-height:1.25rem;color:var(--soft);font-weight:400
 .mac .mesa,.mac .menubar,.mac .win{animation:fadein 1s var(--ease) 180ms backwards}
 @keyframes fadein{from{opacity:0}}
 @supports (animation-timeline:view()){.card,.lt,.group,.film video,details,.end>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
-@media (prefers-reduced-motion:reduce){.cap{animation:none}.shot{transition:none}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none}.shot{transition:none}.theme svg{transform:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:240ms;animation-timing-function:ease-in-out}
+.theming,.theming *,.theming *::before,.theming *::after{transition:background-color 240ms ease-in-out,color 240ms ease-in-out,border-color 240ms ease-in-out,fill 240ms ease-in-out,stroke 240ms ease-in-out!important}

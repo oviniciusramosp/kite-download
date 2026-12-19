@@ -55,8 +55,8 @@ CLOCK = {'en': 'Fri Dec 18  9:41 AM', 'pt': 'sex. 18 de dez.  9:41'}
 MORE = [
  ('opcoes', ('Options for Each Site', 'Opções de Cada Site'),
   ('Zoom, dark mode, ad blocking and permissions, one click away from the address bar.', 'Zoom, modo escuro, bloqueio e permissões, a um clique da barra de endereço.')),
- ('player', ('Music in the Top Bar', 'Música na Barra do Topo'),
-  ('Whatever is playing in a tab turns into a pill. Click it for the full player.', 'O que toca numa aba vira uma pílula. Clique para abrir o player.')),
+ ('player', ('Media in the Top Bar', 'Mídia na Barra do Topo'),
+  ('Music or video playing in a tab turns into a pill. Click it for the full player.', 'Música ou vídeo tocando numa aba vira uma pílula. Clique para abrir o player.')),
  ('ia', ('Ask About the Page', 'Pergunte Sobre a Página'),
   ('The AI reads the page you are on and answers right next to it.', 'A IA lê a página aberta e responde bem ao lado dela.')),
  ('meet', ('Meet Notes, Live', 'Notas do Meet ao Vivo'),
@@ -174,7 +174,7 @@ def page(k):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="icon" href="{p}icon.png">
-<script>try{{var m=localStorage.getItem('kite-theme');if(m)document.documentElement.dataset.theme=m}}catch(e){{}}</script>
+<script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')}})()</script>
 <link rel="stylesheet" href="{p}style.css">
 <link rel="stylesheet" href="{p}cartoes.css">
 <script src="{p}vendor/motion.js" defer></script>

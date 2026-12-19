@@ -17,7 +17,8 @@
   const cards = [...track.querySelectorAll('.card')];
   const fit = c => {
     const st = c.querySelector('.st');
-    st.style.setProperty('--s', Math.min(1, (c.querySelector('.stage').clientWidth - 32) / 408));
+    const sg = c.querySelector('.stage');
+    st.style.setProperty('--s', Math.min(1, (sg.clientWidth - 32) / 408, (sg.clientHeight - 40) / 420));
   };
   const ro = new ResizeObserver(es => es.forEach(e => fit(e.target.closest('.card'))));
   cards.forEach(c => ro.observe(c.querySelector('.stage')));
@@ -88,138 +89,156 @@
 
   const num = (v, d) => v.toFixed(d).replace('.', PT ? ',' : '.');
 
+  // Palco de 408 x 420. A janela pequena (720 x 450) começa inteira, aproxima no elemento principal,
+  // e some enquanto o elemento aparece grande no centro.
+  const SW = 408, SH = 420;
+  const S0 = (SW - 24) / 720;
+  const ZOOM = { duration: 1.1, ease: [0.65, 0, 0.35, 1] };
+  function miniReset(k) {
+    const m = k.$('.mini'), f = k.$('.focus');
+    set(m, { x: (SW - 720 * S0) / 2, y: (SH - 450 * S0) / 2, scale: S0, opacity: 1 });
+    set(f, { opacity: 0 });
+  }
+  async function zoomTo(k, target, z) {
+    const m = k.$('.mini'), mr = m.getBoundingClientRect(), r = target.getBoundingClientRect(), sc = mr.width / 720;
+    const tx = (r.left + r.width / 2 - mr.left) / sc, ty = (r.top + r.height / 2 - mr.top) / sc;
+    await M.animate(m, { x: SW / 2 - tx * z, y: SH / 2 - ty * z, scale: z }, RM.matches ? { duration: 0 } : ZOOM).finished;
+    return { tx, ty, z };
+  }
+  async function toFocus(k, zz) {
+    const m = k.$('.mini'), f = k.$('.focus'), el = f.firstElementChild;
+    const fs = Math.min(1.3, (SW - 24) / el.offsetWidth, (SH - 16) / el.offsetHeight);
+    set(f, { opacity: 0, scale: fs * 0.8 });
+    const z2 = zz.z * 1.35;
+    await Promise.all([
+      fade(m, { opacity: 0 }, { duration: 0.45, ease: 'easeOut' }),
+      RM.matches ? null : M.animate(m, { x: SW / 2 - zz.tx * z2, y: SH / 2 - zz.ty * z2, scale: z2 }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] }).finished,
+      fade(f, { opacity: 1 }, { duration: 0.35, ease: 'easeOut' }),
+      anim(f, { scale: fs }, { type: 'spring', duration: 0.6, bounce: 0.18 }),
+    ]);
+    return fs;
+  }
+  async function back(k, fs) {
+    const m = k.$('.mini'), f = k.$('.focus');
+    await Promise.all([fade(f, { opacity: 0 }, COLOR), anim(f, { scale: fs * 0.92 }, COLOR)]);
+    set(m, { x: (SW - 720 * S0) / 2, y: (SH - 450 * S0) / 2, scale: S0 * 0.96, opacity: 0 });
+    await Promise.all([fade(m, { opacity: 1 }, COLOR), anim(m, { scale: S0 })]);
+  }
+
   const SCENES = {
     async opcoes(k) {
-      const menu = k.$('.kmenu'), lock = k.$('.lock'), page = k.$('.kpage'), pz = k.$('.pz'), zv = k.$('.zv');
-      const plus = k.$('[data-z="+"]'), dark = k.$('[data-sw=dark]'), ri = k.$('[data-row=dark] .ri'), moon = k.$('.addr .moon');
-      set(menu, { opacity: 0, scale: 0.96, y: 8 }); set(pz, { scale: 1 }); zv.textContent = '100%'; zv.classList.remove('t');
-      dark.classList.remove('on'); ri.classList.remove('f'); page.classList.remove('dark'); moon.classList.remove('act');
-      k.swap(lock, '.sw:not(.alt)');
-      await k.show(330, 330);
-      await k.w(300);
-      await k.to(k.$('.addr .host'), 0.4);
+      const lock = k.$('.mini .lock'), host = k.$('.mini .host'), zv = k.$('.zv'), plus = k.$('[data-z="+"]');
+      const dark = k.$('[data-sw=dark]'), dri = k.$('[data-row=dark] .ri'), prot = k.$('[data-sw=prot]'), pri = k.$('[data-row=prot] .ri');
+      zv.textContent = '100%'; zv.classList.remove('t');
+      [dark, prot].forEach(x => x.classList.remove('on')); [dri, pri].forEach(x => x.classList.remove('f'));
+      k.swap(lock, '.sw:not(.alt)'); k.hover(lock, false);
+      miniReset(k);
+      await k.w(900);
+      const zz = await zoomTo(k, lock, 2.4);
+      await k.show(300, 330);
+      await k.to(host, 0.3, 0.5, 0.6);
       k.swap(lock, '.alt');
-      await k.to(lock, 0.5, 0.5, 0.4);
+      await k.to(lock, 0.5, 0.5, 0.35);
       k.hover(lock);
       await k.tip(lock, PT ? 'Detalhes de apple.com' : 'Details of apple.com');
-      await k.w(500);
+      await k.w(400);
       k.untip();
       await k.click(lock);
-      lock.classList.add('act'); lock.style.background = 'var(--kh)';
-      await k.pop(menu);
-      await k.w(300);
+      const fs = await toFocus(k, zz);
+      await k.w(400);
+      for (const [el, ri] of [[dark, dri], [prot, pri]]) {
+        await k.to(el, 0.5, 0.5, 0.6);
+        await k.w(150);
+        await k.click();
+        el.classList.add('on'); ri.classList.add('f'); k.bounce(ri);
+        await k.w(500);
+      }
       await k.to(plus, 0.5, 0.5, 0.6);
       k.hover(plus);
-      await k.w(200);
+      await k.w(150);
       await k.click(plus);
       k.bounce(plus.querySelector('svg'));
-      await Promise.all([fade(zv, { y: [0, -10], opacity: [1, 0] }, QUICK)]);
+      await fade(zv, { y: [0, -10], opacity: [1, 0] }, QUICK);
       zv.textContent = '110%'; zv.classList.add('t');
       fade(zv, { y: [10, 0], opacity: [0, 1] }, BOUNCE);
-      anim(pz, { scale: 1.1 });
-      await k.w(500);
-      k.hover(plus, false);
-      await k.to(dark, 0.5, 0.5, 0.6);
-      await k.w(150);
-      await k.click(dark);
-      dark.classList.add('on'); ri.classList.add('f'); k.bounce(ri);
-      page.classList.add('dark'); moon.classList.add('act');
-      await k.w(1500);
-      await k.to([200, 330], 0, 0, 0.6);
-      await k.click();
-      lock.style.background = ''; k.hover(lock, false);
-      await Promise.all([fade(menu, { opacity: 0 }, COLOR), anim(menu, { scale: 0.96 })]);
       await k.w(1400);
+      k.hover(plus, false);
       await k.hide();
-      page.classList.remove('dark'); moon.classList.remove('act');
-      anim(pz, { scale: 1 });
-      await k.w(500);
+      await back(k, fs);
+      await k.w(300);
     },
 
     async player(k) {
-      const win = k.$('.mpill').closest('.kwin'), pill = k.$('.mpill'), isl = k.$('.island'), play = k.$('.play');
-      const next = k.$('[data-k=next]'), bar = k.$('.pt i'), t0 = k.$('.t0'), t1 = k.$('.t1'), meta = k.$('.meta');
+      const st = k.$('.island').closest('.st'), pill = k.$('.mpill'), play = k.$('.play'), pip = k.$('[data-k=pip]');
+      const bar = k.$('.pt i'), t0 = k.$('.t0'), t1 = k.$('.t1');
       const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-      let dur = 213, prog;
-      const run = from => {
-        prog && prog.stop();
-        prog = M.animate(from, dur, { duration: dur - from, ease: 'linear', onUpdate: v => {
+      const dur = 763;
+      let prog;
+      st.classList.remove('paused'); k.swap(play, '.sw:first-child'); k.hover(pill, false);
+      miniReset(k);
+      try {
+        await k.w(900);
+        const zz = await zoomTo(k, pill, 2.6);
+        await k.show(250, 330);
+        await k.to(pill, 0.5, 0.6, 0.7);
+        k.hover(pill);
+        await k.w(250);
+        await k.click(pill);
+        prog = M.animate(252, dur, { duration: dur - 252, ease: 'linear', onUpdate: v => {
           bar.style.width = (v / dur * 100) + '%'; t0.textContent = clock(v); t1.textContent = '-' + clock(dur - v);
         } });
-      };
-      win.classList.remove('paused'); k.swap(play, '.sw:first-child');
-      k.$$('.cover').forEach(c => c.classList.replace('c2', 'c1'));
-      meta.querySelector('.tt').textContent = 'Golden Hour'; meta.querySelector('.ar').textContent = 'Lumen Drive · Night Roads';
-      set(isl, { opacity: 0, scale: 0.12 }); set(pill, { opacity: 1 });
-      run(74);
-      try {
-        await k.show(200, 320);
-        await k.w(400);
-        await k.to(pill, 0.5, 0.6);
-        k.hover(pill);
-        await k.w(350);
-        // O player sai da pílula: cresce em volta do centro dela.
-        const [px, py] = at(win, pill);
-        isl.style.transformOrigin = `${px - 32}px ${py - 8}px`;
-        fade(pill, { opacity: 0 }, QUICK);
-        await Promise.all([fade(isl, { opacity: 1 }, COLOR), anim(isl, { scale: [0.12, 1] })]);
-        k.hover(pill, false);
+        const fs = await toFocus(k, zz);
         await k.w(500);
         await k.to(play, 0.55, 0.6, 0.6);
         k.hover(play);
-        await k.w(250);
+        await k.w(200);
         await k.click(play);
-        k.swap(play); win.classList.add('paused'); prog.pause();
-        await k.w(1300);
-        await k.click(play);
-        k.swap(play); win.classList.remove('paused'); prog.play();
-        await k.w(900);
-        k.hover(play, false);
-        await k.to(next, 0.5, 0.5, 0.4);
-        k.hover(next);
-        await k.w(150);
-        await k.click(next);
-        k.bounce(next.querySelector('svg'));
-        await fade(meta, { opacity: 0 }, QUICK);
-        meta.querySelector('.tt').textContent = 'Night Swim'; meta.querySelector('.ar').textContent = 'Paper Tides · Coastline';
-        k.$$('.cover').forEach(c => c.classList.replace('c1', 'c2'));
-        dur = 187; run(0);
-        await fade(meta, { opacity: 1 }, COLOR);
+        k.swap(play); st.classList.add('paused'); prog.pause();
         await k.w(1200);
-        k.hover(next, false);
-        await k.to([220, 340], 0, 0, 0.7);
+        await k.click(play);
+        k.swap(play); st.classList.remove('paused'); prog.play();
         await k.w(500);
-        fade(isl, { opacity: 0 }, COLOR);
-        await anim(isl, { scale: 0.12 });
-        await fade(pill, { opacity: 1 }, QUICK);
+        k.hover(play, false);
+        await k.to(pip, 0.5, 0.5, 0.5);
+        k.hover(pip);
+        await k.tip(pip, PT ? 'Imagem Sobre Imagem' : 'Picture in Picture');
+        await k.w(1200);
+        k.untip(); k.hover(pip, false);
         await k.hide();
-        await k.w(900);
+        await back(k, fs);
+        await k.w(300);
       } finally { prog && prog.stop(); }
     },
 
     async ia(k) {
-      const quick = k.$('.quick'), qa = k.$('[data-qa="0"]'), bubble = k.$('.bubble'), who = k.$('.who'), think = k.$('.think');
-      const ws = k.$$('.ans .w'), acts = k.$('.acts'), copy = k.$('.copy'), msgs = k.$('.msgs'), comp = k.$('.comp'), send = k.$('.send');
-      set(quick, { opacity: 1, scale: 1, y: 0 }); set(msgs, { y: 0 }); set(bubble, { opacity: 0 }); set(who, { opacity: 0 });
+      const btn = k.$('[data-ai]'), quick = k.$('.quick'), qa = k.$('[data-qa="0"]'), bubble = k.$('.bubble'), who = k.$('.who'), think = k.$('.think');
+      const ws = k.$$('.ans .w'), acts = k.$('.acts'), copy = k.$('.copy'), msgs = k.$('.msgs'), body = k.$('.fpanel .body');
+      set(quick, { opacity: 1, scale: 1, y: 0 }); set(msgs, { y: 0, opacity: 1 }); set(bubble, { opacity: 0 }); set(who, { opacity: 0 });
       set(think, { opacity: 0, height: 0 }); ws.forEach(x => set(x, { opacity: 0 })); set(acts, { opacity: 0 }); k.swap(copy, '.sw:first-child');
-      await k.show(300, 330);
+      k.hover(btn, false);
+      miniReset(k);
+      await k.w(900);
+      const zz = await zoomTo(k, btn, 2.6);
+      await k.show(240, 330);
+      await k.to(btn, 0.5, 0.5, 0.7);
+      k.hover(btn);
+      await k.tip(btn, PT ? 'Painel da IA (⇧⌘E)' : 'AI Panel (⇧⌘E)');
       await k.w(300);
-      await k.to(qa, 0.3, 0.5);
+      k.untip();
+      await k.click(btn);
+      const fs = await toFocus(k, zz);
+      await k.w(300);
+      await k.to(qa, 0.3, 0.5, 0.6);
       k.hover(qa);
-      await k.w(250);
+      await k.w(200);
       await k.click(qa);
-      comp.classList.add('focus'); send.style.opacity = 1;
-      await k.w(120);
-      comp.classList.remove('focus'); send.style.opacity = '';
       k.hover(qa, false);
       await k.pop(quick, false);
       await k.pop(bubble);
       fade(who, { opacity: 1 }, COLOR);
       await Promise.all([fade(think, { opacity: 1 }, COLOR), anim(think, { height: 32 })]);
-      k.to([360, 330], 0, 0, 0.8);
-      await k.w(1300);
+      await k.w(1100);
       await Promise.all([fade(think, { opacity: 0 }, QUICK), anim(think, { height: 0 })]);
-      const body = k.$('.body');
       for (const x of ws) {
         fade(x, { opacity: 1 }, QUICK);
         const over = msgs.offsetHeight - body.clientHeight;
@@ -229,102 +248,111 @@
       await fade(acts, { opacity: 1 }, COLOR);
       await k.to(copy, 0.5, 0.5, 0.6);
       k.hover(copy);
-      await k.w(200);
+      await k.w(150);
       await k.click(copy);
       k.swap(copy);
-      await k.w(1500);
-      k.swap(copy); k.hover(copy, false);
+      await k.w(1300);
+      k.hover(copy, false);
       await k.hide();
-      await fade(msgs, { opacity: 0 }, COLOR);
-      set(msgs, { opacity: 1, y: 0 }); set(bubble, { opacity: 0 }); set(who, { opacity: 0 }); ws.forEach(x => set(x, { opacity: 0 })); set(acts, { opacity: 0 });
-      await k.pop(quick);
-      await k.w(400);
+      await back(k, fs);
+      await k.w(300);
     },
 
     async meet(k) {
-      const rows = k.$$('.mrow'), feed = k.$('.feed'), notes = k.$('.notes'), body = k.$('.mbody'), knob = k.$('.knob');
+      const btn = k.$('[data-notes]'), rows = k.$$('.mrow'), feed = k.$('.feed'), notes = k.$('.notes'), body = k.$('.mbody'), knob = k.$('.knob');
       const [s0, s1] = k.$$('[data-seg]');
-      const seg = async (to, from) => {
-        await k.to(to, 0.5, 0.5, 0.6);
-        k.hover(to);
-        await k.w(150);
-        await k.click();
-        from.classList.remove('on'); to.classList.add('on');
-        anim(knob, { x: to.offsetLeft - 2, width: to.offsetWidth });
-      };
       rows.forEach(r => { set(r, { opacity: 0, scale: 0.96, y: 8 }); r.classList.remove('on'); r.querySelectorAll('.w').forEach(x => set(x, { opacity: 0 })); });
       set(feed, { y: 0, x: 0, opacity: 1 }); set(notes, { opacity: 0, x: 16 });
-      s0.classList.add('on'); s1.classList.remove('on');
+      s0.classList.add('on'); s1.classList.remove('on'); k.hover(btn, false);
+      miniReset(k);
       set(knob, { x: 0, width: s0.offsetWidth });
-      await k.w(500);
+      await k.w(900);
+      const zz = await zoomTo(k, btn, 2.6);
+      await k.show(240, 330);
+      await k.to(btn, 0.5, 0.5, 0.7);
+      k.hover(btn);
+      await k.tip(btn, PT ? 'Notas da Reunião' : 'Meeting Notes');
+      await k.w(300);
+      k.untip();
+      await k.click(btn);
+      const fs = await toFocus(k, zz);
+      k.hide();
       for (const r of rows) {
         r.classList.add('on');
         k.pop(r);
         await k.w(80);
         const over = feed.offsetHeight - body.clientHeight;
         if (over > 0) anim(feed, { y: -over });
-        await k.stream(r.querySelectorAll('.w'), 90);
-        await k.w(250);
+        await k.stream(r.querySelectorAll('.w'), 80);
+        await k.w(200);
         r.classList.remove('on');
-        await k.w(350);
+        await k.w(250);
       }
-      await k.show(300, 340);
-      await seg(s1, s0);
+      await k.show(300, 360);
+      await k.to(s1, 0.5, 0.5, 0.6);
+      await k.w(150);
+      await k.click();
+      s0.classList.remove('on'); s1.classList.add('on');
+      anim(knob, { x: s1.offsetLeft - 2, width: s1.offsetWidth });
       await Promise.all([fade(feed, { opacity: 0 }, COLOR), anim(feed, { x: -16 }), fade(notes, { opacity: 1 }, COLOR), anim(notes, { x: [16, 0] })]);
-      await k.w(2200);
-      await seg(s0, s1);
-      await Promise.all([fade(notes, { opacity: 0 }, COLOR), anim(notes, { x: 16 }), fade(feed, { opacity: 1 }, COLOR), anim(feed, { x: 0 })]);
-      await k.w(900);
+      await k.w(2000);
       await k.hide();
-      await fade(rows, { opacity: 0 }, COLOR);
+      await back(k, fs);
       await k.w(300);
     },
 
     async privada(k) {
-      const ls = k.$('.lockscreen'), lk = k.$('.lk'), lockb = k.$('.lockb'), ub = k.$('.ubtn');
-      set(ls, { opacity: 0 }); ls.style.pointerEvents = 'none'; k.swap(lk, '.sw:first-child');
-      await k.show(300, 330);
-      await k.w(300);
+      const lockb = k.$('.lockb'), lk = k.$('.lk'), ub = k.$('.ubtn');
+      k.swap(lk, '.sw:first-child'); k.hover(lockb, false);
+      miniReset(k);
+      await k.w(900);
+      const zz = await zoomTo(k, lockb, 2.6);
+      await k.show(240, 330);
       await k.to(lockb, 0.5, 0.5, 0.7);
       k.hover(lockb);
       await k.tip(lockb, lockb.dataset.tip);
-      await k.w(500);
+      await k.w(400);
       k.untip();
       await k.click(lockb);
-      k.hover(lockb, false);
-      await fade(ls, { opacity: 1 }, COLOR);
-      await k.bounce(lk);
-      await k.w(700);
+      const fs = await toFocus(k, zz);
+      k.bounce(lk);
+      await k.w(800);
       await k.to(ub, 0.5, 0.55, 0.7);
       k.hover(ub);
       await k.w(300);
-      const s = 1 - Math.min(0.04, 8 / ub.offsetWidth);
-      anim(ub, { scale: s }, QUICK);
+      anim(ub, { scale: 1 - Math.min(0.04, 8 / ub.offsetWidth) }, QUICK);
       await k.click(ub);
       anim(ub, { scale: 1 });
       k.hover(ub, false);
       await k.swap(lk);
-      await k.w(600);
-      await fade(ls, { opacity: 0 }, COLOR);
       await k.w(900);
       await k.hide();
+      await back(k, fs);
       await k.w(300);
     },
 
     async memoria(k) {
-      const n = s => k.$(`[data-n=${s}]`), bar = k.$('.mbarw i'), btn = k.$('.mbtn');
+      const box = k.$('.inmini .box'), grp = k.$('.sg.on');
+      const n = s => k.$(`.fset [data-n=${s}]`), bar = k.$('.fset .mbarw i'), btn = k.$('.fset .mbtn');
       const gb = v => v >= 1 ? `${num(v, 2)} GB` : `${Math.round(v * 1000)} MB`;
       n('mem').textContent = gb(1.42); n('web').textContent = '980 MB'; n('tabs').textContent = '8'; n('hib').textContent = '2';
       set(bar, { width: '23.7%' });
-      await k.show(260, 340);
+      miniReset(k);
       await k.w(700);
-      // Mede de 2 em 2 segundos, como a seção de Ajustes.
+      await k.show(260, 360);
+      await k.to(grp, 0.4, 0.5, 0.8);
+      await k.click(grp);
+      await k.hide();
+      const zz = await zoomTo(k, box, 1.6);
+      await k.w(300);
+      const fs = await toFocus(k, zz);
+      await k.w(400);
       k.count(n('mem'), 1.42, 1.47, gb); anim(bar, { width: '24.5%' });
-      await k.w(600);
+      await k.show(260, 380);
       await k.to(btn, 0.5, 0.6, 0.8);
-      await k.w(250);
-      await k.click(btn);
       await k.w(200);
+      await k.click(btn);
+      await k.w(150);
       await Promise.all([
         k.count(n('mem'), 1.47, 0.61, gb, 1.1),
         k.count(n('web'), 980, 310, v => `${Math.round(v)} MB`, 1.1),
@@ -332,13 +360,10 @@
         k.count(n('hib'), 2, 9, v => `${Math.round(v)}`, 1.1),
         anim(bar, { width: '10.2%' }, { type: 'spring', duration: 0.8, bounce: 0.2 }),
       ]);
-      await k.w(500);
-      await k.to([250, 345], 0, 0, 0.7);
-      await k.w(1400);
+      await k.w(1500);
       await k.hide();
-      await Promise.all([k.count(n('mem'), 0.61, 1.42, gb, 1), k.count(n('web'), 310, 980, v => `${Math.round(v)} MB`, 1),
-        k.count(n('tabs'), 1, 8, v => `${Math.round(v)}`, 1), k.count(n('hib'), 9, 2, v => `${Math.round(v)}`, 1), anim(bar, { width: '23.7%' }, COLOR)]);
-      await k.w(500);
+      await back(k, fs);
+      await k.w(300);
     },
   };
 
@@ -346,7 +371,7 @@
   const MAX = 2;
   const gen = new Map(), seen = new Set();
   const start = c => {
-    const play = SCENES[c.dataset.kind], win = c.querySelector('.kwin');
+    const play = SCENES[c.dataset.kind], win = c.querySelector('.st');
     if (!play || !win) return;
     const me = (gen.get(c) || 0) + 1;
     gen.set(c, me);

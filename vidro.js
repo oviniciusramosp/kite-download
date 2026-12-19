@@ -98,15 +98,10 @@
     function state(i, t) {
       const n = parts.length, tt = t % CYCLE;
       const enter = RM.matches ? 1 : ease((t - i * (kind === 'chip' ? 0.08 : 0.35)) / 0.8);
-      let glow;
-      if (RM.matches) glow = 0.6;
-      else if (kind === 'chip') {
-        // os pinos acendem em volta, um atrás do outro, e o anel acende no meio do ciclo
-        const k = i === 0 ? 0 : (i - 1) / (n - 1);
-        glow = i === 0 ? Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (tt - 2.6) / 2.6)))) : Math.max(0, 1 - Math.abs(((tt - 1.2) / 3) - k) * 6);
-      } else if (kind === 'shield') {
-        glow = i === 1 ? ease((tt - 1.6) / 0.6) * (1 - ease((tt - 5) / 0.9)) : ease((tt - 2.2) / 0.8) * (1 - ease((tt - 5.2) / 0.9)) * 0.85;
-      } else glow = 0.5 - 0.5 * Math.cos(Math.max(0, tt - 1.2) / (CYCLE - 1.2) * Math.PI * 2);
+      // Acende peça por peça até o ícone ficar todo azul, segura, e só então volta ao vidro cinza, tudo junto.
+      const order = kind === 'chip' ? (i === 0 ? n - 1 : i - 1) : i;
+      const start = 1 + order * (2.4 / Math.max(1, n));
+      const glow = RM.matches ? 1 : ease((tt - start) / 0.5) * (1 - ease((tt - 5.3) / 0.9));
       return { enter, glow: Math.max(0, Math.min(1, glow)) };
     }
 
@@ -114,7 +109,8 @@
       const T = theme();
       ctx.clearRect(0, 0, W, H);
       const unit = Math.min(W, H) / 24 * 0.7, cx = W / 2, cy = H / 2, f = 70;
-      const ay = RM.matches ? -0.5 : -0.35 + Math.sin(t * 0.5) * 0.95, ax = -0.28;
+      // Gira sem parar, uma volta inteira a cada 9 s.
+      const ay = RM.matches ? -0.5 : (t / 9) * Math.PI * 2, ax = -0.28;
       const sy = Math.sin(ay), cyA = Math.cos(ay), sx = Math.sin(ax), cxA = Math.cos(ax);
       const P = (x, y, z) => {
         // x, y no quadro de 24, z em unidades
