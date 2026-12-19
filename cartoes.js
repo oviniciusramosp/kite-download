@@ -9,6 +9,7 @@
   const BOUNCE = { type: 'spring', duration: 0.32, bounce: 0.2 };
   const COLOR = { duration: 0.24, ease: 'easeInOut' };
   const QUICK = { duration: 0.16, ease: 'easeOut' };
+  const SOFT = { duration: 0.6, ease: 'easeInOut' };
   const anim = (el, kf, o = BOUNCE) => M.animate(el, kf, RM.matches && (kf.x !== undefined || kf.y !== undefined || kf.scale !== undefined) ? { duration: 0 } : o).finished;
   const fade = (el, kf, o = BOUNCE) => M.animate(el, kf, o).finished;
   const set = (el, kf) => M.animate(el, kf, { duration: 0 });
@@ -76,7 +77,7 @@
         fade(now, { opacity: 0, scale: 0.5, filter: 'blur(2px)' }, QUICK);
         return fade(next, { opacity: 1, scale: [0.5, 1], filter: ['blur(2px)', 'blur(0px)'] }, RM.matches ? COLOR : BOUNCE);
       },
-      bounce: el => RM.matches ? Promise.resolve() : M.animate(el, { scale: [1, 0.82, 1.1, 1] }, { duration: 0.45, ease: 'easeOut' }).finished,
+      bounce: el => RM.matches ? Promise.resolve() : M.animate(el, { scale: [1, 0.92, 1.04, 1] }, { duration: 0.5, ease: 'easeInOut' }).finished,
       // Entrada .vrPop: escala 0,96 e 8 para baixo, com fade.
       pop: (el, on = true) => on
         ? Promise.all([fade(el, { opacity: 1 }, COLOR), anim(el, { scale: [0.96, 1], y: [8, 0] })])
@@ -93,7 +94,7 @@
   // e some enquanto o elemento aparece grande no centro.
   const SW = 408, SH = 420;
   const S0 = (SW - 24) / 720;
-  const ZOOM = { duration: 1.1, ease: [0.65, 0, 0.35, 1] };
+  const ZOOM = { duration: 1.5, ease: [0.45, 0, 0.15, 1] };
   function miniReset(k) {
     const m = k.$('.mini'), f = k.$('.focus');
     set(m, { x: (SW - 720 * S0) / 2, y: (SH - 450 * S0) / 2, scale: S0, opacity: 1 });
@@ -107,22 +108,22 @@
   }
   async function toFocus(k, zz) {
     const m = k.$('.mini'), f = k.$('.focus'), el = f.firstElementChild;
-    const fs = Math.min(1.3, (SW - 24) / el.offsetWidth, (SH - 16) / el.offsetHeight);
-    set(f, { opacity: 0, scale: fs * 0.8 });
-    const z2 = zz.z * 1.35;
+    const fs = Math.min(1.15, (SW - 24) / el.offsetWidth, (SH - 16) / el.offsetHeight);
+    set(f, { opacity: 0, scale: fs * 0.94 });
+    const z2 = zz.z * 1.06;
     await Promise.all([
-      fade(m, { opacity: 0 }, { duration: 0.45, ease: 'easeOut' }),
-      RM.matches ? null : M.animate(m, { x: SW / 2 - zz.tx * z2, y: SH / 2 - zz.ty * z2, scale: z2 }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] }).finished,
-      fade(f, { opacity: 1 }, { duration: 0.35, ease: 'easeOut' }),
-      anim(f, { scale: fs }, { type: 'spring', duration: 0.6, bounce: 0.18 }),
+      fade(m, { opacity: 0 }, { duration: 0.7, ease: 'easeInOut' }),
+      RM.matches ? null : M.animate(m, { x: SW / 2 - zz.tx * z2, y: SH / 2 - zz.ty * z2, scale: z2 }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] }).finished,
+      fade(f, { opacity: 1 }, { duration: 0.6, ease: 'easeInOut' }),
+      anim(f, { scale: fs }, { type: 'spring', duration: 0.9, bounce: 0 }),
     ]);
     return fs;
   }
   async function back(k, fs) {
     const m = k.$('.mini'), f = k.$('.focus');
-    await Promise.all([fade(f, { opacity: 0 }, COLOR), anim(f, { scale: fs * 0.92 }, COLOR)]);
+    await Promise.all([fade(f, { opacity: 0 }, SOFT), anim(f, { scale: fs * 0.96 }, SOFT)]);
     set(m, { x: (SW - 720 * S0) / 2, y: (SH - 450 * S0) / 2, scale: S0 * 0.96, opacity: 0 });
-    await Promise.all([fade(m, { opacity: 1 }, COLOR), anim(m, { scale: S0 })]);
+    await Promise.all([fade(m, { opacity: 1 }, SOFT), anim(m, { scale: S0 }, SOFT)]);
   }
 
   const SCENES = {
@@ -134,7 +135,7 @@
       k.swap(lock, '.sw:not(.alt)'); k.hover(lock, false);
       miniReset(k);
       await k.w(900);
-      const zz = await zoomTo(k, lock, 2.4);
+      const zz = await zoomTo(k, lock, 1);
       await k.show(300, 330);
       await k.to(host, 0.3, 0.5, 0.6);
       k.swap(lock, '.alt');
@@ -178,7 +179,7 @@
       miniReset(k);
       try {
         await k.w(900);
-        const zz = await zoomTo(k, pill, 2.6);
+        const zz = await zoomTo(k, pill, 1);
         await k.show(250, 330);
         await k.to(pill, 0.5, 0.6, 0.7);
         k.hover(pill);
@@ -214,11 +215,11 @@
       const btn = k.$('[data-ai]'), quick = k.$('.quick'), qa = k.$('[data-qa="0"]'), bubble = k.$('.bubble'), who = k.$('.who'), think = k.$('.think');
       const ws = k.$$('.ans .w'), acts = k.$('.acts'), copy = k.$('.copy'), msgs = k.$('.msgs'), body = k.$('.fpanel .body');
       set(quick, { opacity: 1, scale: 1, y: 0 }); set(msgs, { y: 0, opacity: 1 }); set(bubble, { opacity: 0 }); set(who, { opacity: 0 });
-      set(think, { opacity: 0, height: 0 }); ws.forEach(x => set(x, { opacity: 0 })); set(acts, { opacity: 0 }); k.swap(copy, '.sw:first-child');
+      set(think, { opacity: 0, height: 0 }); ws.forEach(x => set(x, { opacity: 0 })); set(acts, { opacity: 0 });
       k.hover(btn, false);
       miniReset(k);
       await k.w(900);
-      const zz = await zoomTo(k, btn, 2.6);
+      const zz = await zoomTo(k, btn, 1);
       await k.show(240, 330);
       await k.to(btn, 0.5, 0.5, 0.7);
       k.hover(btn);
@@ -248,11 +249,9 @@
       await fade(acts, { opacity: 1 }, COLOR);
       await k.to(copy, 0.5, 0.5, 0.6);
       k.hover(copy);
-      await k.w(150);
-      await k.click(copy);
-      k.swap(copy);
+      await k.tip(copy, PT ? 'Responder' : 'Reply');
       await k.w(1300);
-      k.hover(copy, false);
+      k.untip(); k.hover(copy, false);
       await k.hide();
       await back(k, fs);
       await k.w(300);
@@ -266,8 +265,21 @@
       s0.classList.add('on'); s1.classList.remove('on'); k.hover(btn, false);
       miniReset(k);
       set(knob, { x: 0, width: s0.offsetWidth });
-      await k.w(900);
-      const zz = await zoomTo(k, btn, 2.6);
+      // Na reunião: quem fala ganha a borda, e a legenda troca junto.
+      const tiles = k.$$('.tile'), cap = k.$('.mcap'), ca = cap.querySelector('.ca'), ct = cap.querySelector('.ct');
+      const say = async (n, who, text) => {
+        tiles.forEach((t, j) => t.classList.toggle('talk', j === n));
+        await fade(cap, { opacity: 0 }, QUICK);
+        ca.textContent = who; ca.style.background = getComputedStyle(tiles[n].querySelector('.ta')).backgroundColor; ct.textContent = text;
+        await fade(cap, { opacity: 1 }, COLOR);
+      };
+      tiles.forEach(t => t.classList.remove('talk')); set(cap, { opacity: 0 });
+      await k.w(500);
+      await say(0, 'AS', rows[0].querySelector('p').textContent.trim());
+      await k.w(1400);
+      await say(1, 'BB', rows[1].querySelector('p').textContent.trim());
+      await k.w(1000);
+      const zz = await zoomTo(k, btn, 1);
       await k.show(240, 330);
       await k.to(btn, 0.5, 0.5, 0.7);
       k.hover(btn);
@@ -306,7 +318,7 @@
       k.swap(lk, '.sw:first-child'); k.hover(lockb, false);
       miniReset(k);
       await k.w(900);
-      const zz = await zoomTo(k, lockb, 2.6);
+      const zz = await zoomTo(k, lockb, 1);
       await k.show(240, 330);
       await k.to(lockb, 0.5, 0.5, 0.7);
       k.hover(lockb);
@@ -343,7 +355,7 @@
       await k.to(grp, 0.4, 0.5, 0.8);
       await k.click(grp);
       await k.hide();
-      const zz = await zoomTo(k, box, 1.6);
+      const zz = await zoomTo(k, box, 0.82);
       await k.w(300);
       const fs = await toFocus(k, zz);
       await k.w(400);
@@ -367,24 +379,26 @@
     },
   };
 
-  // Só anima o cartão que está inteiro na tela, e no máximo dois por vez (os primeiros da esquerda).
+  // Só anima o cartão que está inteiro na tela, e no máximo dois por vez (os primeiros da esquerda), em cascata.
   const MAX = 2;
   const gen = new Map(), seen = new Set();
-  const start = c => {
+  const start = (c, delay = 0) => {
     const play = SCENES[c.dataset.kind], win = c.querySelector('.st');
     if (!play || !win) return;
     const me = (gen.get(c) || 0) + 1;
     gen.set(c, me);
     const w = ms => new Promise((ok, no) => setTimeout(() => (gen.get(c) === me ? ok() : no(new Stop())), ms));
     fit(c);
-    (async () => { try { for (;;) await play(kit(win, w)); } catch (e) { if (!(e instanceof Stop)) throw e; } })();
+    (async () => { try { await w(delay); for (;;) await play(kit(win, w)); } catch (e) { if (!(e instanceof Stop)) throw e; } })();
   };
   const stop = c => gen.set(c, (gen.get(c) || 0) + 1);
   const running = new Set();
   const sync = () => {
     const want = cards.filter(c => seen.has(c)).slice(0, MAX);
     running.forEach(c => { if (!want.includes(c)) { stop(c); running.delete(c); } });
-    want.forEach(c => { if (!running.has(c)) { running.add(c); start(c); } });
+    // Em cascata: cada cartão que entra começa 0,9 s depois do anterior.
+    let i = 0;
+    want.forEach(c => { if (!running.has(c)) { running.add(c); start(c, RM.matches ? 0 : 200 + 900 * i++); } });
   };
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.intersectionRatio >= 0.9 ? seen.add(e.target) : seen.delete(e.target));

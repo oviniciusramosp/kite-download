@@ -39,3 +39,11 @@ ffmpeg -i filme-pt.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +fastst
 
 `node render.js en saida.mp4 1 0 66 /tmp/quadros` grava um PNG por segundo para conferir sem gerar o vídeo.
 A lista do "e muito mais" vem dos títulos do `Novidades.md` do Kite.
+
+## SF Symbols das telas
+
+Os ícones dentro das telas do Kite (cartões numerados) são os SF Symbols de verdade, exportados no Mac em vetor
+(regular, medium, semibold e bold, 64 pt) e conferidos contra o desenho do próprio macOS. Eles ficam só dentro das
+telas, como num print, e nunca como ícone solto do site. Os SVGs não entram neste repositório: ficam no branch privado
+`claude/site-shots-raw` do kite-browser, em `site-sf2/`. Para gerar o site, copie as quatro pastas para `tools/sf/`
+(ou aponte `KITE_SF` para elas). O `site.py` para com um erro se faltar algum símbolo.
