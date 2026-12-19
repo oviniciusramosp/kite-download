@@ -1,6 +1,7 @@
 # Gera index.html (en) e pt/index.html do site de download a partir de um modelo só.
-# O tour mostra os prints reais do Kite dentro do MacBook (telas/, feitas pelo tools/telas.py), e o demo.js troca e aproxima a câmera.
+# O tour mostra os prints reais do Savanna (antes Kite) dentro do MacBook (telas/, feitas pelo tools/telas.py), e o demo.js troca e aproxima a câmera.
 import re, os, sys, html, json
+from seo import head, app
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -64,7 +65,7 @@ MORE = [
  ('privada', ('Locked When You Step Away', 'Trancada Quando Você Sai'),
   ('Private windows cover themselves and only come back with Touch ID.', 'As janelas privadas se cobrem e só voltam com o Touch ID.')),
  ('memoria', ('Memory You Can See', 'Memória à Vista'),
-  ('See what Kite uses right now and free it with one click.', 'Veja quanto o Kite usa agora e libere com um clique.')),
+  ('See what Savanna uses right now and free it with one click.', 'Veja quanto o Savanna usa agora e libere com um clique.')),
 ]
 from cartoes import build as cartoes
 
@@ -78,14 +79,16 @@ LIGHT = [
 ]
 
 FAQ = [
- (('Is Kite free?', 'O Kite é grátis?'),
-  ('Yes, Kite is free while it is in beta. Download the zip, move Kite to Applications and open it.', 'Sim, o Kite é grátis enquanto está em beta. Baixe o zip, mova o Kite para Aplicativos e abra.')),
+ (('Is Savanna free?', 'O Savanna é grátis?'),
+  ('Yes, Savanna Browser is free while it is in beta. Download the zip, move Savanna Browser to Applications and open it.', 'Sim, o Savanna Browser é grátis enquanto está em beta. Baixe o zip, mova o Savanna Browser para Aplicativos e abra.')),
+ (('Is Savanna the same as Kite?', 'O Savanna é o mesmo que o Kite?'),
+  ('Yes. Kite is now called Savanna Browser. It updates by itself, and your profiles, tabs and logins stay where they are.', 'Sim. O Kite agora se chama Savanna Browser. Ele se atualiza sozinho, e os seus perfis, abas e logins continuam onde estão.')),
  (('Which Macs does it run on?', 'Em quais Macs ele roda?'),
   ('Macs with Apple silicon on macOS 14 or later. Chrome extensions need macOS 15.4 or later.', 'Macs com Apple silicon no macOS 14 ou mais recente. As extensões do Chrome pedem o macOS 15.4 ou mais recente.')),
  (('Do I need an AI subscription?', 'Preciso de uma assinatura de IA?'),
-  ('No. The AI is optional. When you want it, Kite uses Claude Code or Codex already signed in on your Mac, Apple Intelligence or your own API keys.', 'Não. A IA é opcional. Quando você quiser, o Kite usa o Claude Code ou o Codex que já estão no seu Mac, a Apple Intelligence ou as suas chaves de API.')),
+  ('No. The AI is optional. When you want it, Savanna uses Claude Code or Codex already signed in on your Mac, Apple Intelligence or your own API keys.', 'Não. A IA é opcional. Quando você quiser, o Savanna usa o Claude Code ou o Codex que já estão no seu Mac, a Apple Intelligence ou as suas chaves de API.')),
  (('Can I bring my bookmarks?', 'Consigo trazer meus favoritos?'),
-  ('Yes. Kite imports bookmarks from Safari, Chrome, Arc, Brave, Edge and Vivaldi, into the profile you choose.', 'Sim. O Kite importa os favoritos do Safari, Chrome, Arc, Brave, Edge e Vivaldi, para o perfil que você escolher.')),
+  ('Yes. Savanna imports bookmarks from Safari, Chrome, Arc, Brave, Edge and Vivaldi, into the profile you choose.', 'Sim. O Savanna importa os favoritos do Safari, Chrome, Arc, Brave, Edge e Vivaldi, para o perfil que você escolher.')),
  (('Where does my data live?', 'Onde ficam os meus dados?'),
   ('On your Mac. Each profile keeps its own cookies and logins apart, and passwords go to the Keychain.', 'No seu Mac. Cada perfil guarda os próprios cookies e logins, e as senhas vão para o Chaveiro.')),
 ]
@@ -101,7 +104,7 @@ GROUPS = [
   ('Floating AI Button', 'Botão Flutuante de IA'), ('Act on the Page', 'Agir na Página'), ('AI Suggestions for Each Site', 'Sugestões da IA Para Cada Site'),
   ('Attachments', 'Anexos'), ('Reply to the AI', 'Responder à IA'), ('Dictation', 'Ditado'), ('Comment on Elements', 'Comentar Elementos'),
   ('Organize Tabs with AI', 'Organizar Abas com IA'), ('Organize Bookmarks with AI', 'Organizar Favoritos com IA'),
-  ('Chats Outside Kite', 'Conversas Fora do Kite'), ('AI Usage', 'Consumo das IAs'), ('Telegram Bots', 'Bots do Telegram'),
+  ('Chats Outside Savanna', 'Conversas Fora do Savanna'), ('AI Usage', 'Consumo das IAs'), ('Telegram Bots', 'Bots do Telegram'),
   ('MCP Server', 'Servidor MCP'), ('Siri and Shortcuts', 'Siri e Atalhos')]),
  ('calendar', 'Meetings and Your Day', 'Reuniões e o Seu Dia', [
   ('Meetings Without Captions', 'Reunião sem Legendas'), ('Transcription on Your Mac', 'Transcrição no Mac'), ('In-Person Notes', 'Notas Presenciais'),
@@ -116,30 +119,30 @@ GROUPS = [
 ]
 
 T = {
- 'en': dict(lang='en', title='Kite, a Web Browser for Mac', desc='A light native web browser for Mac, with separate profiles, AI with your own account, Meet notes and much more.',
+ 'en': dict(lang='en', title='Savanna Browser, the Light Web Browser for Mac', desc='Savanna Browser (formerly Kite) is a light, native web browser for Mac with separate profiles, AI with your own account and Meet notes. Free in beta.',
    other=('pt/', 'pt-BR', 'Português'), docs='Docs', dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
    sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
-   req='macOS 14 or later, Apple silicon. No account required.', alt='Kite on a MacBook Pro, showing its features one by one',
-   tour='Kite features', theme='Light or Dark Theme', pause='Pause', play='Play',
+   req='macOS 14 or later, Apple silicon. No account required.', alt='Savanna Browser on a MacBook Pro, showing its features one by one',
+   tour='Savanna features', theme='Light or Dark Theme', pause='Pause', play='Play',
    moreT='More Ways to Make It Yours', prev='Previous', next='Next',
-   lightT='Built to Stay Light', lightS='Hibernating tabs, a built-in blocker and native code keep Kite quick on any Mac.', film='See Kite in Motion', filmalt='Kite feature film', faq='Questions', more='Everything in Kite',
-   end='Ready to Fly?',
-   credit='Screens taken from Kite running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.', p=''),
- 'pt': dict(lang='pt-BR', title='Kite, um Navegador para Mac', desc='Um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta, notas do Meet e muito mais.',
+   lightT='Built to Stay Light', lightS='Hibernating tabs, a built-in blocker and native code keep Savanna quick on any Mac.', film='See Savanna in Motion', filmalt='Savanna Browser feature film', faq='Questions', more='Everything in Savanna',
+   end='Ready to Explore?',
+   credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.', ogalt='Savanna Browser icon next to its window on a Mac, with the title The Light Web Browser for Your Mac', p=''),
+ 'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador Leve para Mac', desc='O Savanna Browser (antes Kite) é um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta e notas do Meet. Grátis no beta.',
    other=('../', 'en', 'English'), docs='Documentação', dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
    sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
-   req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Kite num MacBook Pro, mostrando os recursos um a um',
-   tour='Recursos do Kite', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
-   moreT='Mais Jeitos de Usar o Kite', prev='Anterior', next='Próximo',
-   lightT='Feito para Continuar Leve', lightS='Abas que hibernam, bloqueio embutido e código nativo deixam o Kite rápido em qualquer Mac.', film='Veja o Kite em Movimento', filmalt='Filme dos recursos do Kite', faq='Perguntas', more='Tudo no Kite',
-   end='Pronto para Voar?',
-   credit='Telas do Kite rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.', p='../'),
+   req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Savanna Browser num MacBook Pro, mostrando os recursos um a um',
+   tour='Recursos do Savanna', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
+   moreT='Mais Jeitos de Usar o Savanna', prev='Anterior', next='Próximo',
+   lightT='Feito para Continuar Leve', lightS='Abas que hibernam, bloqueio embutido e código nativo deixam o Savanna rápido em qualquer Mac.', film='Veja o Savanna em Movimento', filmalt='Filme dos recursos do Savanna Browser', faq='Perguntas', more='Tudo no Savanna',
+   end='Pronto para Explorar?',
+   credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.', ogalt='Ícone do Savanna Browser ao lado da janela dele num Mac, com o título O Navegador Leve para o Seu Mac', p='../'),
 }
 VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[0]
 
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
-    cta = f'<div class="cta"><a class="btn main" href="{p}Kite.zip" download>{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
+    cta = f'<div class="cta"><a class="btn main" href="{p}Kite.zip" download="Savanna-Browser.zip">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
     chips = '\n'.join(
         f'<button class="chip" type="button" role="tab" title="{name[i]}" data-scene="{s}" aria-selected="{"true" if n == 0 else "false"}">{icon(ic)}<span>{name[i]}</span><i class="bar"></i></button>'
         for n, (s, ic, name, d, *_) in enumerate(TOUR))
@@ -164,16 +167,15 @@ def page(k):
         for n, x in enumerate(seen))
     menu = ''.join(f'<span>{m}</span>' for m in MENU[k])
     demo = dict(scenes=[dict(id=s, steps=st) for s, ic, nm, d, st in TOUR], pause=t['pause'], play=t['play'])
+    seo = head(k, {'en': '', 'pt': 'pt/'}, t['title'], t['desc'], p, f'og-{k}.png', t['ogalt'],
+               app(k, t['desc'], VERSION, [(q[i], a[i]) for q, a in FAQ]))
     data = json.dumps(demo, ensure_ascii=False, separators=(',', ':'))
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{t['title']}</title>
-<meta name="description" content="{t['desc']}">
-<link rel="icon" href="{p}icon.png">
+{seo}
 <script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')}})()</script>
 <link rel="stylesheet" href="{p}style.css">
 <link rel="stylesheet" href="{p}cartoes.css">
@@ -184,8 +186,8 @@ def page(k):
 </head>
 <body>
 <header>
-<div class="brand"><img src="{p}icon.png" alt="">Kite <small>Beta {VERSION}</small></div>
-<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download>{DL}{t['dl']}</a></nav>
+<div class="brand"><img src="{p}icon.png" alt="" width="40" height="40">Savanna <small>Beta {VERSION}</small></div>
+<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download="Savanna-Browser.zip">{DL}{t['dl']}</a></nav>
 </header>
 <main>
 <section class="tour" aria-label="{t['tour']}">
@@ -197,7 +199,7 @@ def page(k):
 </div>
 <div class="mac" role="img" aria-label="{t['alt']}">
 <img class="mesa" src="{p}telas/mesa.webp" width="2840" height="1893" alt="">
-<div class="menubar"><b>Kite</b>{menu}<span class="mr">{icon('search')}{icon('wifi')}{icon('battery-3')}<span>{CLOCK[k]}</span></span></div>
+<div class="menubar"><b>Savanna Browser</b>{menu}<span class="mr">{icon('search')}{icon('wifi')}{icon('battery-3')}<span>{CLOCK[k]}</span></span></div>
 <div class="win">
 {shots}
 </div>
@@ -246,7 +248,7 @@ def page(k):
 {cta}
 </section>
 </main>
-<footer><p>{t['credit']}</p><div class="word" aria-hidden="true">Kite</div></footer>
+<footer><p>{t['credit']}</p><div class="word" aria-hidden="true">Savanna</div></footer>
 <script type="application/json" id="kite-demo">{data}</script>
 </body>
 </html>

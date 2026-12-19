@@ -1,0 +1,118 @@
+# Cabeçalho de SEO das páginas do site (início e documentação), nos dois idiomas.
+# Endereço canônico, hreflang, Open Graph, cartão do X, ícones e dados estruturados (JSON-LD).
+# INDEXAR = False põe de volta o noindex em todas as páginas.
+import json, html
+
+BASE = 'https://oviniciusramosp.github.io/kite-download/'
+INDEXAR = True
+NOME = 'Savanna Browser'
+LOCALE = {'en': 'en_US', 'pt': 'pt_BR'}
+HREFLANG = {'en': 'en', 'pt': 'pt-BR'}
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def head(k, path, title, desc, r, image, image_alt, ld):
+    """k: 'en' ou 'pt'. path: {'en': 'docs/', 'pt': 'pt/docs/'}, relativo a BASE. r: prefixo até a raiz do site.
+    image: caminho da imagem de OG a partir da raiz. ld: lista de objetos JSON-LD."""
+    url = BASE + path[k]
+    outro = 'pt' if k == 'en' else 'en'
+    linhas = [
+        f'<meta name="robots" content="{"index, follow, max-image-preview:large" if INDEXAR else "noindex"}">',
+        f'<title>{esc(title)}</title>',
+        f'<meta name="description" content="{esc(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<link rel="alternate" hreflang="en" href="{BASE + path["en"]}">',
+        f'<link rel="alternate" hreflang="pt-BR" href="{BASE + path["pt"]}">',
+        f'<link rel="alternate" hreflang="x-default" href="{BASE + path["en"]}">',
+        f'<meta name="application-name" content="{NOME}">',
+        f'<meta name="apple-mobile-web-app-title" content="Savanna">',
+        '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
+        '<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">',
+        f'<link rel="icon" href="{r}favicon.ico" sizes="32x32">',
+        f'<link rel="icon" href="{r}icon.svg" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">',
+        f'<link rel="manifest" href="{r}site.webmanifest">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="{NOME}">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:locale" content="{LOCALE[k]}">',
+        f'<meta property="og:locale:alternate" content="{LOCALE[outro]}">',
+        f'<meta property="og:image" content="{BASE + image}">',
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{esc(image_alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(desc)}">',
+        f'<meta name="twitter:image" content="{BASE + image}">',
+        f'<meta name="twitter:image:alt" content="{esc(image_alt)}">',
+    ]
+    for obj in ld:
+        dado = json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        linhas.append(f'<script type="application/ld+json">{dado}</script>')
+    return '\n'.join(linhas)
+
+def app(k, desc, version, faq=None):
+    """O app (SoftwareApplication) e, se houver, as perguntas da página (FAQPage)."""
+    url = BASE + ('' if k == 'en' else 'pt/')
+    obj = {
+        '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+        'name': NOME, 'alternateName': ['Savanna', 'Kite Browser', 'Kite'],
+        'description': desc, 'url': url, 'inLanguage': HREFLANG[k],
+        'applicationCategory': 'BrowserApplication', 'operatingSystem': 'macOS 14 or later',
+        'processorRequirements': 'Apple silicon', 'softwareVersion': version,
+        'downloadUrl': BASE + 'Kite.zip', 'image': BASE + 'icon.png',
+        'screenshot': BASE + 'telas/01-janela.webp',
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+    }
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': NOME, 'alternateName': 'Savanna', 'url': BASE, 'inLanguage': HREFLANG[k]}
+    out = [site, obj]
+    if faq:
+        out.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
+    return out
+
+def docs(k, title, desc, secoes):
+    """A documentação (TechArticle) com o caminho Início > Documentação. secoes: [(id, título)]."""
+    url = BASE + ('docs/' if k == 'en' else 'pt/docs/')
+    home = BASE + ('' if k == 'en' else 'pt/')
+    return [
+        {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title, 'description': desc, 'url': url,
+         'inLanguage': HREFLANG[k], 'image': BASE + ('og-docs-en.png' if k == 'en' else 'og-docs-pt.png'),
+         'about': {'@type': 'SoftwareApplication', 'name': NOME, 'operatingSystem': 'macOS', 'applicationCategory': 'BrowserApplication'},
+         'hasPart': [{'@type': 'WebPageElement', 'name': n, 'url': url + '#' + s} for s, n in secoes]},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': NOME, 'item': home},
+            {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]},
+    ]
+
+PAGINAS = [{'en': '', 'pt': 'pt/'}, {'en': 'docs/', 'pt': 'pt/docs/'}]
+
+def sitemap(data):
+    """sitemap.xml com as duas línguas de cada página ligadas por hreflang."""
+    urls = []
+    for pag in PAGINAS:
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[k]}" href="{BASE + pag[k]}"/>' for k in ('en', 'pt'))
+        alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + pag["en"]}"/>'
+        for k in ('en', 'pt'):
+            urls.append(f'<url><loc>{BASE + pag[k]}</loc><lastmod>{data}</lastmod>{alt}</url>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
+
+def manifest():
+    return json.dumps({'name': NOME, 'short_name': 'Savanna', 'start_url': './', 'display': 'browser',
+                       'background_color': '#f5f5f7', 'theme_color': '#ffffff',
+                       'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                                 {'src': 'icon.png', 'sizes': '512x512', 'type': 'image/png'},
+                                 {'src': 'icon.svg', 'sizes': 'any', 'type': 'image/svg+xml'}]}, indent=1) + '\n'
+
+if __name__ == '__main__':
+    import os, datetime
+    site = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    open(os.path.join(site, 'sitemap.xml'), 'w').write(sitemap(datetime.date.today().isoformat()))
+    open(os.path.join(site, 'site.webmanifest'), 'w').write(manifest())
+    print('ok sitemap.xml, site.webmanifest')

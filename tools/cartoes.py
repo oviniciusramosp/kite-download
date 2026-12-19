@@ -101,7 +101,7 @@ def build(icon, filled, k):
              f'<div class="vmain"><div class="vplayer"><span class="vbar"><i></i></span></div><div class="vlist"><i></i><i></i><i></i><i></i></div></div>'
              f'<div class="vtitle"></div><div class="vtitle s"></div></div>')
     island = (f'<div class="island"><div class="ih"><span class="cover big vid"></span><span class="meta"><b class="tt">{L("Building a Browser in Swift", "Criando um Navegador em Swift")}</b>'
-              f'<small class="ar">Kite Lab · {L("Episode 4", "Episódio 4")}</small><small class="src">{sf("globe")}video.example</small></span>'
+              f'<small class="ar">Savanna Lab · {L("Episode 4", "Episódio 4")}</small><small class="src">{sf("globe")}video.example</small></span>'
               f'{wave.replace("wave", "wave big")}<span class="ib ix">{sf("xmark")}</span></div>'
               f'<div class="prog"><span class="pt"><i></i></span><span class="tm"><span class="t0">4:12</span><span class="t1">-8:31</span></span></div>'
               f'<div class="ctl"><span class="ib" data-k="prev">{sf("backward.fill")}</span>'
@@ -183,7 +183,7 @@ def build(icon, filled, k):
     # 06 Memória: Ajustes aberto sobre a janela, a seção Memória em zoom e depois grande.
     def memsec(cls=''):
         return (f'<div class="kwin set {cls}"><div class="sh">{L("Memory", "Memória")}</div><div class="box">'
-                f'<div class="srow"><span>{L("Kite Now", "Kite Agora")}</span><span class="v"><b class="n" data-n="mem">1.42 GB</b> {L("of 6 GB", "de 6 GB")}</span></div>'
+                f'<div class="srow"><span>{L("Savanna Now", "Savanna Agora")}</span><span class="v"><b class="n" data-n="mem">1.42 GB</b> {L("of 6 GB", "de 6 GB")}</span></div>'
                 f'<div class="mbarw"><i></i></div>'
                 f'<div class="srow"><span>{L("Pages, Network and Graphics", "Páginas, Rede e Imagem")}</span><span class="v"><b class="n" data-n="web">980 MB</b></span></div>'
                 f'<div class="srow"><span>{L("Loaded Tabs", "Abas Carregadas")}</span><span class="v"><b class="n" data-n="tabs">8</b> {L("of 33", "de 33")}'
@@ -191,7 +191,7 @@ def build(icon, filled, k):
                 f'<div class="srow sbtn"><span class="mbtn">{L("Free Up Memory", "Liberar Memória")}</span></div></div>'
                 f'<div class="sh">{L("Features", "Recursos")}</div><div class="box">'
                 + ''.join(f'<div class="frow"><span class="fi">{sf(ic)}</span><span><b>{t}</b><small>{d}</small></span>{switch(on)}</div>' for ic, t, d, on in [
-                    ('memorychip', L('Memory Limit', 'Limite de Memória'), L('Hibernates idle tabs when Kite goes over the limit', 'Hiberna abas paradas quando o Kite passa do limite'), True),
+                    ('memorychip', L('Memory Limit', 'Limite de Memória'), L('Hibernates idle tabs when Savanna goes over the limit', 'Hiberna abas paradas quando o Savanna passa do limite'), True),
                     ('square.stack', L('Background Tabs', 'Abas em Segundo Plano'), L('A tab opened with ⌘ loads in the background', 'Aba aberta com ⌘ carrega em segundo plano'), False),
                     ('exclamationmark.triangle', L('Problem Tabs', 'Abas com Problema'), L('Marks a tab that weighs on or keeps probing the Mac', 'Marca a aba que pesa ou fica sondando o Mac'), True)])
                 + '</div></div>')

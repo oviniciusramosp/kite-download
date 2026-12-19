@@ -55,7 +55,7 @@ const L = window.__LANG || 'en';
 const ICONS = window.__ICONS;
 const FEATURES = window.__FEATURES;
 const T = {
- en:{meet:"Meet Kite.",l1:"A browser for your Mac.",l2:"Built to be light.",light:"Light.",lt:["Idle tabs hibernate.","A memory limit you choose.","What you switch off uses nothing."],
+ en:{meet:"Meet Savanna.",l1:"A browser for your Mac.",l2:"Built to be light.",light:"Light.",lt:["Idle tabs hibernate.","A memory limit you choose.","What you switch off uses nothing."],
   prof:"Profiles that keep to themselves.",profS:"Each with its own tabs, logins and color.",profN:["Work","Home","Studio"],
   ai:"AI with your own account.",aiS:"Claude Code and Codex, right next to the page.",aiM:["Ask About This Page","Summarize","Translate","Organize Tabs"],
   meetT:"Meeting notes, written for you.",meetS:"From captions or on-device transcription, into minutes and tasks.",
@@ -65,7 +65,7 @@ const T = {
   music:"Music, always at hand.",musicS:"From your tabs, Spotify and Music, in one pill.",song:"Paper Kites",artist:"Open Sky",
   priv:"Ads and trackers, blocked.",priv2:"Private windows, locked with Touch ID.",
   more:"And so much more.",free:"Free for Mac. Beta.",cred:"Page shown: Kite, on Wikipedia, CC BY-SA 4.0."},
- pt:{meet:"Conheça o Kite.",l1:"Um navegador para o seu Mac.",l2:"Feito para ser leve.",light:"Leve.",lt:["Abas paradas hibernam.","Um limite de memória que você escolhe.","O que você desliga não gasta nada."],
+ pt:{meet:"Conheça o Savanna.",l1:"Um navegador para o seu Mac.",l2:"Feito para ser leve.",light:"Leve.",lt:["Abas paradas hibernam.","Um limite de memória que você escolhe.","O que você desliga não gasta nada."],
   prof:"Perfis que não se misturam.",profS:"Cada um com suas abas, logins e cor.",profN:["Trabalho","Casa","Estúdio"],
   ai:"IA com a sua conta.",aiS:"Claude Code e Codex, ao lado da página.",aiM:["Perguntar Sobre a Página","Resumir","Traduzir","Organizar Abas"],
   meetT:"Notas da reunião, escritas para você.",meetS:"Das legendas ou da transcrição no Mac, em ata e tarefas.",
@@ -96,7 +96,7 @@ function revealWords(root,t,delay,stagger=.09,dur=.9){root.querySelectorAll('.r'
 const scenes=[];
 function scene(start,end,html,update,opts={}){const el=h(`<div class="scene">${html}</div>`);stage.appendChild(el);scenes.push({start,end,el,update,opts});return el}
 
-// 1. Meet Kite
+// 1. Meet Savanna
 scene(0,3.6,`<img class="r" src="icon.png" style="width:260px;height:260px;margin-bottom:40px"><div class="big">${words(T.meet)}</div>`,(t,el)=>{
   const img=el.querySelector('img');const p=back(prog(t,.2,1.1));img.style.opacity=clamp(p);img.style.transform=`scale(${.6+.4*p}) rotate(${(1-p)*-8}deg)`;img.style.filter='none';
   revealWords(el.querySelector('.big'),t,.9,.14);
@@ -169,7 +169,7 @@ scene(55.4,61,`<div class="h grad" id="mt" style="margin-bottom:48px;font-size:9
   el.querySelector('#grid').style.transform=`scale(${1+.03*t/5.6})`;
 });
 // End
-scene(61,66,`<img class="r end-icon" src="icon.png"><div class="word" style="margin-top:20px">Kite</div><div class="sub r" style="margin-top:22px">${T.free}</div><div class="r" id="cred" style="position:absolute;bottom:48px;font-size:20px;color:#6e6e73">${T.cred}</div>`,(t,el)=>{
+scene(61,66,`<img class="r end-icon" src="icon.png"><div class="word" style="margin-top:20px">Savanna</div><div class="sub r" style="margin-top:22px">${T.free}</div><div class="r" id="cred" style="position:absolute;bottom:48px;font-size:20px;color:#6e6e73">${T.cred}</div>`,(t,el)=>{
   const img=el.querySelector('img');const p=back(prog(t,.1,1.1));img.style.opacity=clamp(p);img.style.transform=`scale(${.7+.3*p}) translateY(${-6*Math.sin(t*1.4)}px)`;img.style.filter='none';
   reveal(el.querySelector('.word'),t,.6,1);reveal(el.querySelector('.sub'),t,1.4);reveal(el.querySelector('#cred'),t,2,1,0,0);
 },{fadeOut:.01});
