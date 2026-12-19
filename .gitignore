@@ -2,3 +2,5 @@ node_modules/
 tools/filme/app-*.jpg
 tools/filme/*.wav
 tools/filme/*.mp4
+tools/filme/package-lock.json
+tools/sf/
