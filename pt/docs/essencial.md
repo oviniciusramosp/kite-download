@@ -31,7 +31,7 @@ Grupos são pastas de abas, com subgrupos dentro. **⇧⌘G** cria um grupo com 
 
 ## Opções de Cada Site
 
-O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqueio de anúncios, câmera, microfone, notificações e os scripts seus. Veja [Ajustar Cada Site pelo Cadeado do Endereço](https://oviniciusramosp.github.io/kite-download/pt/docs/opcoes-do-site.md).
+O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqueio de anúncios, câmera, microfone, notificações e os scripts seus. Veja [Ajustar Cada Site pelo Cadeado do Endereço](https://savannabrowser.com/pt/docs/opcoes-do-site.md).
 
 ## Favoritos
 
@@ -41,4 +41,4 @@ O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqu
 
 ## Janelas Privadas e Cofre
 
-**⇧⌘N** abre uma janela privada, que não guarda nada. O **Cofre** (**⌥⇧⌘N**) é o contrário: uma janela que guarda abas e logins criptografados e só abre com senha. Veja [Janelas Privadas](https://oviniciusramosp.github.io/kite-download/pt/docs/janelas-privadas.md) e [Cofre](https://oviniciusramosp.github.io/kite-download/pt/docs/cofre.md).
+**⇧⌘N** abre uma janela privada, que não guarda nada. O **Cofre** (**⌥⇧⌘N**) é o contrário: uma janela que guarda abas e logins criptografados e só abre com senha. Veja [Janelas Privadas](https://savannabrowser.com/pt/docs/janelas-privadas.md) e [Cofre](https://savannabrowser.com/pt/docs/cofre.md).

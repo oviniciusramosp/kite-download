@@ -3,7 +3,7 @@
 # INDEXAR = False põe de volta o noindex em todas as páginas.
 import json, html
 
-BASE = 'https://oviniciusramosp.github.io/kite-download/'
+BASE = 'https://savannabrowser.com/'
 INDEXAR = True
 NOME = 'Savanna Browser'
 LOCALE = {'en': 'en_US', 'pt': 'pt_BR'}

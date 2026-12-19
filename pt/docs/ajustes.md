@@ -16,7 +16,7 @@ Abra os ajustes com **⌘,** ou no menu **Savanna Browser › Ajustes…**. As a
 
 ## Recursos
 
-A lista de tudo o que pode ser ligado e desligado, em grupos, com busca. Um recurso desligado não carrega nada e devolve a memória que usava. O **?** ao lado de alguns abre o artigo dele. A lista completa, com o que cada um faz e o que muda desligado, está em [Recursos que Você Liga e Desliga](https://oviniciusramosp.github.io/kite-download/pt/docs/recursos.md).
+A lista de tudo o que pode ser ligado e desligado, em grupos, com busca. Um recurso desligado não carrega nada e devolve a memória que usava. O **?** ao lado de alguns abre o artigo dele. A lista completa, com o que cada um faz e o que muda desligado, está em [Recursos que Você Liga e Desliga](https://savannabrowser.com/pt/docs/recursos.md).
 
 Alguns recursos têm ajustes próprios logo abaixo:
 
@@ -26,7 +26,7 @@ Alguns recursos têm ajustes próprios logo abaixo:
 - **Notas do Meet**: **Começar Sozinha em Toda Reunião**, **Capturar com o Painel Fechado** e a pasta das notas de cada perfil.
 - **Notas Presenciais**: a pasta onde **Salvar** grava as notas.
 - **Imagem Sobre Imagem Automática**, **Contador de Não Lidos** e **Botão Flutuante de IA**: os sites em que eles ficam desligados.
-- **Servidor MCP**: os apps conectados, **Conectar** para cada app encontrado, **Copiar Configuração** e **Trocar Token**. Veja [Usar o Savanna em Outros Apps de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md).
+- **Servidor MCP**: os apps conectados, **Conectar** para cada app encontrado, **Copiar Configuração** e **Trocar Token**. Veja [Usar o Savanna em Outros Apps de IA](https://savannabrowser.com/pt/docs/servidor-mcp.md).
 
 ## Perfis
 
@@ -64,12 +64,12 @@ O bloqueio de um site também troca pelo cadeado do endereço.
 
 ## IA
 
-As IAs conectadas, com **+** para adicionar e **−** para tirar. Cada uma mostra o tipo, o modelo, a chave (para as APIs), a **Pasta da Config** (para o Claude Code e o Codex), **Testar** e **Usar como Padrão**. Veja [Configurar a Sua IA](https://oviniciusramosp.github.io/kite-download/pt/docs/escolher-ia.md).
+As IAs conectadas, com **+** para adicionar e **−** para tirar. Cada uma mostra o tipo, o modelo, a chave (para as APIs), a **Pasta da Config** (para o Claude Code e o Codex), **Testar** e **Usar como Padrão**. Veja [Configurar a Sua IA](https://savannabrowser.com/pt/docs/escolher-ia.md).
 
 ## Extensões
 
-As extensões do Chrome instaladas, os perfis em que cada uma roda e as permissões dela por site. Veja [Extensões do Chrome](https://oviniciusramosp.github.io/kite-download/pt/docs/extensoes.md).
+As extensões do Chrome instaladas, os perfis em que cada uma roda e as permissões dela por site. Veja [Extensões do Chrome](https://savannabrowser.com/pt/docs/extensoes.md).
 
 ## Telegram
 
-A chave do app no Telegram, o login da sua conta e os bots que aparecem no painel de IA. Veja [Conectar o Telegram](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md).
+A chave do app no Telegram, o login da sua conta e os bots que aparecem no painel de IA. Veja [Conectar o Telegram](https://savannabrowser.com/pt/docs/telegram.md).

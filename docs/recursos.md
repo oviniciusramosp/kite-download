@@ -20,38 +20,38 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Bookmarks**: Folders with icon and color, for one profile or all. Off: No star or list, and your bookmarks stay on disk.
 - **Bookmark Preview**: In Manage Bookmarks, a small picture of the chosen site, opened hidden and without the profile's data. Off: The preview column shows only the name and address, without opening the site. Needs **Bookmarks**.
 - **History**: Records the pages you open, per profile, for the History card on the new tab. Private windows are left out. Off: Nothing new is recorded, and what was already recorded stays on disk.
-- **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/ler-depois.md)
+- **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://savannabrowser.com/docs/ler-depois.md)
 - **Download Manager**: List with pause, history and a folder per profile. Off: Saves to Downloads and shows it in Finder, no list.
 - **Unread Counter**: Number of new messages on the tab and folder, from the site's title and its notifications. Off: No number on tabs, and the title shows as the site wrote it.
 - **Site Notifications**: Site alerts in Notification Center while the tab is open. Off: Sites can't alert you, and no script goes into pages.
 - **Dark Mode for Websites**: Darkens the sites chosen with the moon in the address, or all of them, whether the Mac is light or dark. Off: No moon and no script in pages, and the site list is kept.
 - **Markdown Reader**: .md files open formatted, with tables, tasks, code, math and diagrams. Off: .md files show as plain text.
-- **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md)
+- **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://savannabrowser.com/docs/extensoes.md)
 - **Speed Test**: Measures internet download, upload and responsiveness with macOS networkQuality, with history. Off: Gone from the menu, and the history stays on disk.
 - **What's New**: The highlights of each new version show up the first time Savanna opens. Off: Doesn't open by itself, and What's New stays in the Help menu.
 - **Automatic Updates**: Looks for a new version at launch and once a day, downloads it on its own and swaps Savanna when it quits. Off: Nothing is checked on its own, and Check for Updates stays in the Savanna Browser menu.
 
 ## AI
 
-- **AI Panel**: Chat about the page and your folders. Off: No button, chat or AI checks. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **AI Panel**: Chat about the page and your folders. Off: No button, chat or AI checks. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **Floating AI Button**: Button over the page that grows when the mouse gets close, to chat with the AI in bubbles without opening the panel. Off: No button over pages, and the AI panel stays in the top bar.
 - **Voice Dictation**: Microphone in the AI panel, transcribed on this Mac. Off: No microphone in the AI panel.
 - **AI Attachments**: Images, PDFs and files in your question, by dragging, pasting or choosing. Off: No paperclip in the panel, and what was in the field leaves memory.
-- **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
-- **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
+- **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **AIs Use the Browser**: AIs read, click and fill in pages and organize your tabs, with your OK before sending, buying or deleting. Off: AIs don't click, fill in or touch your tabs.
 - **Organize Tabs with AI**: The AI suggests folders for the profile's tabs, you preview them and apply with one click. Off: No organize button or menu, and the AI asks for OK in the simple dialog.
 - **Organize Bookmarks with AI**: In Manage Bookmarks, the AI suggests folders and names, and Savanna finds duplicates and broken links, with a preview and Undo. Off: No Organize with AI button in Manage Bookmarks.
-- **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md)
+- **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://savannabrowser.com/docs/central-de-ajuda.md)
 - **AI Usage**: Logs the tokens of each panel reply, per profile. Off: Nothing is logged, and what was logged stays on disk.
 - **Chats Outside Savanna**: The panel history shows Claude Code and Codex chats opened in Terminal, so you can continue them in Savanna. Off: The history shows only Savanna chats, and the CLI folders are not read.
-- **Telegram**: Your Telegram account in Savanna, to chat with bots in the AI panel. Off: TDLib doesn't load, and the login is kept for when you turn it back on. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/telegram.md)
+- **Telegram**: Your Telegram account in Savanna, to chat with bots in the AI panel. Off: TDLib doesn't load, and the login is kept for when you turn it back on. Starts off. [Learn more](https://savannabrowser.com/docs/telegram.md)
 
 ## Privacy and Passwords
 
-- **Private Windows**: A window that keeps nothing, with ⇧⌘N. Off: No ⇧⌘N, and open windows close. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
-- **Touch ID for Private Windows**: Covers private windows when your Mac locks or Savanna stays in the background for 1 min. Off: Private windows stay visible until you close them. Needs **Private Windows**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
-- **Vault**: Private window that keeps its tabs and logins encrypted, opened only with a password. Off: Leaves the menu, and what is stored stays on disk, locked. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cofre.md)
+- **Private Windows**: A window that keeps nothing, with ⇧⌘N. Off: No ⇧⌘N, and open windows close. [Learn more](https://savannabrowser.com/docs/janelas-privadas.md)
+- **Touch ID for Private Windows**: Covers private windows when your Mac locks or Savanna stays in the background for 1 min. Off: Private windows stay visible until you close them. Needs **Private Windows**. [Learn more](https://savannabrowser.com/docs/janelas-privadas.md)
+- **Vault**: Private window that keeps its tabs and logins encrypted, opened only with a password. Off: Leaves the menu, and what is stored stays on disk, locked. [Learn more](https://savannabrowser.com/docs/cofre.md)
 - **Passwords and Passkeys**: Saved passwords right below login fields. Off: No suggestion in fields and no script on login pages.
 - **Smart Fields**: Recognizes password, email, phone and card fields by their label, so AutoFill and the keyboard get them right. Off: Fields stay as the site made them, and no script goes into pages.
 - **My Info in Forms**: Name, email, phone and address from your Contacts card right below fields that Smart Fields recognizes. Off: No suggestions in forms, and Contacts aren't read.
@@ -68,28 +68,28 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Sound Badge**: Sound badge on the icon of a tab playing audio or video, and on the profile dot when the tab is in another profile. Off: No badge on icons or profiles.
 - **Real Sound in Icons**: Tab and player sound icons rise and fall with the volume of what plays. Asks for macOS Audio Recording permission. Off: Sound icons stay still, and Savanna does not listen to its own sound.
 - **Page Media**: The tab's images, videos and audio in a grid, to copy the address or download with the profile's session. Off: Gone from the menu and the tabs, and no script looks for media.
-- **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cursos.md)
+- **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://savannabrowser.com/docs/cursos.md)
 - **Transcription**: The sound of a tab or meeting turns into text on your Mac, with no internet. Off: Gone from the tab menu, and nothing listens to Savanna's sound.
 
 ## Meetings and Calendar
 
 - **Floating Meeting**: Google Meet moves to a window above everything when you leave the tab. Off: The meeting stays in the tab when you leave it.
-- **Meet Notes**: Captions, chat and your notes from Google Meet calls, saved as Markdown when you leave. Off: No script runs on Meet and nothing from calls is kept. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-do-meet.md)
-- **In-Person Notes**: Speak or type anytime with ⌥⌘N, and the AI returns a Markdown note to copy, save or share. Off: No button or shortcut, and the unsaved note goes to the notes folder. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-presenciais.md)
-- **Calendar**: Events from every account in the Mac's Calendar app in a top bar panel, read only. Off: No button or shortcut, and Savanna doesn't read Calendar. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/agenda.md)
+- **Meet Notes**: Captions, chat and your notes from Google Meet calls, saved as Markdown when you leave. Off: No script runs on Meet and nothing from calls is kept. [Learn more](https://savannabrowser.com/docs/notas-do-meet.md)
+- **In-Person Notes**: Speak or type anytime with ⌥⌘N, and the AI returns a Markdown note to copy, save or share. Off: No button or shortcut, and the unsaved note goes to the notes folder. [Learn more](https://savannabrowser.com/docs/notas-presenciais.md)
+- **Calendar**: Events from every account in the Mac's Calendar app in a top bar panel, read only. Off: No button or shortcut, and Savanna doesn't read Calendar. [Learn more](https://savannabrowser.com/docs/agenda.md)
 - **Next Event**: On Google Calendar and Meet tabs, how long until the next Calendar event, from 30 minutes out. Off: No badge on tabs, and Savanna doesn't read Calendar.
 - **Check Your Look**: Your camera image in a panel on the top bar, with camera and microphone switching and the microphone level, to check before a meeting. Off: The top bar button goes away, and the camera and microphone it opened turn off.
 
 ## Productivity
 
-- **Tasks**: A task list in each profile, with tabs saved as tasks and tasks the AI pulls from the page. Off: No button or shortcut, and your tasks are kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
-- **Tasks in Reminders**: Each profile's tasks live in a Reminders list, both ways, and show up on your iPhone through iCloud. Off: Tasks stay only in Savanna, and the lists remain in Reminders. Starts off. Needs **Tasks**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
-- **Reminders**: Remind Me of This Tab creates a reminder in the Reminders app, which rings on your Mac and iPhone and reopens the page in the right profile. Off: No Remind Me of This Tab, and the reminders you created stay in the Reminders app. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/lembretes.md)
-- **Personal Dashboard**: Tasks, reminders, calendar, AI usage, downloads, notes and history widgets on the new tab, read only while it is on screen. Off: The new tab goes back to just the address field. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-pessoal.md)
+- **Tasks**: A task list in each profile, with tabs saved as tasks and tasks the AI pulls from the page. Off: No button or shortcut, and your tasks are kept for when you turn it back on. [Learn more](https://savannabrowser.com/docs/tarefas.md)
+- **Tasks in Reminders**: Each profile's tasks live in a Reminders list, both ways, and show up on your iPhone through iCloud. Off: Tasks stay only in Savanna, and the lists remain in Reminders. Starts off. Needs **Tasks**. [Learn more](https://savannabrowser.com/docs/tarefas.md)
+- **Reminders**: Remind Me of This Tab creates a reminder in the Reminders app, which rings on your Mac and iPhone and reopens the page in the right profile. Off: No Remind Me of This Tab, and the reminders you created stay in the Reminders app. [Learn more](https://savannabrowser.com/docs/lembretes.md)
+- **Personal Dashboard**: Tasks, reminders, calendar, AI usage, downloads, notes and history widgets on the new tab, read only while it is on screen. Off: The new tab goes back to just the address field. [Learn more](https://savannabrowser.com/docs/painel-pessoal.md)
 - **Siri and Shortcuts**: Ask Siri or build in the Shortcuts app: open sites, switch profile, read and summarize the page and the meeting notes. Off: The actions stay in the Shortcuts app, but Savanna turns the requests down.
 
 ## For Developers
 
 - **Inspect Element**: Developer tools on right-click. Off: Removed from the page right-click menu.
 - **Site Tools**: Your CSS and scripts on chosen sites. Off: No script or CSS enters pages.
-- **MCP Server**: Claude Code, Codex and other Mac apps use the tabs of every profile through kite-mcp. Off: No outside app can reach Savanna, and the socket stays closed. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md)
+- **MCP Server**: Claude Code, Codex and other Mac apps use the tabs of every profile through kite-mcp. Off: No outside app can reach Savanna, and the socket stays closed. Starts off. [Learn more](https://savannabrowser.com/docs/servidor-mcp.md)

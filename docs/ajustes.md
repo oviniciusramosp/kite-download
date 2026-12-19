@@ -16,7 +16,7 @@ Open Settings with **⌘,** or from **Savanna Browser › Settings…**. The tab
 
 ## Features
 
-The list of everything you can turn on and off, in groups, with search. A feature that is off loads nothing and gives back the memory it used. The **?** next to some of them opens their article. The full list, with what each one does and what changes when it is off, is in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).
+The list of everything you can turn on and off, in groups, with search. A feature that is off loads nothing and gives back the memory it used. The **?** next to some of them opens their article. The full list, with what each one does and what changes when it is off, is in [Features You Turn On and Off](https://savannabrowser.com/docs/recursos.md).
 
 Some features have their own settings right below:
 
@@ -26,7 +26,7 @@ Some features have their own settings right below:
 - **Meet Notes**: **Start Automatically in Every Meeting**, **Capture with the Panel Closed** and the notes folder of each profile.
 - **In-Person Notes**: the folder where **Save** writes notes.
 - **Automatic Picture in Picture**, **Unread Counter** and **Floating AI Button**: the sites where they stay off.
-- **MCP Server**: the connected apps, **Connect** for each app found, **Copy Configuration** and **New Token**. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+- **MCP Server**: the connected apps, **Connect** for each app found, **Copy Configuration** and **New Token**. See [Use Savanna in Other AI Apps](https://savannabrowser.com/docs/servidor-mcp.md).
 
 ## Profiles
 
@@ -64,12 +64,12 @@ Blocking for a site can also be switched from the address lock.
 
 ## AI
 
-The connected AIs, with **+** to add and **−** to remove. Each one shows its type, model, key (for APIs), **Config Folder** (for Claude Code and Codex), **Test** and **Use as Default**. See [Set Up Your AI](https://oviniciusramosp.github.io/kite-download/docs/escolher-ia.md).
+The connected AIs, with **+** to add and **−** to remove. Each one shows its type, model, key (for APIs), **Config Folder** (for Claude Code and Codex), **Test** and **Use as Default**. See [Set Up Your AI](https://savannabrowser.com/docs/escolher-ia.md).
 
 ## Extensions
 
-The installed Chrome extensions, the profiles where each one runs and its permissions per site. See [Chrome Extensions](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md).
+The installed Chrome extensions, the profiles where each one runs and its permissions per site. See [Chrome Extensions](https://savannabrowser.com/docs/extensoes.md).
 
 ## Telegram
 
-The app key on Telegram, the sign-in to your account and the bots that show up in the AI panel. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md).
+The app key on Telegram, the sign-in to your account and the bots that show up in the AI panel. See [Connect Telegram](https://savannabrowser.com/docs/telegram.md).
