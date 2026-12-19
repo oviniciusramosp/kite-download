@@ -18,7 +18,7 @@ A IA é opcional. Quando você quiser, o Savanna conversa com a IA que você já
 | **Ollama** | API compatível com OpenAI | O Ollama rodando no Mac | Modelos locais, sem chave |
 | **Outra API** | API compatível com OpenAI | URL base e, se pedir, chave | Qualquer serviço no formato da OpenAI |
 | **Comando Próprio** | CLI no Mac | Um comando que leia a entrada padrão | Ferramentas suas |
-| **Bot do Telegram** | Bot do Telegram | A sua conta do Telegram | Conversar com bots. Veja [Conectar o Telegram](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md) |
+| **Bot do Telegram** | Bot do Telegram | A sua conta do Telegram | Conversar com bots. Veja [Conectar o Telegram](https://savannabrowser.com/pt/docs/telegram.md) |
 
 Só o Claude Code e o Codex agem nas páginas e trabalham numa pasta. A Apple Intelligence e as APIs respondem sobre a página, mas não clicam nem leem arquivos.
 
@@ -30,7 +30,7 @@ Eles usam a assinatura que você já paga, sem chave de API.
 2. Abra o Savanna. As duas já vêm na lista de **Ajustes › IA**, e ficam com ✓ quando o Savanna encontra o comando com login.
 3. No painel de IA (⇧⌘E), escolha a IA pelo nome no topo.
 
-O modelo e o esforço padrão vêm da configuração da própria CLI (`settings.json` do Claude Code, `config.toml` do Codex). No painel, o modelo e o esforço ao lado do nome trocam só para aquela conversa. Para usar a conta pessoal e a do trabalho lado a lado, veja [Conectar Mais Contas do Claude e do Codex](https://oviniciusramosp.github.io/kite-download/pt/docs/contas-da-ia.md).
+O modelo e o esforço padrão vêm da configuração da própria CLI (`settings.json` do Claude Code, `config.toml` do Codex). No painel, o modelo e o esforço ao lado do nome trocam só para aquela conversa. Para usar a conta pessoal e a do trabalho lado a lado, veja [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md).
 
 Se aparecer "Não encontrei o comando", instale a CLI, entre na conta pelo Terminal e tente de novo. Para uma pasta de configuração fora do padrão, preencha **Pasta da Config** na IA, em **Ajustes › IA**.
 
@@ -59,5 +59,5 @@ A IA padrão vale para todos os perfis. Para um perfil ter a própria, clique ne
 
 - O texto de uma página é tratado como dado, nunca como ordem. Sem pasta escolhida, as CLIs rodam sem ferramentas de arquivo, e o painel não baixa imagens das respostas.
 - Com uma pasta, a IA começa em **Só Leitura**, e a página fica de fora da pergunta. **Pode Editar** deixa a IA mudar arquivos. Um comando fora do permitido pede o seu OK, que vale só para aquele texto exato.
-- Para agir na página, a IA pede o seu OK antes de enviar, comprar, apagar, preencher senha ou cartão e rodar script. Veja [O Que as IAs Podem Fazer](https://oviniciusramosp.github.io/kite-download/pt/docs/ferramentas-dos-agentes.md).
+- Para agir na página, a IA pede o seu OK antes de enviar, comprar, apagar, preencher senha ou cartão e rodar script. Veja [O Que as IAs Podem Fazer](https://savannabrowser.com/pt/docs/ferramentas-dos-agentes.md).
 - **Ajustes › Notificações › Avisos das IAs** escolhe quando cada IA avisa: resposta pronta, pedido de OK, erro e consumo perto do limite, com horário silencioso.

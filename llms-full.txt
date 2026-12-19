@@ -10,7 +10,7 @@ Savanna Browser is a native web browser for Mac, written in Swift with WebKit, t
 
 ### Install
 
-1. [Download the zip](https://oviniciusramosp.github.io/kite-download/Kite.zip) and open it.
+1. [Download the zip](https://savannabrowser.com/Kite.zip) and open it.
 2. Drag **Savanna Browser** to your **Applications** folder.
 3. Open it from Launchpad or Spotlight.
 
@@ -21,7 +21,7 @@ An old `Kite.app` in Applications renames itself to `Savanna Browser.app` the fi
 ### Bring Your Data
 
 - **Bookmarks**: Savanna imports bookmarks from Safari, Chrome, Arc, Brave, Edge and Vivaldi into the profile you choose, from **Bookmarks › Import Bookmarks…**
-- **Passwords**: they live in macOS Passwords (the same Keychain as Safari). See [Settings](https://oviniciusramosp.github.io/kite-download/docs/ajustes.md).
+- **Passwords**: they live in macOS Passwords (the same Keychain as Safari). See [Settings](https://savannabrowser.com/docs/ajustes.md).
 - **Default browser**: in **Settings › General › System**.
 
 ### Language
@@ -39,7 +39,7 @@ The highlights of each version show up in **What's New**, which opens by itself 
 - **Help › Help Center** has the same articles as this page, inside the app and offline.
 - **⌘?** shows every keyboard shortcut.
 - **Help › Report a Bug…** builds a report with the app details.
-- The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md).
+- The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://savannabrowser.com/docs/central-de-ajuda.md).
 
 ## Profiles, Tabs and Groups
 
@@ -74,7 +74,7 @@ Groups are folders of tabs, with subgroups inside. **⇧⌘G** creates a group w
 
 ### Options for Each Site
 
-The lock in the address bar opens the options of the current site: zoom, dark mode, ad blocking, camera, microphone, notifications and your own scripts. See [Adjust Each Site from the Address Lock](https://oviniciusramosp.github.io/kite-download/docs/opcoes-do-site.md).
+The lock in the address bar opens the options of the current site: zoom, dark mode, ad blocking, camera, microphone, notifications and your own scripts. See [Adjust Each Site from the Address Lock](https://savannabrowser.com/docs/opcoes-do-site.md).
 
 ### Bookmarks
 
@@ -84,7 +84,7 @@ The lock in the address bar opens the options of the current site: zoom, dark mo
 
 ### Private Windows and Vault
 
-**⇧⌘N** opens a private window, which keeps nothing. The **Vault** (**⌥⇧⌘N**) is the opposite: a window that keeps tabs and logins encrypted and only opens with a password. See [Private Windows](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md) and [Vault](https://oviniciusramosp.github.io/kite-download/docs/cofre.md).
+**⇧⌘N** opens a private window, which keeps nothing. The **Vault** (**⌥⇧⌘N**) is the opposite: a window that keeps tabs and logins encrypted and only opens with a password. See [Private Windows](https://savannabrowser.com/docs/janelas-privadas.md) and [Vault](https://savannabrowser.com/docs/cofre.md).
 
 ## Keyboard Shortcuts
 
@@ -173,7 +173,7 @@ AI is optional. When you want it, Savanna talks to the AI you already have. AIs 
 | **Ollama** | OpenAI-compatible API | Ollama running on the Mac | Local models, no key |
 | **Other API** | OpenAI-compatible API | A base URL and, if needed, a key | Any service in the OpenAI format |
 | **Custom Command** | CLI on the Mac | A command that reads standard input | Your own tools |
-| **Telegram Bot** | Telegram bot | Your Telegram account | Chatting with bots. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md) |
+| **Telegram Bot** | Telegram bot | Your Telegram account | Chatting with bots. See [Connect Telegram](https://savannabrowser.com/docs/telegram.md) |
 
 Only Claude Code and Codex act on pages and work in a folder. Apple Intelligence and the APIs answer about the page, but don't click or read files.
 
@@ -185,7 +185,7 @@ They use the subscription you already pay for, with no API key.
 2. Open Savanna. Both are already in **Settings › AI**, and get a ✓ when Savanna finds the command signed in.
 3. In the AI panel (⇧⌘E), pick the AI by its name at the top.
 
-The default model and effort come from the CLI's own settings (`settings.json` for Claude Code, `config.toml` for Codex). In the panel, the model and effort next to the name change only that chat. To use your personal and work accounts side by side, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+The default model and effort come from the CLI's own settings (`settings.json` for Claude Code, `config.toml` for Codex). In the panel, the model and effort next to the name change only that chat. To use your personal and work accounts side by side, see [Connect More Claude and Codex Accounts](https://savannabrowser.com/docs/contas-da-ia.md).
 
 If you see "couldn't find the command", install the CLI, sign in from Terminal and try again. For a config folder outside the default, fill in **Config Folder** for that AI in **Settings › AI**.
 
@@ -214,7 +214,7 @@ The default AI applies to every profile. To give a profile its own, right-click 
 
 - Page text is treated as data, never as instructions. Without a chosen folder, the CLIs run with no file tools, and the panel doesn't download images from answers.
 - With a folder, the AI starts in **Read Only**, and the page stays out of the question. **Can Edit** lets the AI change files. A command outside the allowed list asks for your OK, which applies only to that exact text.
-- To act on a page, the AI asks for your OK before submitting, buying, deleting, filling a password or card, and running a script. See [What AIs Can Do](https://oviniciusramosp.github.io/kite-download/docs/ferramentas-dos-agentes.md).
+- To act on a page, the AI asks for your OK before submitting, buying, deleting, filling a password or card, and running a script. See [What AIs Can Do](https://savannabrowser.com/docs/ferramentas-dos-agentes.md).
 - **Settings › Notifications › AI Alerts** chooses when each AI notifies you: response ready, approval request, error and usage near the limit, with quiet hours.
 
 ## Connect More Claude and Codex Accounts
@@ -299,7 +299,7 @@ In a new chat, the panel suggests prompts that fit the open site, like **Summari
 
 ### Pick the AI and the Model
 
-The name at the top of the panel switches the AI. Next to it, the model and effort show what will answer, already with each account's default. For several accounts, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+The name at the top of the panel switches the AI. Next to it, the model and effort show what will answer, already with each account's default. For several accounts, see [Connect More Claude and Codex Accounts](https://savannabrowser.com/docs/contas-da-ia.md).
 
 ### Work in a Folder
 
@@ -834,7 +834,7 @@ Connected apps see the tabs of every profile, except private windows. Submitting
 
 > The browser tools used by the panel and by connected apps, and what needs your OK
 
-The AI panel (with Claude Code or Codex) and the apps linked through the [MCP Server](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md) use the same tools to read and use the browser. They only work with **AIs Use the Browser** on in **Settings › Features**.
+The AI panel (with Claude Code or Codex) and the apps linked through the [MCP Server](https://savannabrowser.com/docs/servidor-mcp.md) use the same tools to read and use the browser. They only work with **AIs Use the Browser** on in **Settings › Features**.
 
 ### Who Sees What
 
@@ -926,10 +926,10 @@ This documentation also comes as plain text, made for AIs. That way Claude, Chat
 
 | File | What it has |
 |---|---|
-| [`/llms.txt`](https://oviniciusramosp.github.io/kite-download/llms.txt) | The index in the [llms.txt](https://llmstxt.org) format, with a link to the Markdown of each section, in English and Portuguese |
-| [`/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/llms-full.txt) | The whole documentation in English, in one file |
-| [`/pt/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/pt/llms-full.txt) | The whole documentation in Portuguese, in one file |
-| `/docs/<section>.md` | Each section in Markdown, like [comecar.md](https://oviniciusramosp.github.io/kite-download/docs/comecar.md) |
+| [`/llms.txt`](https://savannabrowser.com/llms.txt) | The index in the [llms.txt](https://llmstxt.org) format, with a link to the Markdown of each section, in English and Portuguese |
+| [`/llms-full.txt`](https://savannabrowser.com/llms-full.txt) | The whole documentation in English, in one file |
+| [`/pt/llms-full.txt`](https://savannabrowser.com/pt/llms-full.txt) | The whole documentation in Portuguese, in one file |
+| `/docs/<section>.md` | Each section in Markdown, like [comecar.md](https://savannabrowser.com/docs/comecar.md) |
 
 In each section of this page, **Copy Markdown** copies its text, and **Copy All** at the top copies the whole documentation, ready to paste into a chat.
 
@@ -937,11 +937,11 @@ In each section of this page, **Copy Markdown** copies its text, and **Copy All*
 
 - **In a chat**: paste the `llms-full.txt` address and ask the AI to read it, or use **Copy All** and paste.
 - **In a Claude project or a GPT**: download `llms-full.txt` and attach it as knowledge.
-- **In Claude Code, Codex, Cursor and other MCP apps**: turn on the [MCP Server](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md). The `kite_help` tool reads these same articles straight from the installed app, in its version and offline.
+- **In Claude Code, Codex, Cursor and other MCP apps**: turn on the [MCP Server](https://savannabrowser.com/docs/servidor-mcp.md). The `kite_help` tool reads these same articles straight from the installed app, in its version and offline.
 
 ### Inside the App
 
-Savanna's AI panel already knows these articles. When a question is about Savanna, the articles that answer it go along with the question. See [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md).
+Savanna's AI panel already knows these articles. When a question is about Savanna, the articles that answer it go along with the question. See [About the Help Center](https://savannabrowser.com/docs/central-de-ajuda.md).
 
 ### The kite_help Tool
 
@@ -972,7 +972,7 @@ When you ask about Savanna in the AI panel, the articles that answer the questio
 
 To turn it off, go to **Settings › Features** and turn off **Help in AI**. The Help Center stays in the Help menu.
 
-AI apps connected through the MCP Server also read these articles, with the `kite_help` tool. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+AI apps connected through the MCP Server also read these articles, with the `kite_help` tool. See [Use Savanna in Other AI Apps](https://savannabrowser.com/docs/servidor-mcp.md).
 
 ## Every Setting
 
@@ -992,7 +992,7 @@ Open Settings with **⌘,** or from **Savanna Browser › Settings…**. The tab
 
 ### Features
 
-The list of everything you can turn on and off, in groups, with search. A feature that is off loads nothing and gives back the memory it used. The **?** next to some of them opens their article. The full list, with what each one does and what changes when it is off, is in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).
+The list of everything you can turn on and off, in groups, with search. A feature that is off loads nothing and gives back the memory it used. The **?** next to some of them opens their article. The full list, with what each one does and what changes when it is off, is in [Features You Turn On and Off](https://savannabrowser.com/docs/recursos.md).
 
 Some features have their own settings right below:
 
@@ -1002,7 +1002,7 @@ Some features have their own settings right below:
 - **Meet Notes**: **Start Automatically in Every Meeting**, **Capture with the Panel Closed** and the notes folder of each profile.
 - **In-Person Notes**: the folder where **Save** writes notes.
 - **Automatic Picture in Picture**, **Unread Counter** and **Floating AI Button**: the sites where they stay off.
-- **MCP Server**: the connected apps, **Connect** for each app found, **Copy Configuration** and **New Token**. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+- **MCP Server**: the connected apps, **Connect** for each app found, **Copy Configuration** and **New Token**. See [Use Savanna in Other AI Apps](https://savannabrowser.com/docs/servidor-mcp.md).
 
 ### Profiles
 
@@ -1040,15 +1040,15 @@ Blocking for a site can also be switched from the address lock.
 
 ### AI
 
-The connected AIs, with **+** to add and **−** to remove. Each one shows its type, model, key (for APIs), **Config Folder** (for Claude Code and Codex), **Test** and **Use as Default**. See [Set Up Your AI](https://oviniciusramosp.github.io/kite-download/docs/escolher-ia.md).
+The connected AIs, with **+** to add and **−** to remove. Each one shows its type, model, key (for APIs), **Config Folder** (for Claude Code and Codex), **Test** and **Use as Default**. See [Set Up Your AI](https://savannabrowser.com/docs/escolher-ia.md).
 
 ### Extensions
 
-The installed Chrome extensions, the profiles where each one runs and its permissions per site. See [Chrome Extensions](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md).
+The installed Chrome extensions, the profiles where each one runs and its permissions per site. See [Chrome Extensions](https://savannabrowser.com/docs/extensoes.md).
 
 ### Telegram
 
-The app key on Telegram, the sign-in to your account and the bots that show up in the AI panel. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md).
+The app key on Telegram, the sign-in to your account and the bots that show up in the AI panel. See [Connect Telegram](https://savannabrowser.com/docs/telegram.md).
 
 ## Features You Turn On and Off
 
@@ -1072,38 +1072,38 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Bookmarks**: Folders with icon and color, for one profile or all. Off: No star or list, and your bookmarks stay on disk.
 - **Bookmark Preview**: In Manage Bookmarks, a small picture of the chosen site, opened hidden and without the profile's data. Off: The preview column shows only the name and address, without opening the site. Needs **Bookmarks**.
 - **History**: Records the pages you open, per profile, for the History card on the new tab. Private windows are left out. Off: Nothing new is recorded, and what was already recorded stays on disk.
-- **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/ler-depois.md)
+- **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://savannabrowser.com/docs/ler-depois.md)
 - **Download Manager**: List with pause, history and a folder per profile. Off: Saves to Downloads and shows it in Finder, no list.
 - **Unread Counter**: Number of new messages on the tab and folder, from the site's title and its notifications. Off: No number on tabs, and the title shows as the site wrote it.
 - **Site Notifications**: Site alerts in Notification Center while the tab is open. Off: Sites can't alert you, and no script goes into pages.
 - **Dark Mode for Websites**: Darkens the sites chosen with the moon in the address, or all of them, whether the Mac is light or dark. Off: No moon and no script in pages, and the site list is kept.
 - **Markdown Reader**: .md files open formatted, with tables, tasks, code, math and diagrams. Off: .md files show as plain text.
-- **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md)
+- **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://savannabrowser.com/docs/extensoes.md)
 - **Speed Test**: Measures internet download, upload and responsiveness with macOS networkQuality, with history. Off: Gone from the menu, and the history stays on disk.
 - **What's New**: The highlights of each new version show up the first time Savanna opens. Off: Doesn't open by itself, and What's New stays in the Help menu.
 - **Automatic Updates**: Looks for a new version at launch and once a day, downloads it on its own and swaps Savanna when it quits. Off: Nothing is checked on its own, and Check for Updates stays in the Savanna Browser menu.
 
 ### AI
 
-- **AI Panel**: Chat about the page and your folders. Off: No button, chat or AI checks. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **AI Panel**: Chat about the page and your folders. Off: No button, chat or AI checks. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **Floating AI Button**: Button over the page that grows when the mouse gets close, to chat with the AI in bubbles without opening the panel. Off: No button over pages, and the AI panel stays in the top bar.
 - **Voice Dictation**: Microphone in the AI panel, transcribed on this Mac. Off: No microphone in the AI panel.
 - **AI Attachments**: Images, PDFs and files in your question, by dragging, pasting or choosing. Off: No paperclip in the panel, and what was in the field leaves memory.
-- **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
-- **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md)
+- **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
+- **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **AIs Use the Browser**: AIs read, click and fill in pages and organize your tabs, with your OK before sending, buying or deleting. Off: AIs don't click, fill in or touch your tabs.
 - **Organize Tabs with AI**: The AI suggests folders for the profile's tabs, you preview them and apply with one click. Off: No organize button or menu, and the AI asks for OK in the simple dialog.
 - **Organize Bookmarks with AI**: In Manage Bookmarks, the AI suggests folders and names, and Savanna finds duplicates and broken links, with a preview and Undo. Off: No Organize with AI button in Manage Bookmarks.
-- **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md)
+- **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://savannabrowser.com/docs/central-de-ajuda.md)
 - **AI Usage**: Logs the tokens of each panel reply, per profile. Off: Nothing is logged, and what was logged stays on disk.
 - **Chats Outside Savanna**: The panel history shows Claude Code and Codex chats opened in Terminal, so you can continue them in Savanna. Off: The history shows only Savanna chats, and the CLI folders are not read.
-- **Telegram**: Your Telegram account in Savanna, to chat with bots in the AI panel. Off: TDLib doesn't load, and the login is kept for when you turn it back on. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/telegram.md)
+- **Telegram**: Your Telegram account in Savanna, to chat with bots in the AI panel. Off: TDLib doesn't load, and the login is kept for when you turn it back on. Starts off. [Learn more](https://savannabrowser.com/docs/telegram.md)
 
 ### Privacy and Passwords
 
-- **Private Windows**: A window that keeps nothing, with ⇧⌘N. Off: No ⇧⌘N, and open windows close. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
-- **Touch ID for Private Windows**: Covers private windows when your Mac locks or Savanna stays in the background for 1 min. Off: Private windows stay visible until you close them. Needs **Private Windows**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md)
-- **Vault**: Private window that keeps its tabs and logins encrypted, opened only with a password. Off: Leaves the menu, and what is stored stays on disk, locked. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cofre.md)
+- **Private Windows**: A window that keeps nothing, with ⇧⌘N. Off: No ⇧⌘N, and open windows close. [Learn more](https://savannabrowser.com/docs/janelas-privadas.md)
+- **Touch ID for Private Windows**: Covers private windows when your Mac locks or Savanna stays in the background for 1 min. Off: Private windows stay visible until you close them. Needs **Private Windows**. [Learn more](https://savannabrowser.com/docs/janelas-privadas.md)
+- **Vault**: Private window that keeps its tabs and logins encrypted, opened only with a password. Off: Leaves the menu, and what is stored stays on disk, locked. [Learn more](https://savannabrowser.com/docs/cofre.md)
 - **Passwords and Passkeys**: Saved passwords right below login fields. Off: No suggestion in fields and no script on login pages.
 - **Smart Fields**: Recognizes password, email, phone and card fields by their label, so AutoFill and the keyboard get them right. Off: Fields stay as the site made them, and no script goes into pages.
 - **My Info in Forms**: Name, email, phone and address from your Contacts card right below fields that Smart Fields recognizes. Off: No suggestions in forms, and Contacts aren't read.
@@ -1120,31 +1120,31 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Sound Badge**: Sound badge on the icon of a tab playing audio or video, and on the profile dot when the tab is in another profile. Off: No badge on icons or profiles.
 - **Real Sound in Icons**: Tab and player sound icons rise and fall with the volume of what plays. Asks for macOS Audio Recording permission. Off: Sound icons stay still, and Savanna does not listen to its own sound.
 - **Page Media**: The tab's images, videos and audio in a grid, to copy the address or download with the profile's session. Off: Gone from the menu and the tabs, and no script looks for media.
-- **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/cursos.md)
+- **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://savannabrowser.com/docs/cursos.md)
 - **Transcription**: The sound of a tab or meeting turns into text on your Mac, with no internet. Off: Gone from the tab menu, and nothing listens to Savanna's sound.
 
 ### Meetings and Calendar
 
 - **Floating Meeting**: Google Meet moves to a window above everything when you leave the tab. Off: The meeting stays in the tab when you leave it.
-- **Meet Notes**: Captions, chat and your notes from Google Meet calls, saved as Markdown when you leave. Off: No script runs on Meet and nothing from calls is kept. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-do-meet.md)
-- **In-Person Notes**: Speak or type anytime with ⌥⌘N, and the AI returns a Markdown note to copy, save or share. Off: No button or shortcut, and the unsaved note goes to the notes folder. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/notas-presenciais.md)
-- **Calendar**: Events from every account in the Mac's Calendar app in a top bar panel, read only. Off: No button or shortcut, and Savanna doesn't read Calendar. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/agenda.md)
+- **Meet Notes**: Captions, chat and your notes from Google Meet calls, saved as Markdown when you leave. Off: No script runs on Meet and nothing from calls is kept. [Learn more](https://savannabrowser.com/docs/notas-do-meet.md)
+- **In-Person Notes**: Speak or type anytime with ⌥⌘N, and the AI returns a Markdown note to copy, save or share. Off: No button or shortcut, and the unsaved note goes to the notes folder. [Learn more](https://savannabrowser.com/docs/notas-presenciais.md)
+- **Calendar**: Events from every account in the Mac's Calendar app in a top bar panel, read only. Off: No button or shortcut, and Savanna doesn't read Calendar. [Learn more](https://savannabrowser.com/docs/agenda.md)
 - **Next Event**: On Google Calendar and Meet tabs, how long until the next Calendar event, from 30 minutes out. Off: No badge on tabs, and Savanna doesn't read Calendar.
 - **Check Your Look**: Your camera image in a panel on the top bar, with camera and microphone switching and the microphone level, to check before a meeting. Off: The top bar button goes away, and the camera and microphone it opened turn off.
 
 ### Productivity
 
-- **Tasks**: A task list in each profile, with tabs saved as tasks and tasks the AI pulls from the page. Off: No button or shortcut, and your tasks are kept for when you turn it back on. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
-- **Tasks in Reminders**: Each profile's tasks live in a Reminders list, both ways, and show up on your iPhone through iCloud. Off: Tasks stay only in Savanna, and the lists remain in Reminders. Starts off. Needs **Tasks**. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md)
-- **Reminders**: Remind Me of This Tab creates a reminder in the Reminders app, which rings on your Mac and iPhone and reopens the page in the right profile. Off: No Remind Me of This Tab, and the reminders you created stay in the Reminders app. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/lembretes.md)
-- **Personal Dashboard**: Tasks, reminders, calendar, AI usage, downloads, notes and history widgets on the new tab, read only while it is on screen. Off: The new tab goes back to just the address field. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/painel-pessoal.md)
+- **Tasks**: A task list in each profile, with tabs saved as tasks and tasks the AI pulls from the page. Off: No button or shortcut, and your tasks are kept for when you turn it back on. [Learn more](https://savannabrowser.com/docs/tarefas.md)
+- **Tasks in Reminders**: Each profile's tasks live in a Reminders list, both ways, and show up on your iPhone through iCloud. Off: Tasks stay only in Savanna, and the lists remain in Reminders. Starts off. Needs **Tasks**. [Learn more](https://savannabrowser.com/docs/tarefas.md)
+- **Reminders**: Remind Me of This Tab creates a reminder in the Reminders app, which rings on your Mac and iPhone and reopens the page in the right profile. Off: No Remind Me of This Tab, and the reminders you created stay in the Reminders app. [Learn more](https://savannabrowser.com/docs/lembretes.md)
+- **Personal Dashboard**: Tasks, reminders, calendar, AI usage, downloads, notes and history widgets on the new tab, read only while it is on screen. Off: The new tab goes back to just the address field. [Learn more](https://savannabrowser.com/docs/painel-pessoal.md)
 - **Siri and Shortcuts**: Ask Siri or build in the Shortcuts app: open sites, switch profile, read and summarize the page and the meeting notes. Off: The actions stay in the Shortcuts app, but Savanna turns the requests down.
 
 ### For Developers
 
 - **Inspect Element**: Developer tools on right-click. Off: Removed from the page right-click menu.
 - **Site Tools**: Your CSS and scripts on chosen sites. Off: No script or CSS enters pages.
-- **MCP Server**: Claude Code, Codex and other Mac apps use the tabs of every profile through kite-mcp. Off: No outside app can reach Savanna, and the socket stays closed. Starts off. [Learn more](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md)
+- **MCP Server**: Claude Code, Codex and other Mac apps use the tabs of every profile through kite-mcp. Off: No outside app can reach Savanna, and the socket stays closed. Starts off. [Learn more](https://savannabrowser.com/docs/servidor-mcp.md)
 
 ## Your Data and Privacy
 
@@ -1183,4 +1183,4 @@ Dictation, meeting transcription and Apple's model run on the Mac itself, offlin
 
 ### Memory
 
-Idle tabs hibernate and give memory back, and a feature that is off uses nothing. See what each one does in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).
+Idle tabs hibernate and give memory back, and a feature that is off uses nothing. See what each one does in [Features You Turn On and Off](https://savannabrowser.com/docs/recursos.md).

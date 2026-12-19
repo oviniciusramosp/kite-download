@@ -35,4 +35,4 @@ Dictation, meeting transcription and Apple's model run on the Mac itself, offlin
 
 ## Memory
 
-Idle tabs hibernate and give memory back, and a feature that is off uses nothing. See what each one does in [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md).
+Idle tabs hibernate and give memory back, and a feature that is off uses nothing. See what each one does in [Features You Turn On and Off](https://savannabrowser.com/docs/recursos.md).

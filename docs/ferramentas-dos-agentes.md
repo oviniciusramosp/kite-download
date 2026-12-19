@@ -2,7 +2,7 @@
 
 > The browser tools used by the panel and by connected apps, and what needs your OK
 
-The AI panel (with Claude Code or Codex) and the apps linked through the [MCP Server](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md) use the same tools to read and use the browser. They only work with **AIs Use the Browser** on in **Settings › Features**.
+The AI panel (with Claude Code or Codex) and the apps linked through the [MCP Server](https://savannabrowser.com/docs/servidor-mcp.md) use the same tools to read and use the browser. They only work with **AIs Use the Browser** on in **Settings › Features**.
 
 ## Who Sees What
 

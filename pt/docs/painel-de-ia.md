@@ -38,7 +38,7 @@ Numa conversa nova, o painel sugere pedidos que combinam com o site aberto, como
 
 ## Escolher a IA e o Modelo
 
-O nome no topo do painel troca a IA. Ao lado dele, o modelo e o esforço mostram o que vai responder, já com o padrão de cada conta. Para ter várias contas, veja [Conectar Mais Contas do Claude e do Codex](https://oviniciusramosp.github.io/kite-download/pt/docs/contas-da-ia.md).
+O nome no topo do painel troca a IA. Ao lado dele, o modelo e o esforço mostram o que vai responder, já com o padrão de cada conta. Para ter várias contas, veja [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md).
 
 ## Trabalhar Numa Pasta
 

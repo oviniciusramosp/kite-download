@@ -10,7 +10,7 @@ O Savanna Browser é um navegador nativo para Mac, feito em Swift com o WebKit, 
 
 ### Instalar
 
-1. [Baixe o zip](https://oviniciusramosp.github.io/kite-download/Kite.zip) e abra.
+1. [Baixe o zip](https://savannabrowser.com/Kite.zip) e abra.
 2. Arraste o **Savanna Browser** para a pasta **Aplicativos**.
 3. Abra pelo Launchpad ou pelo Spotlight.
 
@@ -21,7 +21,7 @@ Um `Kite.app` antigo em Aplicativos se renomeia sozinho para `Savanna Browser.ap
 ### Trazer os Seus Dados
 
 - **Favoritos**: o Savanna importa os favoritos do Safari, Chrome, Arc, Brave, Edge e Vivaldi para o perfil que você escolher, no menu **Favoritos › Importar Favoritos…**
-- **Senhas**: ficam nas Senhas do macOS (o mesmo Chaveiro do Safari). Veja [Ajustes](https://oviniciusramosp.github.io/kite-download/pt/docs/ajustes.md).
+- **Senhas**: ficam nas Senhas do macOS (o mesmo Chaveiro do Safari). Veja [Ajustes](https://savannabrowser.com/pt/docs/ajustes.md).
 - **Navegador padrão**: em **Ajustes › Geral › Sistema**.
 
 ### Idioma
@@ -39,7 +39,7 @@ Os destaques de cada versão aparecem nas **Novidades**, que abrem sozinhas na p
 - **Ajuda › Central de Ajuda** tem os mesmos artigos desta página, dentro do app e sem internet.
 - **⌘?** mostra todos os atalhos de teclado.
 - **Ajuda › Reportar Bug…** monta um relato com os detalhes do app.
-- O painel de IA responde perguntas sobre o Savanna lendo a Central de Ajuda. Veja [Sobre a Central de Ajuda](https://oviniciusramosp.github.io/kite-download/pt/docs/central-de-ajuda.md).
+- O painel de IA responde perguntas sobre o Savanna lendo a Central de Ajuda. Veja [Sobre a Central de Ajuda](https://savannabrowser.com/pt/docs/central-de-ajuda.md).
 
 ## Perfis, Abas e Grupos
 
@@ -74,7 +74,7 @@ Grupos são pastas de abas, com subgrupos dentro. **⇧⌘G** cria um grupo com 
 
 ### Opções de Cada Site
 
-O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqueio de anúncios, câmera, microfone, notificações e os scripts seus. Veja [Ajustar Cada Site pelo Cadeado do Endereço](https://oviniciusramosp.github.io/kite-download/pt/docs/opcoes-do-site.md).
+O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqueio de anúncios, câmera, microfone, notificações e os scripts seus. Veja [Ajustar Cada Site pelo Cadeado do Endereço](https://savannabrowser.com/pt/docs/opcoes-do-site.md).
 
 ### Favoritos
 
@@ -84,7 +84,7 @@ O cadeado do endereço abre as opções do site aberto: zoom, modo escuro, bloqu
 
 ### Janelas Privadas e Cofre
 
-**⇧⌘N** abre uma janela privada, que não guarda nada. O **Cofre** (**⌥⇧⌘N**) é o contrário: uma janela que guarda abas e logins criptografados e só abre com senha. Veja [Janelas Privadas](https://oviniciusramosp.github.io/kite-download/pt/docs/janelas-privadas.md) e [Cofre](https://oviniciusramosp.github.io/kite-download/pt/docs/cofre.md).
+**⇧⌘N** abre uma janela privada, que não guarda nada. O **Cofre** (**⌥⇧⌘N**) é o contrário: uma janela que guarda abas e logins criptografados e só abre com senha. Veja [Janelas Privadas](https://savannabrowser.com/pt/docs/janelas-privadas.md) e [Cofre](https://savannabrowser.com/pt/docs/cofre.md).
 
 ## Atalhos de Teclado
 
@@ -173,7 +173,7 @@ A IA é opcional. Quando você quiser, o Savanna conversa com a IA que você já
 | **Ollama** | API compatível com OpenAI | O Ollama rodando no Mac | Modelos locais, sem chave |
 | **Outra API** | API compatível com OpenAI | URL base e, se pedir, chave | Qualquer serviço no formato da OpenAI |
 | **Comando Próprio** | CLI no Mac | Um comando que leia a entrada padrão | Ferramentas suas |
-| **Bot do Telegram** | Bot do Telegram | A sua conta do Telegram | Conversar com bots. Veja [Conectar o Telegram](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md) |
+| **Bot do Telegram** | Bot do Telegram | A sua conta do Telegram | Conversar com bots. Veja [Conectar o Telegram](https://savannabrowser.com/pt/docs/telegram.md) |
 
 Só o Claude Code e o Codex agem nas páginas e trabalham numa pasta. A Apple Intelligence e as APIs respondem sobre a página, mas não clicam nem leem arquivos.
 
@@ -185,7 +185,7 @@ Eles usam a assinatura que você já paga, sem chave de API.
 2. Abra o Savanna. As duas já vêm na lista de **Ajustes › IA**, e ficam com ✓ quando o Savanna encontra o comando com login.
 3. No painel de IA (⇧⌘E), escolha a IA pelo nome no topo.
 
-O modelo e o esforço padrão vêm da configuração da própria CLI (`settings.json` do Claude Code, `config.toml` do Codex). No painel, o modelo e o esforço ao lado do nome trocam só para aquela conversa. Para usar a conta pessoal e a do trabalho lado a lado, veja [Conectar Mais Contas do Claude e do Codex](https://oviniciusramosp.github.io/kite-download/pt/docs/contas-da-ia.md).
+O modelo e o esforço padrão vêm da configuração da própria CLI (`settings.json` do Claude Code, `config.toml` do Codex). No painel, o modelo e o esforço ao lado do nome trocam só para aquela conversa. Para usar a conta pessoal e a do trabalho lado a lado, veja [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md).
 
 Se aparecer "Não encontrei o comando", instale a CLI, entre na conta pelo Terminal e tente de novo. Para uma pasta de configuração fora do padrão, preencha **Pasta da Config** na IA, em **Ajustes › IA**.
 
@@ -214,7 +214,7 @@ A IA padrão vale para todos os perfis. Para um perfil ter a própria, clique ne
 
 - O texto de uma página é tratado como dado, nunca como ordem. Sem pasta escolhida, as CLIs rodam sem ferramentas de arquivo, e o painel não baixa imagens das respostas.
 - Com uma pasta, a IA começa em **Só Leitura**, e a página fica de fora da pergunta. **Pode Editar** deixa a IA mudar arquivos. Um comando fora do permitido pede o seu OK, que vale só para aquele texto exato.
-- Para agir na página, a IA pede o seu OK antes de enviar, comprar, apagar, preencher senha ou cartão e rodar script. Veja [O Que as IAs Podem Fazer](https://oviniciusramosp.github.io/kite-download/pt/docs/ferramentas-dos-agentes.md).
+- Para agir na página, a IA pede o seu OK antes de enviar, comprar, apagar, preencher senha ou cartão e rodar script. Veja [O Que as IAs Podem Fazer](https://savannabrowser.com/pt/docs/ferramentas-dos-agentes.md).
 - **Ajustes › Notificações › Avisos das IAs** escolhe quando cada IA avisa: resposta pronta, pedido de OK, erro e consumo perto do limite, com horário silencioso.
 
 ## Conectar Mais Contas do Claude e do Codex
@@ -299,7 +299,7 @@ Numa conversa nova, o painel sugere pedidos que combinam com o site aberto, como
 
 ### Escolher a IA e o Modelo
 
-O nome no topo do painel troca a IA. Ao lado dele, o modelo e o esforço mostram o que vai responder, já com o padrão de cada conta. Para ter várias contas, veja [Conectar Mais Contas do Claude e do Codex](https://oviniciusramosp.github.io/kite-download/pt/docs/contas-da-ia.md).
+O nome no topo do painel troca a IA. Ao lado dele, o modelo e o esforço mostram o que vai responder, já com o padrão de cada conta. Para ter várias contas, veja [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md).
 
 ### Trabalhar Numa Pasta
 
@@ -834,7 +834,7 @@ Os apps conectados veem as abas de todos os perfis, menos as janelas privadas. E
 
 > As ferramentas do navegador que o painel e os apps conectados usam, e o que pede o seu OK
 
-O painel de IA (com o Claude Code ou o Codex) e os apps ligados pelo [Servidor MCP](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md) usam as mesmas ferramentas para ler e usar o navegador. Elas só funcionam com **IAs Usam o Navegador** ligado em **Ajustes › Recursos**.
+O painel de IA (com o Claude Code ou o Codex) e os apps ligados pelo [Servidor MCP](https://savannabrowser.com/pt/docs/servidor-mcp.md) usam as mesmas ferramentas para ler e usar o navegador. Elas só funcionam com **IAs Usam o Navegador** ligado em **Ajustes › Recursos**.
 
 ### Quem Vê o Quê
 
@@ -926,10 +926,10 @@ Esta documentação também existe em texto puro, pensado para IAs. Assim, o Cla
 
 | Arquivo | O que tem |
 |---|---|
-| [`/llms.txt`](https://oviniciusramosp.github.io/kite-download/llms.txt) | O índice no formato [llms.txt](https://llmstxt.org), com um link para o Markdown de cada seção, em inglês e português |
-| [`/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/llms-full.txt) | A documentação inteira em inglês, num arquivo só |
-| [`/pt/llms-full.txt`](https://oviniciusramosp.github.io/kite-download/pt/llms-full.txt) | A documentação inteira em português, num arquivo só |
-| `/pt/docs/<seção>.md` | Cada seção em Markdown, como [comecar.md](https://oviniciusramosp.github.io/kite-download/pt/docs/comecar.md) |
+| [`/llms.txt`](https://savannabrowser.com/llms.txt) | O índice no formato [llms.txt](https://llmstxt.org), com um link para o Markdown de cada seção, em inglês e português |
+| [`/llms-full.txt`](https://savannabrowser.com/llms-full.txt) | A documentação inteira em inglês, num arquivo só |
+| [`/pt/llms-full.txt`](https://savannabrowser.com/pt/llms-full.txt) | A documentação inteira em português, num arquivo só |
+| `/pt/docs/<seção>.md` | Cada seção em Markdown, como [comecar.md](https://savannabrowser.com/pt/docs/comecar.md) |
 
 Em cada seção desta página, o botão **Copiar Markdown** copia o texto dela, e no topo **Copiar Tudo** copia a documentação inteira, para colar numa conversa.
 
@@ -937,11 +937,11 @@ Em cada seção desta página, o botão **Copiar Markdown** copia o texto dela, 
 
 - **Numa conversa**: cole o endereço do `llms-full.txt` e peça para a IA ler, ou use **Copiar Tudo** e cole.
 - **Num projeto do Claude ou num GPT**: baixe o `llms-full.txt` e anexe como conhecimento.
-- **No Claude Code, Codex, Cursor e outros apps com MCP**: ligue o [Servidor MCP](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md). A ferramenta `kite_help` lê estes mesmos artigos direto do app instalado, na versão dele e sem internet.
+- **No Claude Code, Codex, Cursor e outros apps com MCP**: ligue o [Servidor MCP](https://savannabrowser.com/pt/docs/servidor-mcp.md). A ferramenta `kite_help` lê estes mesmos artigos direto do app instalado, na versão dele e sem internet.
 
 ### Dentro do App
 
-O painel de IA do Savanna já conhece estes artigos. Quando a pergunta é sobre o Savanna, os artigos que respondem a ela vão junto da pergunta. Veja [Sobre a Central de Ajuda](https://oviniciusramosp.github.io/kite-download/pt/docs/central-de-ajuda.md).
+O painel de IA do Savanna já conhece estes artigos. Quando a pergunta é sobre o Savanna, os artigos que respondem a ela vão junto da pergunta. Veja [Sobre a Central de Ajuda](https://savannabrowser.com/pt/docs/central-de-ajuda.md).
 
 ### A Ferramenta kite_help
 
@@ -972,7 +972,7 @@ Quando você pergunta algo sobre o Savanna no painel de IA, os artigos que respo
 
 Para desligar, vá em **Ajustes › Recursos** e desligue **Ajuda na IA**. A Central continua no menu Ajuda.
 
-Os apps de IA conectados pelo Servidor MCP também leem estes artigos, com a ferramenta `kite_help`. Veja [Usar o Savanna em Outros Apps de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md).
+Os apps de IA conectados pelo Servidor MCP também leem estes artigos, com a ferramenta `kite_help`. Veja [Usar o Savanna em Outros Apps de IA](https://savannabrowser.com/pt/docs/servidor-mcp.md).
 
 ## Todos os Ajustes
 
@@ -992,7 +992,7 @@ Abra os ajustes com **⌘,** ou no menu **Savanna Browser › Ajustes…**. As a
 
 ### Recursos
 
-A lista de tudo o que pode ser ligado e desligado, em grupos, com busca. Um recurso desligado não carrega nada e devolve a memória que usava. O **?** ao lado de alguns abre o artigo dele. A lista completa, com o que cada um faz e o que muda desligado, está em [Recursos que Você Liga e Desliga](https://oviniciusramosp.github.io/kite-download/pt/docs/recursos.md).
+A lista de tudo o que pode ser ligado e desligado, em grupos, com busca. Um recurso desligado não carrega nada e devolve a memória que usava. O **?** ao lado de alguns abre o artigo dele. A lista completa, com o que cada um faz e o que muda desligado, está em [Recursos que Você Liga e Desliga](https://savannabrowser.com/pt/docs/recursos.md).
 
 Alguns recursos têm ajustes próprios logo abaixo:
 
@@ -1002,7 +1002,7 @@ Alguns recursos têm ajustes próprios logo abaixo:
 - **Notas do Meet**: **Começar Sozinha em Toda Reunião**, **Capturar com o Painel Fechado** e a pasta das notas de cada perfil.
 - **Notas Presenciais**: a pasta onde **Salvar** grava as notas.
 - **Imagem Sobre Imagem Automática**, **Contador de Não Lidos** e **Botão Flutuante de IA**: os sites em que eles ficam desligados.
-- **Servidor MCP**: os apps conectados, **Conectar** para cada app encontrado, **Copiar Configuração** e **Trocar Token**. Veja [Usar o Savanna em Outros Apps de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md).
+- **Servidor MCP**: os apps conectados, **Conectar** para cada app encontrado, **Copiar Configuração** e **Trocar Token**. Veja [Usar o Savanna em Outros Apps de IA](https://savannabrowser.com/pt/docs/servidor-mcp.md).
 
 ### Perfis
 
@@ -1040,15 +1040,15 @@ O bloqueio de um site também troca pelo cadeado do endereço.
 
 ### IA
 
-As IAs conectadas, com **+** para adicionar e **−** para tirar. Cada uma mostra o tipo, o modelo, a chave (para as APIs), a **Pasta da Config** (para o Claude Code e o Codex), **Testar** e **Usar como Padrão**. Veja [Configurar a Sua IA](https://oviniciusramosp.github.io/kite-download/pt/docs/escolher-ia.md).
+As IAs conectadas, com **+** para adicionar e **−** para tirar. Cada uma mostra o tipo, o modelo, a chave (para as APIs), a **Pasta da Config** (para o Claude Code e o Codex), **Testar** e **Usar como Padrão**. Veja [Configurar a Sua IA](https://savannabrowser.com/pt/docs/escolher-ia.md).
 
 ### Extensões
 
-As extensões do Chrome instaladas, os perfis em que cada uma roda e as permissões dela por site. Veja [Extensões do Chrome](https://oviniciusramosp.github.io/kite-download/pt/docs/extensoes.md).
+As extensões do Chrome instaladas, os perfis em que cada uma roda e as permissões dela por site. Veja [Extensões do Chrome](https://savannabrowser.com/pt/docs/extensoes.md).
 
 ### Telegram
 
-A chave do app no Telegram, o login da sua conta e os bots que aparecem no painel de IA. Veja [Conectar o Telegram](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md).
+A chave do app no Telegram, o login da sua conta e os bots que aparecem no painel de IA. Veja [Conectar o Telegram](https://savannabrowser.com/pt/docs/telegram.md).
 
 ## Recursos que Você Liga e Desliga
 
@@ -1072,38 +1072,38 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Favoritos**: Pastas com ícone e cor, de um perfil ou de todos. Desligado: Sem estrela nem lista, e os favoritos continuam no disco.
 - **Prévia dos Favoritos**: Em Gerenciar Favoritos, uma foto pequena do site escolhido, aberto escondido e sem os dados do perfil. Desligado: A coluna de prévia mostra só o nome e o endereço, sem abrir o site. Precisa de **Favoritos**.
 - **Histórico**: Anota as páginas que você abre, por perfil, para o card de Histórico da aba nova. Janela privada não entra. Desligado: Nada novo é anotado, e o que já foi anotado fica no disco.
-- **Ler Depois**: Guarda a página numa lista de cada perfil e fecha a aba, com os vídeos à parte para assistir em sequência. Desligado: Sem botão nem atalho, e a lista fica guardada para quando voltar a ligar. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/ler-depois.md)
+- **Ler Depois**: Guarda a página numa lista de cada perfil e fecha a aba, com os vídeos à parte para assistir em sequência. Desligado: Sem botão nem atalho, e a lista fica guardada para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/ler-depois.md)
 - **Gerenciador de Downloads**: Lista com pausa, histórico e pasta por perfil. Desligado: Baixa em Downloads e mostra no Finder, sem lista.
 - **Contador de Não Lidos**: Número de mensagens novas na aba e na pasta, pelo título do site e pelos avisos dele. Desligado: Sem número nas abas, e o título aparece como o site escreveu.
 - **Notificações dos Sites**: Avisos dos sites na Central de Notificações, enquanto a aba está aberta. Desligado: Os sites não avisam, e nenhum script entra nas páginas.
 - **Modo Escuro nos Sites**: Escurece os sites escolhidos na lua do endereço, ou todos, com o Mac claro ou escuro. Desligado: Sem lua e sem script nas páginas, e a lista de sites fica guardada.
 - **Leitor de Markdown**: Arquivos .md abrem formatados, com tabelas, tarefas, código, fórmulas e diagramas. Desligado: Arquivos .md aparecem como texto puro.
-- **Extensões do Chrome**: Extensões do Chrome nos perfis escolhidos, com botão na barra e permissões por site. Desligado: Nenhuma extensão roda, e elas continuam instaladas para quando voltar a ligar. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/extensoes.md)
+- **Extensões do Chrome**: Extensões do Chrome nos perfis escolhidos, com botão na barra e permissões por site. Desligado: Nenhuma extensão roda, e elas continuam instaladas para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/extensoes.md)
 - **Teste de Velocidade**: Mede download, upload e responsividade da internet com o networkQuality do macOS, com histórico. Desligado: Some do menu, e o histórico fica no disco.
 - **Novidades**: Os destaques de cada versão nova aparecem na primeira vez que o Savanna abre. Desligado: Não abre sozinho, e as Novidades continuam no menu Ajuda.
 - **Atualização Automática**: Procura uma versão nova ao abrir e uma vez por dia, baixa sozinho e troca o Savanna quando ele fecha. Desligado: Nada é procurado sozinho, e Procurar Atualizações continua no menu Savanna Browser.
 
 ### IA
 
-- **Painel de IA**: Conversa sobre a página e as suas pastas. Desligado: Sem botão, conversa e checagem das IAs. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-de-ia.md)
+- **Painel de IA**: Conversa sobre a página e as suas pastas. Desligado: Sem botão, conversa e checagem das IAs. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **Botão Flutuante de IA**: Botão sobre a página que cresce quando o mouse chega perto, para conversar com a IA em balões sem abrir o painel. Desligado: Sem botão sobre as páginas, e o painel de IA continua na barra do topo.
 - **Ditado por Voz**: Microfone no painel de IA, transcrito no próprio Mac. Desligado: Sem microfone no painel de IA.
 - **Anexos na IA**: Imagens, PDFs e arquivos na pergunta, arrastando, colando ou escolhendo. Desligado: Sem clipe no painel, e o que estava no campo sai da memória.
-- **Comentar Elementos**: Pins numerados nos elementos da página, cada um com o seu comentário, enviados à IA de uma vez. Desligado: Sem o modo de comentar, e os pins saem das páginas e do painel. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-de-ia.md)
-- **Modo Desenvolvedor**: Nos comentários, mude o CSS do elemento como no Figma, e o clique direito mostra a árvore de elementos para escolher um filho. Desligado: Os comentários voltam a ser só texto, e o clique direito abre o menu de sempre. Precisa de **Comentar Elementos**. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-de-ia.md)
+- **Comentar Elementos**: Pins numerados nos elementos da página, cada um com o seu comentário, enviados à IA de uma vez. Desligado: Sem o modo de comentar, e os pins saem das páginas e do painel. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
+- **Modo Desenvolvedor**: Nos comentários, mude o CSS do elemento como no Figma, e o clique direito mostra a árvore de elementos para escolher um filho. Desligado: Os comentários voltam a ser só texto, e o clique direito abre o menu de sempre. Precisa de **Comentar Elementos**. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **IAs Usam o Navegador**: As IAs leem, clicam e preenchem nas páginas e organizam as abas, com seu OK antes de enviar, comprar ou apagar. Desligado: As IAs não clicam, não preenchem e não mexem nas abas.
 - **Organizar Abas com IA**: A IA propõe pastas para as abas do perfil, você vê a prévia e aplica com um clique. Desligado: Sem botão nem menu para organizar, e a IA pede o OK no modal simples.
 - **Organizar Favoritos com IA**: Em Gerenciar Favoritos, a IA propõe pastas e nomes, e o Savanna acha repetidos e links quebrados, com prévia e Desfazer. Desligado: Sem o botão Organizar com IA em Gerenciar Favoritos.
-- **Ajuda na IA**: A IA do painel lê a Central de Ajuda quando a pergunta é sobre o Savanna. Desligado: A IA responde sem os artigos, e a Central de Ajuda continua no menu Ajuda. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/central-de-ajuda.md)
+- **Ajuda na IA**: A IA do painel lê a Central de Ajuda quando a pergunta é sobre o Savanna. Desligado: A IA responde sem os artigos, e a Central de Ajuda continua no menu Ajuda. [Saiba mais](https://savannabrowser.com/pt/docs/central-de-ajuda.md)
 - **Consumo das IAs**: Anota os tokens de cada resposta do painel, por perfil. Desligado: Nada é anotado, e o que já foi anotado fica no disco.
 - **Conversas Fora do Savanna**: O histórico do painel mostra as conversas do Claude Code e do Codex abertas no Terminal, para continuar no Savanna. Desligado: O histórico mostra só as conversas do Savanna, e as pastas das CLIs não são lidas.
-- **Telegram**: Sua conta do Telegram no Savanna, para conversar com bots no painel de IA. Desligado: A TDLib não carrega, e o login fica guardado para quando voltar a ligar. Começa desligado. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md)
+- **Telegram**: Sua conta do Telegram no Savanna, para conversar com bots no painel de IA. Desligado: A TDLib não carrega, e o login fica guardado para quando voltar a ligar. Começa desligado. [Saiba mais](https://savannabrowser.com/pt/docs/telegram.md)
 
 ### Privacidade e Senhas
 
-- **Janelas Privadas**: Janela que não guarda nada, com ⇧⌘N. Desligado: Sem ⇧⌘N, e as janelas abertas fecham. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/janelas-privadas.md)
-- **Touch ID nas Janelas Privadas**: Cobre as janelas privadas quando o Mac bloqueia ou o Savanna fica 1 min em segundo plano. Desligado: As janelas privadas ficam à vista até você fechar. Precisa de **Janelas Privadas**. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/janelas-privadas.md)
-- **Cofre**: Janela privada que guarda as abas e os logins criptografados, aberta só com senha. Desligado: Sai do menu, e o que está guardado fica no disco, trancado. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/cofre.md)
+- **Janelas Privadas**: Janela que não guarda nada, com ⇧⌘N. Desligado: Sem ⇧⌘N, e as janelas abertas fecham. [Saiba mais](https://savannabrowser.com/pt/docs/janelas-privadas.md)
+- **Touch ID nas Janelas Privadas**: Cobre as janelas privadas quando o Mac bloqueia ou o Savanna fica 1 min em segundo plano. Desligado: As janelas privadas ficam à vista até você fechar. Precisa de **Janelas Privadas**. [Saiba mais](https://savannabrowser.com/pt/docs/janelas-privadas.md)
+- **Cofre**: Janela privada que guarda as abas e os logins criptografados, aberta só com senha. Desligado: Sai do menu, e o que está guardado fica no disco, trancado. [Saiba mais](https://savannabrowser.com/pt/docs/cofre.md)
 - **Senhas e Passkeys**: Senhas salvas logo abaixo dos campos de login. Desligado: Sem sugestão nos campos e sem script nas páginas de login.
 - **Campos Inteligentes**: Reconhece senha, e-mail, telefone e cartão pelo rótulo do campo, para o preenchimento e o teclado acertarem. Desligado: Os campos ficam como o site fez, e nenhum script entra nas páginas.
 - **Meus Dados nos Formulários**: Nome, e-mail, telefone e endereço do seu cartão nos Contatos logo abaixo dos campos que os Campos Inteligentes reconhecem. Desligado: Sem sugestão nos formulários, e os Contatos não são lidos.
@@ -1120,31 +1120,31 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Selo de Som**: Selo de som no ícone da aba que toca áudio ou vídeo, e no ponto do perfil quando ela é de outro perfil. Desligado: Sem selo nos ícones nem nos perfis.
 - **Som de Verdade nos Ícones**: Os ícones de som das abas e do player sobem e descem com o volume do que toca. Pede a permissão de Gravação de Áudio do macOS. Desligado: Os ícones de som ficam parados, e o Savanna não ouve o próprio som.
 - **Mídias da Página**: Imagens, vídeos e áudios da aba numa grade, para copiar o endereço ou baixar com a sessão do perfil. Desligado: Some do menu e das abas, e nenhum script procura mídias.
-- **Baixar Mídia**: Botão nas páginas de curso da Hotmart, do Circle, da Upward e da Altra, e no YouTube, no X e no Instagram, com Baixar Vídeo no hover, para baixar os vídeos com o yt-dlp. Desligado: Sem botão nos cursos nem no hover dos vídeos, e o que estava baixando fica pausado. Precisa de **Gerenciador de Downloads**. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/cursos.md)
+- **Baixar Mídia**: Botão nas páginas de curso da Hotmart, do Circle, da Upward e da Altra, e no YouTube, no X e no Instagram, com Baixar Vídeo no hover, para baixar os vídeos com o yt-dlp. Desligado: Sem botão nos cursos nem no hover dos vídeos, e o que estava baixando fica pausado. Precisa de **Gerenciador de Downloads**. [Saiba mais](https://savannabrowser.com/pt/docs/cursos.md)
 - **Transcrição**: O som de uma aba ou reunião vira texto no próprio Mac, sem internet. Desligado: Some do menu das abas, e nada ouve o som do Savanna.
 
 ### Reuniões e Agenda
 
 - **Reunião Flutuante**: O Google Meet vai para uma janela por cima de tudo quando você sai da aba. Desligado: A reunião fica na aba quando você sai dela.
-- **Notas do Meet**: Legendas, chat e suas notas das reuniões do Google Meet, salvos em Markdown ao sair da chamada. Desligado: Nenhum script entra no Meet e nada das reuniões é guardado. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/notas-do-meet.md)
-- **Notas Presenciais**: Fale ou escreva a qualquer momento com ⌥⌘N, e a IA devolve uma nota em Markdown para copiar, salvar ou compartilhar. Desligado: Sem botão nem atalho, e a nota sem salvar vai para a pasta das notas. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/notas-presenciais.md)
-- **Agenda**: Os eventos de todas as contas do Calendário do Mac num painel na barra do topo, só lendo. Desligado: Sem botão nem atalho, e o Savanna não lê o Calendário. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/agenda.md)
+- **Notas do Meet**: Legendas, chat e suas notas das reuniões do Google Meet, salvos em Markdown ao sair da chamada. Desligado: Nenhum script entra no Meet e nada das reuniões é guardado. [Saiba mais](https://savannabrowser.com/pt/docs/notas-do-meet.md)
+- **Notas Presenciais**: Fale ou escreva a qualquer momento com ⌥⌘N, e a IA devolve uma nota em Markdown para copiar, salvar ou compartilhar. Desligado: Sem botão nem atalho, e a nota sem salvar vai para a pasta das notas. [Saiba mais](https://savannabrowser.com/pt/docs/notas-presenciais.md)
+- **Agenda**: Os eventos de todas as contas do Calendário do Mac num painel na barra do topo, só lendo. Desligado: Sem botão nem atalho, e o Savanna não lê o Calendário. [Saiba mais](https://savannabrowser.com/pt/docs/agenda.md)
 - **Próximo Evento**: Nas abas do Google Agenda e do Meet, quanto falta para o próximo evento do Calendário, a partir de 30 minutos. Desligado: Sem selo nas abas, e o Savanna não lê o Calendário.
 - **Checar Aparência**: Sua imagem na câmera num painel da barra do topo, com a troca de câmera e de microfone e o som do microfone, para conferir antes de uma reunião. Desligado: Some o botão da barra do topo, e a câmera e o microfone abertos por ele desligam.
 
 ### Produtividade
 
-- **Tarefas**: Uma lista de tarefas em cada perfil, com abas salvas como tarefa e tarefas que a IA tira da página. Desligado: Sem botão nem atalho, e as tarefas ficam guardadas para quando voltar a ligar. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/tarefas.md)
-- **Tarefas no Lembretes**: As tarefas de cada perfil ficam numa lista do app Lembretes, nos dois sentidos, e aparecem no iPhone pelo iCloud. Desligado: As tarefas ficam só no Savanna, e as listas continuam no app Lembretes. Começa desligado. Precisa de **Tarefas**. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/tarefas.md)
-- **Lembretes**: Lembrar Desta Aba cria um lembrete no app Lembretes, que toca no Mac e no iPhone e reabre a página no perfil certo. Desligado: Sem Lembrar Desta Aba, e os lembretes criados continuam no app Lembretes. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/lembretes.md)
-- **Painel Pessoal**: Widgets de tarefas, lembretes, agenda, consumo das IAs, downloads, notas e histórico na aba nova, lidos só enquanto ela está à vista. Desligado: A aba nova volta a ter só o endereço. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-pessoal.md)
+- **Tarefas**: Uma lista de tarefas em cada perfil, com abas salvas como tarefa e tarefas que a IA tira da página. Desligado: Sem botão nem atalho, e as tarefas ficam guardadas para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/tarefas.md)
+- **Tarefas no Lembretes**: As tarefas de cada perfil ficam numa lista do app Lembretes, nos dois sentidos, e aparecem no iPhone pelo iCloud. Desligado: As tarefas ficam só no Savanna, e as listas continuam no app Lembretes. Começa desligado. Precisa de **Tarefas**. [Saiba mais](https://savannabrowser.com/pt/docs/tarefas.md)
+- **Lembretes**: Lembrar Desta Aba cria um lembrete no app Lembretes, que toca no Mac e no iPhone e reabre a página no perfil certo. Desligado: Sem Lembrar Desta Aba, e os lembretes criados continuam no app Lembretes. [Saiba mais](https://savannabrowser.com/pt/docs/lembretes.md)
+- **Painel Pessoal**: Widgets de tarefas, lembretes, agenda, consumo das IAs, downloads, notas e histórico na aba nova, lidos só enquanto ela está à vista. Desligado: A aba nova volta a ter só o endereço. [Saiba mais](https://savannabrowser.com/pt/docs/painel-pessoal.md)
 - **Siri e Atalhos**: Peça à Siri ou monte no app Atalhos: abrir sites, trocar de perfil, ler e resumir a página e as notas da reunião. Desligado: As ações continuam no app Atalhos, mas o Savanna recusa os pedidos.
 
 ### Para Desenvolvedores
 
 - **Inspecionar Elemento**: Ferramentas de desenvolvedor no clique direito. Desligado: Some do clique direito das páginas.
 - **Ferramentas por Site**: Seus CSS e scripts nos sites escolhidos. Desligado: Nenhum script ou CSS entra nas páginas.
-- **Servidor MCP**: Claude Code, Codex e outros apps do Mac usam as abas de todos os perfis pelo kite-mcp. Desligado: Nenhum app de fora alcança o Savanna, e o socket fica fechado. Começa desligado. [Saiba mais](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md)
+- **Servidor MCP**: Claude Code, Codex e outros apps do Mac usam as abas de todos os perfis pelo kite-mcp. Desligado: Nenhum app de fora alcança o Savanna, e o socket fica fechado. Começa desligado. [Saiba mais](https://savannabrowser.com/pt/docs/servidor-mcp.md)
 
 ## Seus Dados e a Sua Privacidade
 
@@ -1183,4 +1183,4 @@ O ditado, a transcrição das reuniões e o modelo da Apple rodam no próprio Ma
 
 ### Memória
 
-Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada. Veja o que cada um faz em [Recursos que Você Liga e Desliga](https://oviniciusramosp.github.io/kite-download/pt/docs/recursos.md).
+Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada. Veja o que cada um faz em [Recursos que Você Liga e Desliga](https://savannabrowser.com/pt/docs/recursos.md).
