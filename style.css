@@ -94,7 +94,7 @@ h1 mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 88%/
 .arrow:hover{--hv:10%}.arrow:active{--hv:16%}
 .arrow:disabled{opacity:.35;cursor:default;--hv:0%}
 .arrow svg{width:22px;height:22px;stroke-width:2}
-.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px;overscroll-behavior-x:contain;margin:0 calc(-1*var(--edge));padding-inline:var(--edge);scroll-padding-inline:var(--edge);--edge:max(24px,calc((100vw - 1088px)/2))}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:4px;padding-bottom:8px;overscroll-behavior-x:contain;margin:0 calc(-1*var(--edge));padding-inline:var(--edge);scroll-padding-inline:var(--edge);--edge:max(24px,calc((100vw - 1088px)/2))}
 .track::-webkit-scrollbar{display:none}
 .card{flex:none;width:440px;scroll-snap-align:start;border-radius:28px;background:var(--card);padding:32px 32px 0;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;overflow:hidden}
 .card .num{font-size:.8125rem;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
@@ -106,19 +106,15 @@ h1 mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 88%/
 /* Leveza: três cartões, cada um com um ícone de vidro em 3D girando */
 .light{padding-top:128px}
 .lights{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
-.lt{border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:16px 16px 32px;overflow:hidden}
-.lt h3{margin:24px 16px 0;font-size:1.375rem;line-height:1.75rem;font-weight:700;letter-spacing:-.3px}
-.lt p{margin:8px 16px 0;color:var(--soft);font-weight:400}
-.glass{--g1:#e8e8ed;--g2:#fbfbfd;--gl:rgb(0 113 227/.14);--gb:rgb(0 90 190/.32);--gt:#0071e3;--gs:rgb(0 113 227/.4);height:260px;border-radius:18px;display:grid;place-items:center;perspective:700px;background:radial-gradient(60% 60% at 50% 55%,var(--g1),var(--g2) 70%);overflow:hidden;transition:background .4s var(--ease)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glass{--g1:#0a1f3d;--g2:#000;--gl:rgb(41 151 255/.16);--gb:rgb(41 120 220/.45);--gt:#e8f2ff;--gs:rgb(41 151 255/.9)}}
-:root[data-theme=dark] .glass{--g1:#0a1f3d;--g2:#000;--gl:rgb(41 151 255/.16);--gb:rgb(41 120 220/.45);--gt:#e8f2ff;--gs:rgb(41 151 255/.9)}
-.spin{position:relative;width:132px;height:132px;transform-style:preserve-3d;animation:spin 9s linear infinite}
-.lt:nth-child(2) .spin{animation-delay:-3s}.lt:nth-child(3) .spin{animation-delay:-6s}
-.spin svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;transform:translateZ(calc((var(--i) - 6.5) * 1.1px));stroke:var(--gl)}
-.spin svg:first-child{stroke:var(--gb)}
-.spin svg:last-child{stroke:var(--gt);filter:drop-shadow(0 0 6px var(--gs));animation:pulse 3s ease-in-out infinite}
-@keyframes spin{from{transform:rotateX(12deg) rotateY(0)}to{transform:rotateX(12deg) rotateY(360deg)}}
-@keyframes pulse{50%{stroke:#2997ff;filter:drop-shadow(0 0 14px rgb(41 151 255/1))}}
+.light .lead{text-align:left;padding:0 36px 36px;max-width:560px}
+.light .lead h2{font-size:26px;line-height:31.2px;font-weight:600;letter-spacing:-.01em}
+.light .lead p{margin-top:8px;font-size:16px;line-height:25.6px;font-weight:400;color:var(--soft)}
+.lt{display:flex;flex-direction:column;height:580px;border-radius:20px;background:var(--card);overflow:hidden}
+.ltstage{flex:1;min-height:0;padding:36px 28px 16px;display:flex}
+.ltstage canvas{display:block;width:100%;height:100%}
+.lttext{padding:16px 36px 36px}
+.lt h3{font-size:16px;line-height:25.6px;font-weight:500}
+.lt p{margin-top:0;font-size:14px;line-height:22.4px;font-weight:400;color:var(--soft)}
 
 .film{padding-top:128px}
 .film video{display:block;width:100%;height:auto;border-radius:32px;background:#000;box-shadow:0 0 0 1px var(--line)}
@@ -154,7 +150,7 @@ footer p{font-size:.875rem;line-height:1.25rem;color:var(--soft);font-weight:400
 .word{margin-top:40px;height:.72em;font-size:min(34vw,28rem);line-height:.9;font-weight:800;letter-spacing:-.05em;color:transparent;background:linear-gradient(var(--line),transparent 78%);-webkit-background-clip:text;background-clip:text;user-select:none}
 
 /* Telas menores */
-@media (max-width:860px){.lights{grid-template-columns:1fr}.group{grid-template-columns:1fr;gap:16px}.film video{border-radius:24px}.picker{margin-top:28px}}
+@media (max-width:860px){.lights{grid-template-columns:1fr}.lt{height:480px}.group{grid-template-columns:1fr;gap:16px}.film video{border-radius:24px}.picker{margin-top:28px}}
 @media (max-width:560px){header{padding:12px 16px}.brand small,header .dl{display:none}main{padding:0 16px}h1{padding:48px 0 16px}.sub{font-size:1.0625rem;line-height:1.5rem}.film video{border-radius:16px}.chips span{font-size:.875rem;padding:8px 12px}.card{width:86vw;padding:24px 24px 0}.stage{margin:24px -24px 0;height:360px}.more-head .arrows{display:none}.chiprow{justify-content:start}.caps{min-height:8.5rem}summary{font-size:1.0625rem}}
 
 /* Entradas ao rolar e a tampa abrindo. Com "Reduzir movimento", nada se desloca. */
@@ -165,4 +161,4 @@ footer p{font-size:.875rem;line-height:1.25rem;color:var(--soft);font-weight:400
 .mac .mesa,.mac .menubar,.mac .win{animation:fadein 1s var(--ease) 180ms backwards}
 @keyframes fadein{from{opacity:0}}
 @supports (animation-timeline:view()){.card,.lt,.group,.film video,details,.end>*{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
-@media (prefers-reduced-motion:reduce){.spin,.spin svg{animation:none!important}.cap{animation:none}.shot{transition:none}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none}.shot{transition:none}}

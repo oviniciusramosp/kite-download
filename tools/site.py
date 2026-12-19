@@ -122,7 +122,7 @@ T = {
    req='macOS 14 or later, Apple silicon. No account required.', alt='Kite on a MacBook Pro, showing its features one by one',
    tour='Kite features', theme='Light or Dark Theme', pause='Pause', play='Play',
    moreT='More Ways to Make It Yours', prev='Previous', next='Next',
-   lightT='Built to Stay Light', film='See Kite in Motion', filmalt='Kite feature film', faq='Questions', more='Everything in Kite',
+   lightT='Built to Stay Light', lightS='Hibernating tabs, a built-in blocker and native code keep Kite quick on any Mac.', film='See Kite in Motion', filmalt='Kite feature film', faq='Questions', more='Everything in Kite',
    end='Ready to Fly?',
    credit='Screens taken from Kite running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.', p=''),
  'pt': dict(lang='pt-BR', title='Kite, um Navegador para Mac', desc='Um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta, notas do Meet e muito mais.',
@@ -131,7 +131,7 @@ T = {
    req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Kite num MacBook Pro, mostrando os recursos um a um',
    tour='Recursos do Kite', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
    moreT='Mais Jeitos de Usar o Kite', prev='Anterior', next='Próximo',
-   lightT='Feito para Continuar Leve', film='Veja o Kite em Movimento', filmalt='Filme dos recursos do Kite', faq='Perguntas', more='Tudo no Kite',
+   lightT='Feito para Continuar Leve', lightS='Abas que hibernam, bloqueio embutido e código nativo deixam o Kite rápido em qualquer Mac.', film='Veja o Kite em Movimento', filmalt='Filme dos recursos do Kite', faq='Perguntas', more='Tudo no Kite',
    end='Pronto para Voar?',
    credit='Telas do Kite rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.', p='../'),
 }
@@ -150,9 +150,8 @@ def page(k):
                 f'<div class="stage" aria-hidden="true"><div class="st">{S[kd]}</div></div></article>')
     cards = '\n'.join(card(n, kd, name, d) for n, (kd, name, d) in enumerate(MORE))
     # Ícone de vidro em 3D: a mesma figura repetida em camadas, girando (o CSS faz o volume e o brilho).
-    glass = lambda ic: '<div class="glass" aria-hidden="true"><div class="spin">' + ''.join(
-        f'<svg viewBox="0 0 24 24" style="--i:{k}"><path d="{paths(ic)}"/></svg>' for k in range(14)) + '</div></div>'
-    light = '\n'.join(f'<div class="lt">{glass(ic)}<h3>{name[i]}</h3><p>{d[i]}</p></div>' for ic, name, d in LIGHT)
+    VID = {'cpu': 'chip', 'shield-check': 'shield', 'brand-swift': 'swift'}
+    light = '\n'.join(f'<div class="lt"><div class="ltstage"><canvas data-vidro="{VID[ic]}" aria-hidden="true"></canvas></div><div class="lttext"><h3>{name[i]}</h3><p>{d[i]}</p></div></div>' for ic, name, d in LIGHT)
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
     groups = '\n'.join(
         f'<div class="group"><h3>{icon(n)}{(en, pt)[i]}</h3><div class="chips">' + ''.join(f'<span>{html.escape(x[i], quote=False)}</span>' for x in items) + '</div></div>'
@@ -181,6 +180,7 @@ def page(k):
 <script src="{p}vendor/motion.js" defer></script>
 <script src="{p}demo.js" defer></script>
 <script src="{p}cartoes.js" defer></script>
+<script src="{p}vidro.js" defer></script>
 </head>
 <body>
 <header>
@@ -223,7 +223,7 @@ def page(k):
 </div>
 </section>
 <section class="light">
-<h2 class="title">{t['lightT']}</h2>
+<div class="lead"><h2>{t['lightT']}</h2><p>{t['lightS']}</p></div>
 <div class="lights">
 {light}
 </div>

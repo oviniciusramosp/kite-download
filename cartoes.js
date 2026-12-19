@@ -342,17 +342,28 @@
     },
   };
 
-  cards.forEach(c => {
-    const play = SCENES[c.dataset.kind];
-    const win = c.querySelector('.kwin');
+  // Só anima o cartão que está inteiro na tela, e no máximo dois por vez (os primeiros da esquerda).
+  const MAX = 2;
+  const gen = new Map(), seen = new Set();
+  const start = c => {
+    const play = SCENES[c.dataset.kind], win = c.querySelector('.kwin');
     if (!play || !win) return;
-    let g = 0;
-    M.inView(c, () => {
-      const me = ++g;
-      const w = ms => new Promise((ok, no) => setTimeout(() => (me === g ? ok() : no(new Stop())), ms));
-      fit(c);
-      (async () => { try { for (;;) await play(kit(win, w)); } catch (e) { if (!(e instanceof Stop)) throw e; } })();
-      return () => { g++; };
-    }, { amount: 0.5 });
-  });
+    const me = (gen.get(c) || 0) + 1;
+    gen.set(c, me);
+    const w = ms => new Promise((ok, no) => setTimeout(() => (gen.get(c) === me ? ok() : no(new Stop())), ms));
+    fit(c);
+    (async () => { try { for (;;) await play(kit(win, w)); } catch (e) { if (!(e instanceof Stop)) throw e; } })();
+  };
+  const stop = c => gen.set(c, (gen.get(c) || 0) + 1);
+  const running = new Set();
+  const sync = () => {
+    const want = cards.filter(c => seen.has(c)).slice(0, MAX);
+    running.forEach(c => { if (!want.includes(c)) { stop(c); running.delete(c); } });
+    want.forEach(c => { if (!running.has(c)) { running.add(c); start(c); } });
+  };
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.intersectionRatio >= 0.9 ? seen.add(e.target) : seen.delete(e.target));
+    sync();
+  }, { threshold: [0, 0.9, 1] });
+  cards.forEach(c => io.observe(c));
 })();
