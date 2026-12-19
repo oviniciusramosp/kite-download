@@ -18,4 +18,4 @@ When you ask about Savanna in the AI panel, the articles that answer the questio
 
 To turn it off, go to **Settings › Features** and turn off **Help in AI**. The Help Center stays in the Help menu.
 
-AI apps connected through the MCP Server also read these articles, with the `kite_help` tool. See [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md).
+AI apps connected through the MCP Server also read these articles, with the `kite_help` tool. See [Use Savanna in Other AI Apps](https://savannabrowser.com/docs/servidor-mcp.md).

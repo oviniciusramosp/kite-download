@@ -18,7 +18,7 @@ AI is optional. When you want it, Savanna talks to the AI you already have. AIs 
 | **Ollama** | OpenAI-compatible API | Ollama running on the Mac | Local models, no key |
 | **Other API** | OpenAI-compatible API | A base URL and, if needed, a key | Any service in the OpenAI format |
 | **Custom Command** | CLI on the Mac | A command that reads standard input | Your own tools |
-| **Telegram Bot** | Telegram bot | Your Telegram account | Chatting with bots. See [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md) |
+| **Telegram Bot** | Telegram bot | Your Telegram account | Chatting with bots. See [Connect Telegram](https://savannabrowser.com/docs/telegram.md) |
 
 Only Claude Code and Codex act on pages and work in a folder. Apple Intelligence and the APIs answer about the page, but don't click or read files.
 
@@ -30,7 +30,7 @@ They use the subscription you already pay for, with no API key.
 2. Open Savanna. Both are already in **Settings › AI**, and get a ✓ when Savanna finds the command signed in.
 3. In the AI panel (⇧⌘E), pick the AI by its name at the top.
 
-The default model and effort come from the CLI's own settings (`settings.json` for Claude Code, `config.toml` for Codex). In the panel, the model and effort next to the name change only that chat. To use your personal and work accounts side by side, see [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md).
+The default model and effort come from the CLI's own settings (`settings.json` for Claude Code, `config.toml` for Codex). In the panel, the model and effort next to the name change only that chat. To use your personal and work accounts side by side, see [Connect More Claude and Codex Accounts](https://savannabrowser.com/docs/contas-da-ia.md).
 
 If you see "couldn't find the command", install the CLI, sign in from Terminal and try again. For a config folder outside the default, fill in **Config Folder** for that AI in **Settings › AI**.
 
@@ -59,5 +59,5 @@ The default AI applies to every profile. To give a profile its own, right-click 
 
 - Page text is treated as data, never as instructions. Without a chosen folder, the CLIs run with no file tools, and the panel doesn't download images from answers.
 - With a folder, the AI starts in **Read Only**, and the page stays out of the question. **Can Edit** lets the AI change files. A command outside the allowed list asks for your OK, which applies only to that exact text.
-- To act on a page, the AI asks for your OK before submitting, buying, deleting, filling a password or card, and running a script. See [What AIs Can Do](https://oviniciusramosp.github.io/kite-download/docs/ferramentas-dos-agentes.md).
+- To act on a page, the AI asks for your OK before submitting, buying, deleting, filling a password or card, and running a script. See [What AIs Can Do](https://savannabrowser.com/docs/ferramentas-dos-agentes.md).
 - **Settings › Notifications › AI Alerts** chooses when each AI notifies you: response ready, approval request, error and usage near the limit, with quiet hours.

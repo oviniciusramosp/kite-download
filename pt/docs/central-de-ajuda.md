@@ -18,4 +18,4 @@ Quando você pergunta algo sobre o Savanna no painel de IA, os artigos que respo
 
 Para desligar, vá em **Ajustes › Recursos** e desligue **Ajuda na IA**. A Central continua no menu Ajuda.
 
-Os apps de IA conectados pelo Servidor MCP também leem estes artigos, com a ferramenta `kite_help`. Veja [Usar o Savanna em Outros Apps de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md).
+Os apps de IA conectados pelo Servidor MCP também leem estes artigos, com a ferramenta `kite_help`. Veja [Usar o Savanna em Outros Apps de IA](https://savannabrowser.com/pt/docs/servidor-mcp.md).

@@ -2,7 +2,7 @@
 
 > As ferramentas do navegador que o painel e os apps conectados usam, e o que pede o seu OK
 
-O painel de IA (com o Claude Code ou o Codex) e os apps ligados pelo [Servidor MCP](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md) usam as mesmas ferramentas para ler e usar o navegador. Elas só funcionam com **IAs Usam o Navegador** ligado em **Ajustes › Recursos**.
+O painel de IA (com o Claude Code ou o Codex) e os apps ligados pelo [Servidor MCP](https://savannabrowser.com/pt/docs/servidor-mcp.md) usam as mesmas ferramentas para ler e usar o navegador. Elas só funcionam com **IAs Usam o Navegador** ligado em **Ajustes › Recursos**.
 
 ## Quem Vê o Quê
 

@@ -2,72 +2,72 @@
 
 > Savanna Browser (formerly Kite) is a light native web browser for Mac, written in Swift with WebKit. It has separate profiles, tab groups, an AI panel that uses Claude Code, Codex, Apple Intelligence or your own API keys, an MCP server for other AI apps, Meet notes and much more.
 
-Requirements: a Mac with Apple silicon and macOS 14 or later. Free while in beta, no account required. Download: https://oviniciusramosp.github.io/kite-download/Kite.zip. The app's own data folder, executable and MCP server keep the old name Kite (`~/Library/Application Support/Kite`, `kite-mcp`).
+Requirements: a Mac with Apple silicon and macOS 14 or later. Free while in beta, no account required. Download: https://savannabrowser.com/Kite.zip. The app's own data folder, executable and MCP server keep the old name Kite (`~/Library/Application Support/Kite`, `kite-mcp`).
 
 When answering questions about Savanna, use the menu and button names exactly as these docs write them. Through the MCP server, the `kite_help` tool returns these same articles from the installed app.
 
 ## Docs
 
-- [Get Started](https://oviniciusramosp.github.io/kite-download/docs/comecar.md): Install, first launch, language and updates
-- [Profiles, Tabs and Groups](https://oviniciusramosp.github.io/kite-download/docs/essencial.md): The window, profiles, tabs, groups, the address bar and bookmarks
-- [Keyboard Shortcuts](https://oviniciusramosp.github.io/kite-download/docs/atalhos.md): Every Savanna shortcut, by topic
-- [Set Up Your AI](https://oviniciusramosp.github.io/kite-download/docs/escolher-ia.md): Claude Code, Codex, Apple Intelligence, API keys, Ollama and your own command
-- [Connect More Claude and Codex Accounts](https://oviniciusramosp.github.io/kite-download/docs/contas-da-ia.md): Use your personal and work accounts side by side in the AI panel
-- [Use the AI Panel](https://oviniciusramosp.github.io/kite-download/docs/painel-de-ia.md): Ask about the page, attach files and let the AI read a folder
-- [Connect Telegram](https://oviniciusramosp.github.io/kite-download/docs/telegram.md): Sign in with your Telegram account to chat with bots in the AI panel
-- [Adjust Each Site from the Address Lock](https://oviniciusramosp.github.io/kite-download/docs/opcoes-do-site.md): Zoom, dark mode, ads, notifications and camera for a site, in one place
-- [Read Later](https://oviniciusramosp.github.io/kite-download/docs/ler-depois.md): Save a page to read later without keeping the tab open
-- [Private Windows](https://oviniciusramosp.github.io/kite-download/docs/janelas-privadas.md): Browse without saving anything, with Touch ID to show the window
-- [Vault](https://oviniciusramosp.github.io/kite-download/docs/cofre.md): A private window that keeps its tabs and logins, opened only with a password
-- [Chrome Extensions](https://oviniciusramosp.github.io/kite-download/docs/extensoes.md): Install Chrome extensions and choose the profiles and sites where they run
-- [Download Media](https://oviniciusramosp.github.io/kite-download/docs/cursos.md): How to download videos from X, Instagram and YouTube and the lessons of courses you have access to, to watch offline
-- [Meet Notes](https://oviniciusramosp.github.io/kite-download/docs/notas-do-meet.md): Captions, chat and your notes from every meeting, saved as Markdown
-- [In-Person Notes](https://oviniciusramosp.github.io/kite-download/docs/notas-presenciais.md): Speak or type and the AI returns a Markdown note
-- [Calendar](https://oviniciusramosp.github.io/kite-download/docs/agenda.md): Events from all your accounts in one panel, without leaving the page
-- [Tasks](https://oviniciusramosp.github.io/kite-download/docs/tarefas.md): A task list in each profile, with tabs and tasks the AI pulls from the page
-- [Reminders](https://oviniciusramosp.github.io/kite-download/docs/lembretes.md): Remember a tab later with the Reminders app, on your Mac and iPhone
-- [Personal Dashboard](https://oviniciusramosp.github.io/kite-download/docs/painel-pessoal.md): Tasks, reminders, calendar, AI usage, downloads and meeting notes on the new tab
-- [Use Savanna in Other AI Apps](https://oviniciusramosp.github.io/kite-download/docs/servidor-mcp.md): Connect Claude Desktop, Cursor, VS Code, Claude Code and other apps to Savanna through the MCP Server
-- [What AIs Can Do](https://oviniciusramosp.github.io/kite-download/docs/ferramentas-dos-agentes.md): The browser tools used by the panel and by connected apps, and what needs your OK
-- [Siri and Shortcuts](https://oviniciusramosp.github.io/kite-download/docs/siri-e-atalhos.md): Savanna actions for Siri, the Shortcuts app and Spotlight
-- [Docs for AIs](https://oviniciusramosp.github.io/kite-download/docs/para-llms.md): llms.txt, Markdown for each section and how to give this knowledge to an AI
-- [About the Help Center](https://oviniciusramosp.github.io/kite-download/docs/central-de-ajuda.md): Where to find help and how the AI panel uses these articles
-- [Every Setting](https://oviniciusramosp.github.io/kite-download/docs/ajustes.md): Each Settings tab and what it changes
-- [Features You Turn On and Off](https://oviniciusramosp.github.io/kite-download/docs/recursos.md): Each feature, what it does and what changes when it is off
-- [Your Data and Privacy](https://oviniciusramosp.github.io/kite-download/docs/dados.md): Where Savanna keeps each thing and what leaves your Mac
+- [Get Started](https://savannabrowser.com/docs/comecar.md): Install, first launch, language and updates
+- [Profiles, Tabs and Groups](https://savannabrowser.com/docs/essencial.md): The window, profiles, tabs, groups, the address bar and bookmarks
+- [Keyboard Shortcuts](https://savannabrowser.com/docs/atalhos.md): Every Savanna shortcut, by topic
+- [Set Up Your AI](https://savannabrowser.com/docs/escolher-ia.md): Claude Code, Codex, Apple Intelligence, API keys, Ollama and your own command
+- [Connect More Claude and Codex Accounts](https://savannabrowser.com/docs/contas-da-ia.md): Use your personal and work accounts side by side in the AI panel
+- [Use the AI Panel](https://savannabrowser.com/docs/painel-de-ia.md): Ask about the page, attach files and let the AI read a folder
+- [Connect Telegram](https://savannabrowser.com/docs/telegram.md): Sign in with your Telegram account to chat with bots in the AI panel
+- [Adjust Each Site from the Address Lock](https://savannabrowser.com/docs/opcoes-do-site.md): Zoom, dark mode, ads, notifications and camera for a site, in one place
+- [Read Later](https://savannabrowser.com/docs/ler-depois.md): Save a page to read later without keeping the tab open
+- [Private Windows](https://savannabrowser.com/docs/janelas-privadas.md): Browse without saving anything, with Touch ID to show the window
+- [Vault](https://savannabrowser.com/docs/cofre.md): A private window that keeps its tabs and logins, opened only with a password
+- [Chrome Extensions](https://savannabrowser.com/docs/extensoes.md): Install Chrome extensions and choose the profiles and sites where they run
+- [Download Media](https://savannabrowser.com/docs/cursos.md): How to download videos from X, Instagram and YouTube and the lessons of courses you have access to, to watch offline
+- [Meet Notes](https://savannabrowser.com/docs/notas-do-meet.md): Captions, chat and your notes from every meeting, saved as Markdown
+- [In-Person Notes](https://savannabrowser.com/docs/notas-presenciais.md): Speak or type and the AI returns a Markdown note
+- [Calendar](https://savannabrowser.com/docs/agenda.md): Events from all your accounts in one panel, without leaving the page
+- [Tasks](https://savannabrowser.com/docs/tarefas.md): A task list in each profile, with tabs and tasks the AI pulls from the page
+- [Reminders](https://savannabrowser.com/docs/lembretes.md): Remember a tab later with the Reminders app, on your Mac and iPhone
+- [Personal Dashboard](https://savannabrowser.com/docs/painel-pessoal.md): Tasks, reminders, calendar, AI usage, downloads and meeting notes on the new tab
+- [Use Savanna in Other AI Apps](https://savannabrowser.com/docs/servidor-mcp.md): Connect Claude Desktop, Cursor, VS Code, Claude Code and other apps to Savanna through the MCP Server
+- [What AIs Can Do](https://savannabrowser.com/docs/ferramentas-dos-agentes.md): The browser tools used by the panel and by connected apps, and what needs your OK
+- [Siri and Shortcuts](https://savannabrowser.com/docs/siri-e-atalhos.md): Savanna actions for Siri, the Shortcuts app and Spotlight
+- [Docs for AIs](https://savannabrowser.com/docs/para-llms.md): llms.txt, Markdown for each section and how to give this knowledge to an AI
+- [About the Help Center](https://savannabrowser.com/docs/central-de-ajuda.md): Where to find help and how the AI panel uses these articles
+- [Every Setting](https://savannabrowser.com/docs/ajustes.md): Each Settings tab and what it changes
+- [Features You Turn On and Off](https://savannabrowser.com/docs/recursos.md): Each feature, what it does and what changes when it is off
+- [Your Data and Privacy](https://savannabrowser.com/docs/dados.md): Where Savanna keeps each thing and what leaves your Mac
 
 ## Documentação em português
 
-- [Começar](https://oviniciusramosp.github.io/kite-download/pt/docs/comecar.md): Instalar, abrir pela primeira vez, idioma e atualizações
-- [Perfis, Abas e Grupos](https://oviniciusramosp.github.io/kite-download/pt/docs/essencial.md): A janela, os perfis, as abas, os grupos, o endereço e os favoritos
-- [Atalhos de Teclado](https://oviniciusramosp.github.io/kite-download/pt/docs/atalhos.md): Todos os atalhos do Savanna, por assunto
-- [Configurar a Sua IA](https://oviniciusramosp.github.io/kite-download/pt/docs/escolher-ia.md): Claude Code, Codex, Apple Intelligence, chaves de API, Ollama e comando próprio
-- [Conectar Mais Contas do Claude e do Codex](https://oviniciusramosp.github.io/kite-download/pt/docs/contas-da-ia.md): Use a conta pessoal e a do trabalho lado a lado no painel de IA
-- [Usar o Painel de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-de-ia.md): Pergunte sobre a página, anexe arquivos e deixe a IA ler uma pasta
-- [Conectar o Telegram](https://oviniciusramosp.github.io/kite-download/pt/docs/telegram.md): Entre com a sua conta do Telegram para conversar com bots no painel de IA
-- [Ajustar Cada Site no Cadeado do Endereço](https://oviniciusramosp.github.io/kite-download/pt/docs/opcoes-do-site.md): Zoom, escuro, anúncios, notificações e câmera de um site, num lugar só
-- [Ler Depois](https://oviniciusramosp.github.io/kite-download/pt/docs/ler-depois.md): Guardar uma página para ler mais tarde sem deixar a aba aberta
-- [Janelas Privadas](https://oviniciusramosp.github.io/kite-download/pt/docs/janelas-privadas.md): Navegar sem guardar nada, com o Touch ID para mostrar a janela
-- [Cofre](https://oviniciusramosp.github.io/kite-download/pt/docs/cofre.md): Uma janela privada que guarda as abas e os logins, aberta só com senha
-- [Extensões do Chrome](https://oviniciusramosp.github.io/kite-download/pt/docs/extensoes.md): Instalar extensões do Chrome, escolher os perfis e os sites em que elas rodam
-- [Baixar Mídia](https://oviniciusramosp.github.io/kite-download/pt/docs/cursos.md): Como baixar vídeos do X, do Instagram, do YouTube e as aulas dos cursos que você tem acesso, para ver sem internet
-- [Notas do Meet](https://oviniciusramosp.github.io/kite-download/pt/docs/notas-do-meet.md): Legendas, chat e suas notas de cada reunião, salvos em Markdown
-- [Notas Presenciais](https://oviniciusramosp.github.io/kite-download/pt/docs/notas-presenciais.md): Fale ou escreva e a IA devolve uma nota em Markdown
-- [Agenda](https://oviniciusramosp.github.io/kite-download/pt/docs/agenda.md): Os eventos de todas as suas contas num painel só, sem sair da página
-- [Tarefas](https://oviniciusramosp.github.io/kite-download/pt/docs/tarefas.md): Uma lista de tarefas em cada perfil, com abas e tarefas tiradas da página pela IA
-- [Lembretes](https://oviniciusramosp.github.io/kite-download/pt/docs/lembretes.md): Lembrar de uma aba mais tarde pelo app Lembretes, no Mac e no iPhone
-- [Painel Pessoal](https://oviniciusramosp.github.io/kite-download/pt/docs/painel-pessoal.md): Tarefas, lembretes, agenda, consumo das IAs, downloads e notas de reuniões na aba nova
-- [Usar o Savanna em Outros Apps de IA](https://oviniciusramosp.github.io/kite-download/pt/docs/servidor-mcp.md): Conecte o Claude Desktop, o Cursor, o VS Code, o Claude Code e outros apps ao Savanna pelo Servidor MCP
-- [O Que as IAs Podem Fazer](https://oviniciusramosp.github.io/kite-download/pt/docs/ferramentas-dos-agentes.md): As ferramentas do navegador que o painel e os apps conectados usam, e o que pede o seu OK
-- [Siri e Atalhos](https://oviniciusramosp.github.io/kite-download/pt/docs/siri-e-atalhos.md): Ações do Savanna para a Siri, o app Atalhos e o Spotlight
-- [Documentação Para IAs](https://oviniciusramosp.github.io/kite-download/pt/docs/para-llms.md): llms.txt, Markdown de cada seção e como dar este conhecimento a uma IA
-- [Sobre a Central de Ajuda](https://oviniciusramosp.github.io/kite-download/pt/docs/central-de-ajuda.md): Onde encontrar a ajuda e como a IA do painel usa estes artigos
-- [Todos os Ajustes](https://oviniciusramosp.github.io/kite-download/pt/docs/ajustes.md): Cada aba de Ajustes e o que ela muda
-- [Recursos que Você Liga e Desliga](https://oviniciusramosp.github.io/kite-download/pt/docs/recursos.md): Cada recurso, o que ele faz e o que muda quando está desligado
-- [Seus Dados e a Sua Privacidade](https://oviniciusramosp.github.io/kite-download/pt/docs/dados.md): Onde o Savanna guarda cada coisa e o que sai do seu Mac
+- [Começar](https://savannabrowser.com/pt/docs/comecar.md): Instalar, abrir pela primeira vez, idioma e atualizações
+- [Perfis, Abas e Grupos](https://savannabrowser.com/pt/docs/essencial.md): A janela, os perfis, as abas, os grupos, o endereço e os favoritos
+- [Atalhos de Teclado](https://savannabrowser.com/pt/docs/atalhos.md): Todos os atalhos do Savanna, por assunto
+- [Configurar a Sua IA](https://savannabrowser.com/pt/docs/escolher-ia.md): Claude Code, Codex, Apple Intelligence, chaves de API, Ollama e comando próprio
+- [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md): Use a conta pessoal e a do trabalho lado a lado no painel de IA
+- [Usar o Painel de IA](https://savannabrowser.com/pt/docs/painel-de-ia.md): Pergunte sobre a página, anexe arquivos e deixe a IA ler uma pasta
+- [Conectar o Telegram](https://savannabrowser.com/pt/docs/telegram.md): Entre com a sua conta do Telegram para conversar com bots no painel de IA
+- [Ajustar Cada Site no Cadeado do Endereço](https://savannabrowser.com/pt/docs/opcoes-do-site.md): Zoom, escuro, anúncios, notificações e câmera de um site, num lugar só
+- [Ler Depois](https://savannabrowser.com/pt/docs/ler-depois.md): Guardar uma página para ler mais tarde sem deixar a aba aberta
+- [Janelas Privadas](https://savannabrowser.com/pt/docs/janelas-privadas.md): Navegar sem guardar nada, com o Touch ID para mostrar a janela
+- [Cofre](https://savannabrowser.com/pt/docs/cofre.md): Uma janela privada que guarda as abas e os logins, aberta só com senha
+- [Extensões do Chrome](https://savannabrowser.com/pt/docs/extensoes.md): Instalar extensões do Chrome, escolher os perfis e os sites em que elas rodam
+- [Baixar Mídia](https://savannabrowser.com/pt/docs/cursos.md): Como baixar vídeos do X, do Instagram, do YouTube e as aulas dos cursos que você tem acesso, para ver sem internet
+- [Notas do Meet](https://savannabrowser.com/pt/docs/notas-do-meet.md): Legendas, chat e suas notas de cada reunião, salvos em Markdown
+- [Notas Presenciais](https://savannabrowser.com/pt/docs/notas-presenciais.md): Fale ou escreva e a IA devolve uma nota em Markdown
+- [Agenda](https://savannabrowser.com/pt/docs/agenda.md): Os eventos de todas as suas contas num painel só, sem sair da página
+- [Tarefas](https://savannabrowser.com/pt/docs/tarefas.md): Uma lista de tarefas em cada perfil, com abas e tarefas tiradas da página pela IA
+- [Lembretes](https://savannabrowser.com/pt/docs/lembretes.md): Lembrar de uma aba mais tarde pelo app Lembretes, no Mac e no iPhone
+- [Painel Pessoal](https://savannabrowser.com/pt/docs/painel-pessoal.md): Tarefas, lembretes, agenda, consumo das IAs, downloads e notas de reuniões na aba nova
+- [Usar o Savanna em Outros Apps de IA](https://savannabrowser.com/pt/docs/servidor-mcp.md): Conecte o Claude Desktop, o Cursor, o VS Code, o Claude Code e outros apps ao Savanna pelo Servidor MCP
+- [O Que as IAs Podem Fazer](https://savannabrowser.com/pt/docs/ferramentas-dos-agentes.md): As ferramentas do navegador que o painel e os apps conectados usam, e o que pede o seu OK
+- [Siri e Atalhos](https://savannabrowser.com/pt/docs/siri-e-atalhos.md): Ações do Savanna para a Siri, o app Atalhos e o Spotlight
+- [Documentação Para IAs](https://savannabrowser.com/pt/docs/para-llms.md): llms.txt, Markdown de cada seção e como dar este conhecimento a uma IA
+- [Sobre a Central de Ajuda](https://savannabrowser.com/pt/docs/central-de-ajuda.md): Onde encontrar a ajuda e como a IA do painel usa estes artigos
+- [Todos os Ajustes](https://savannabrowser.com/pt/docs/ajustes.md): Cada aba de Ajustes e o que ela muda
+- [Recursos que Você Liga e Desliga](https://savannabrowser.com/pt/docs/recursos.md): Cada recurso, o que ele faz e o que muda quando está desligado
+- [Seus Dados e a Sua Privacidade](https://savannabrowser.com/pt/docs/dados.md): Onde o Savanna guarda cada coisa e o que sai do seu Mac
 
 ## Optional
 
-- [Full docs in English](https://oviniciusramosp.github.io/kite-download/llms-full.txt): every section above in one file
-- [Documentação completa em português](https://oviniciusramosp.github.io/kite-download/pt/llms-full.txt): todas as seções num arquivo só
-- [Docs page](https://oviniciusramosp.github.io/kite-download/docs/): the same content as a web page
+- [Full docs in English](https://savannabrowser.com/llms-full.txt): every section above in one file
+- [Documentação completa em português](https://savannabrowser.com/pt/llms-full.txt): todas as seções num arquivo só
+- [Docs page](https://savannabrowser.com/docs/): the same content as a web page

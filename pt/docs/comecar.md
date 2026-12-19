@@ -6,7 +6,7 @@ O Savanna Browser é um navegador nativo para Mac, feito em Swift com o WebKit, 
 
 ## Instalar
 
-1. [Baixe o zip](https://oviniciusramosp.github.io/kite-download/Kite.zip) e abra.
+1. [Baixe o zip](https://savannabrowser.com/Kite.zip) e abra.
 2. Arraste o **Savanna Browser** para a pasta **Aplicativos**.
 3. Abra pelo Launchpad ou pelo Spotlight.
 
@@ -17,7 +17,7 @@ Um `Kite.app` antigo em Aplicativos se renomeia sozinho para `Savanna Browser.ap
 ## Trazer os Seus Dados
 
 - **Favoritos**: o Savanna importa os favoritos do Safari, Chrome, Arc, Brave, Edge e Vivaldi para o perfil que você escolher, no menu **Favoritos › Importar Favoritos…**
-- **Senhas**: ficam nas Senhas do macOS (o mesmo Chaveiro do Safari). Veja [Ajustes](https://oviniciusramosp.github.io/kite-download/pt/docs/ajustes.md).
+- **Senhas**: ficam nas Senhas do macOS (o mesmo Chaveiro do Safari). Veja [Ajustes](https://savannabrowser.com/pt/docs/ajustes.md).
 - **Navegador padrão**: em **Ajustes › Geral › Sistema**.
 
 ## Idioma
@@ -35,4 +35,4 @@ Os destaques de cada versão aparecem nas **Novidades**, que abrem sozinhas na p
 - **Ajuda › Central de Ajuda** tem os mesmos artigos desta página, dentro do app e sem internet.
 - **⌘?** mostra todos os atalhos de teclado.
 - **Ajuda › Reportar Bug…** monta um relato com os detalhes do app.
-- O painel de IA responde perguntas sobre o Savanna lendo a Central de Ajuda. Veja [Sobre a Central de Ajuda](https://oviniciusramosp.github.io/kite-download/pt/docs/central-de-ajuda.md).
+- O painel de IA responde perguntas sobre o Savanna lendo a Central de Ajuda. Veja [Sobre a Central de Ajuda](https://savannabrowser.com/pt/docs/central-de-ajuda.md).
