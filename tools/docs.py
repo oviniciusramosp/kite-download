@@ -48,13 +48,13 @@ ICONS = {
 T = {
  'en': dict(lang='en', title='Savanna Browser Docs', h1='Docs', sub='Everything you need to set up your AI, use the tools and understand every setting.',
    desc='Savanna Browser documentation: set up Claude Code, Codex, Apple Intelligence or your own API keys, use the AI panel and the MCP server, and every setting explained.',
-   home='Home', docs='Docs', other=('../pt/docs/', 'pt-BR', 'Português'), dl='Download', zip='../Kite.zip', root='../',
+   home='Home', docs='Docs', other=('../pt/docs/', 'pt-BR', 'Português'), dl='Download', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../',
    filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', llms='llms.txt', toc='On This Page',
    theme='Light or Dark Theme', top='Back to Top', forai='For AIs',
    ogalt='Savanna Browser icon with the title Savanna Browser Docs', edit='These docs follow the app. The Help Center inside Savanna has the same articles, offline.'),
  'pt': dict(lang='pt-BR', title='Documentação do Savanna Browser', h1='Documentação', sub='Tudo para configurar a sua IA, usar as ferramentas e entender cada ajuste.',
    desc='Documentação do Savanna Browser: configure o Claude Code, o Codex, a Apple Intelligence ou as suas chaves de API, use o painel de IA e o servidor MCP, e cada ajuste explicado.',
-   home='Início', docs='Documentação', other=('../../docs/', 'en', 'English'), dl='Baixar', zip='../../Kite.zip', root='../../',
+   home='Início', docs='Documentação', other=('../../docs/', 'en', 'English'), dl='Baixar', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../../',
    filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', llms='llms.txt', toc='Nesta Página',
    theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Para IAs',
    ogalt='Ícone do Savanna Browser com o título Documentação do Savanna Browser', edit='Esta documentação acompanha o app. A Central de Ajuda dentro do Savanna tem os mesmos artigos, sem internet.'),
@@ -272,7 +272,7 @@ def page(k, secs):
 <body id="top" data-copied="{t['copied']}">
 <header>
 <a class="brand" href="{r}{'pt/' if k == 'pt' else ''}"><img src="{r}icon.png" alt="" width="40" height="40">Savanna <span>{t['docs']}</span></a>
-<nav><a class="btn hide-s" href="{r}{'pt/' if k == 'pt' else ''}">{t['home']}</a><a class="btn" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button class="btn theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn quiet dl" href="{t['zip']}" download="Savanna-Browser.zip">{icon('download')}<span class="hide-s">{t['dl']}</span></a></nav>
+<nav><a class="btn hide-s" href="{r}{'pt/' if k == 'pt' else ''}">{t['home']}</a><a class="btn" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button class="btn theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn quiet dl" href="{t['zip']}">{icon('download')}<span class="hide-s">{t['dl']}</span></a></nav>
 </header>
 <div class="hero">
 <h1>{t['h1']}<b>.</b></h1>
@@ -305,7 +305,7 @@ def llms_txt(all_secs):
            '> Savanna Browser (formerly Kite) is a light native web browser for Mac, written in Swift with WebKit. It has separate profiles, tab groups, '
            'an AI panel that uses Claude Code, Codex, Apple Intelligence or your own API keys, an MCP server for other AI apps, Meet notes and much more.', '',
            'Requirements: a Mac with Apple silicon and macOS 14 or later. Free while in beta, no account required. '
-           f'Download: {BASE}Kite.zip. The app\'s own data folder, executable and MCP server keep the old name Kite (`~/Library/Application Support/Kite`, `kite-mcp`).', '',
+           f'Download: https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg. The app\'s own data folder, executable and MCP server keep the old name Kite (`~/Library/Application Support/Kite`, `kite-mcp`).', '',
            'When answering questions about Savanna, use the menu and button names exactly as these docs write them. '
            'Through the MCP server, the `kite_help` tool returns these same articles from the installed app.', '']
     for k, title in (('en', 'Docs'), ('pt', 'Documentação em português')):

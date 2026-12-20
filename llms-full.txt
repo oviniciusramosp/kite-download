@@ -10,8 +10,8 @@ Savanna Browser is a native web browser for Mac, written in Swift with WebKit, t
 
 ### Install
 
-1. [Download the zip](https://savannabrowser.com/Kite.zip) and open it.
-2. Drag **Savanna Browser** to your **Applications** folder.
+1. [Download Savanna.dmg](https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg) and open it.
+2. Drag **Savanna** to your **Applications** folder.
 3. Open it from Launchpad or Spotlight.
 
 It needs a Mac with Apple silicon and macOS 14 or later. Chrome extensions need macOS 15.4 or later. No account required, and it is free while in beta.

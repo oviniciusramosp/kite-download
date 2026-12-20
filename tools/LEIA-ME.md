@@ -22,7 +22,9 @@ Os cartões numerados (`MORE`) animam só quando estão inteiros na tela, no má
 
 As cores seguem a paleta da Apple (#f5f5f7, #1d1d1f, #0071e3 e as do escuro). O botão do topo troca entre claro e escuro e guarda a escolha; sem escolha, segue o Mac.
 
-A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
+A versão do selo "Beta" vem do `index.html` atual. Ao publicar uma versão nova, mude o número ali e rode de novo.
+
+Os botões de baixar apontam para `releases/latest/download/Savanna.dmg`, o DMG da release mais nova deste repositório, que o `scripts/publicar-versao.sh` do kite-browser cria. O `Kite.zip` da raiz fica só para os links antigos e não é mais atualizado.
 
 ## Filme
 

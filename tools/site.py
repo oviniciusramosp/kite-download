@@ -80,7 +80,7 @@ LIGHT = [
 
 FAQ = [
  (('Is Savanna free?', 'O Savanna é grátis?'),
-  ('Yes, Savanna Browser is free while it is in beta. Download the zip, move Savanna Browser to Applications and open it.', 'Sim, o Savanna Browser é grátis enquanto está em beta. Baixe o zip, mova o Savanna Browser para Aplicativos e abra.')),
+  ('Yes, Savanna Browser is free while it is in beta. Download Savanna.dmg, drag Savanna to Applications and open it.', 'Sim, o Savanna Browser é grátis enquanto está em beta. Baixe o Savanna.dmg, arraste o Savanna para Aplicativos e abra.')),
  (('Is Savanna the same as Kite?', 'O Savanna é o mesmo que o Kite?'),
   ('Yes. Kite is now called Savanna Browser. It updates by itself, and your profiles, tabs and logins stay where they are.', 'Sim. O Kite agora se chama Savanna Browser. Ele se atualiza sozinho, e os seus perfis, abas e logins continuam onde estão.')),
  (('Which Macs does it run on?', 'Em quais Macs ele roda?'),
@@ -142,7 +142,7 @@ VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[
 
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
-    cta = f'<div class="cta"><a class="btn main" href="{p}Kite.zip" download="Savanna-Browser.zip">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
+    cta = f'<div class="cta"><a class="btn main" href="https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
     chips = '\n'.join(
         f'<button class="chip" type="button" role="tab" title="{name[i]}" data-scene="{s}" aria-selected="{"true" if n == 0 else "false"}">{icon(ic)}<span>{name[i]}</span><i class="bar"></i></button>'
         for n, (s, ic, name, d, *_) in enumerate(TOUR))
@@ -187,7 +187,7 @@ def page(k):
 <body>
 <header>
 <div class="brand"><img src="{p}icon.png" alt="" width="40" height="40">Savanna <small>Beta {VERSION}</small></div>
-<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="{p}Kite.zip" download="Savanna-Browser.zip">{DL}{t['dl']}</a></nav>
+<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg">{DL}{t['dl']}</a></nav>
 </header>
 <main>
 <section class="tour" aria-label="{t['tour']}">

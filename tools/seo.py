@@ -65,7 +65,7 @@ def app(k, desc, version, faq=None):
         'description': desc, 'url': url, 'inLanguage': HREFLANG[k],
         'applicationCategory': 'BrowserApplication', 'operatingSystem': 'macOS 14 or later',
         'processorRequirements': 'Apple silicon', 'softwareVersion': version,
-        'downloadUrl': BASE + 'Kite.zip', 'image': BASE + 'icon.png',
+        'downloadUrl': 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', 'image': BASE + 'icon.png',
         'screenshot': BASE + 'telas/01-janela.webp',
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
     }
