@@ -9,6 +9,19 @@ cd tools/filme && npm install
 python3 tools/site.py
 ```
 
+O tour mostra prints reais do Kite dentro do MacBook Pro dos "Product Bezels" da Apple (developer.apple.com/design/resources). A licença da Apple só permite a moldura junto de um print do app, nunca o PNG sozinho, então o `macbook-pro.png` não entra no repositório. O `tools/telas.py` grava `telas/mesa.webp` (a moldura com um papel de parede nosso e a primeira janela do Kite já na tela) e as janelas de cada cena em `telas/*.webp`, em 2880 x 1800.
+
+```
+python3 tools/telas.py /pasta/com/os/prints   # tem macbook-pro.png e os PNGs de 2880 x 1800 do Kite
+python3 tools/site.py
+```
+
+Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto. O MacBook fica parado, com barra de menus em HTML e a janela ocupando quase toda a tela. Ele começa embaixo do título e cresce com a rolagem até encher a tela (fim do `demo.js`). A ordem das cenas, os prints de cada uma e onde o cursor clica ficam em `TOUR`, no `site.py`, e o `demo.js` move o cursor e troca os prints.
+
+Os cartões numerados (`MORE`) animam só quando estão inteiros na tela, no máximo dois por vez. Eles são a interface do Kite redesenhada em HTML e SVG pelo `tools/cartoes.py`, com as medidas, cores e transições do código do app (`Sources/Kite/UI`), e animada pelo `cartoes.js` com a Motion (`vendor/motion.js`, MIT, licença em `vendor/motion-LICENSE.md`): hover, cliques, dicas e troca de símbolos. Os cartões de leveza (`LIGHT`) desenham, no `vidro.js`, ícones de vidro em 3D num canvas 2D: cada peça é um sólido extrudado com as paredes ordenadas por profundidade, entra uma a uma, gira e acende em azul. Só anima com o cartão na tela. Com "Reduzir movimento", nada se desloca.
+
+As cores seguem a paleta da Apple (#f5f5f7, #1d1d1f, #0071e3 e as do escuro). O botão do topo troca entre claro e escuro e guarda a escolha; sem escolha, segue o Mac.
+
 A versão do selo "Beta" vem do `index.html` atual. Ao trocar o `Kite.zip`, mude o número ali e rode de novo.
 
 ## Filme
@@ -26,6 +39,14 @@ ffmpeg -i filme-pt.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +fastst
 
 `node render.js en saida.mp4 1 0 66 /tmp/quadros` grava um PNG por segundo para conferir sem gerar o vídeo.
 A lista do "e muito mais" vem dos títulos do `Novidades.md` do Kite.
+
+## SF Symbols das telas
+
+Os ícones dentro das telas do Kite (cartões numerados) são os SF Symbols de verdade, exportados no Mac em vetor
+(regular, medium, semibold e bold, 64 pt) e conferidos contra o desenho do próprio macOS. Eles ficam só dentro das
+telas, como num print, e nunca como ícone solto do site. Os SVGs não entram neste repositório: ficam no branch privado
+`claude/site-shots-raw` do kite-browser, em `site-sf2/`. Para gerar o site, copie as quatro pastas para `tools/sf/`
+(ou aponte `KITE_SF` para elas). O `site.py` para com um erro se faltar algum símbolo.
 
 ## Documentação
 
