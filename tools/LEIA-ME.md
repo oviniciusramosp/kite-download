@@ -65,6 +65,17 @@ As seções vêm de três lugares:
 
 A ordem da barra lateral fica em `NAV`, no `docs.py`. Um artigo novo da Ajuda que não está lá entra no fim de Navegação, com um aviso. Rode de novo depois de cada versão do app para a documentação acompanhar. O estilo fica em `docs.css` e o comportamento (item atual, filtro, Copiar Markdown) em `docs.js`.
 
+## SEO, ícones e imagens de compartilhamento
+
+O cabeçalho de todas as páginas (título, descrição, endereço canônico, hreflang, Open Graph, cartão do X, ícones e dados estruturados JSON-LD) sai do `tools/seo.py`, que o `site.py` e o `docs.py` usam. `INDEXAR = False` ali põe o noindex de volta em tudo.
+
+```
+python3 tools/seo.py                          # sitemap.xml e site.webmanifest
+python3 tools/marca.py /caminho/do/kite-browser   # ícones e imagens de OG
+```
+
+O `marca.py` monta o `icon.svg` com as camadas do ícone do Icon Composer (`Resources/AppIcon.icon` do kite-browser), sem o vidro do macOS 26, e fotografa no Chromium do Playwright o `icon.png` (512), o `icon-192.png`, o `apple-touch-icon.png`, o `favicon.ico` e as imagens de compartilhamento de 1200 x 630 (`og-en.png`, `og-pt.png`, `og-docs-en.png` e `og-docs-pt.png`). Rode de novo quando o ícone do app mudar. Depois de publicar, mande o `sitemap.xml` no Google Search Console.
+
 ## Domínio
 
-O site fica em `https://savannabrowser.com/`, pelo GitHub Pages com o arquivo `CNAME`. O endereço antigo (`oviniciusramosp.github.io/kite-download/`) redireciona para ele. Os endereços absolutos saem do `BASE` do `tools/docs.py`.
+O site fica em `https://savannabrowser.com/`, pelo GitHub Pages com o arquivo `CNAME`. O endereço antigo (`oviniciusramosp.github.io/kite-download/`) redireciona para ele. Os endereços absolutos saem do `BASE` do `tools/seo.py`.

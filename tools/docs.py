@@ -7,11 +7,13 @@
 #
 # Uso: python3 tools/docs.py [/caminho/do/kite-browser]   (ou KITE_BROWSER=...)
 import os, re, sys, html, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, '..'))
 APP = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.environ.get('KITE_BROWSER', os.path.join(SITE, '..', 'kite-browser')))
-BASE = 'https://savannabrowser.com/'
+BASE = seo.BASE
 ICD = os.path.join(HERE, 'filme/node_modules/@tabler/icons/icons/outline/')
 
 for need in (ICD, os.path.join(APP, 'Resources/Ajuda/pt')):
@@ -44,18 +46,18 @@ ICONS = {
 }
 
 T = {
- 'en': dict(lang='en', title='Savanna Docs', h1='Docs', sub='Everything you need to set up your AI, use the tools and understand every setting.',
+ 'en': dict(lang='en', title='Savanna Browser Docs', h1='Docs', sub='Everything you need to set up your AI, use the tools and understand every setting.',
    desc='Savanna Browser documentation: set up Claude Code, Codex, Apple Intelligence or your own API keys, use the AI panel and the MCP server, and every setting explained.',
    home='Home', docs='Docs', other=('../pt/docs/', 'pt-BR', 'Português'), dl='Download', zip='../Kite.zip', root='../',
    filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', llms='llms.txt', toc='On This Page',
    theme='Light or Dark Theme', top='Back to Top', forai='For AIs',
-   edit='These docs follow the app. The Help Center inside Savanna has the same articles, offline.'),
- 'pt': dict(lang='pt-BR', title='Documentação do Savanna', h1='Documentação', sub='Tudo para configurar a sua IA, usar as ferramentas e entender cada ajuste.',
+   ogalt='Savanna Browser icon with the title Savanna Browser Docs', edit='These docs follow the app. The Help Center inside Savanna has the same articles, offline.'),
+ 'pt': dict(lang='pt-BR', title='Documentação do Savanna Browser', h1='Documentação', sub='Tudo para configurar a sua IA, usar as ferramentas e entender cada ajuste.',
    desc='Documentação do Savanna Browser: configure o Claude Code, o Codex, a Apple Intelligence ou as suas chaves de API, use o painel de IA e o servidor MCP, e cada ajuste explicado.',
    home='Início', docs='Documentação', other=('../../docs/', 'en', 'English'), dl='Baixar', zip='../../Kite.zip', root='../../',
    filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', llms='llms.txt', toc='Nesta Página',
    theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Para IAs',
-   edit='Esta documentação acompanha o app. A Central de Ajuda dentro do Savanna tem os mesmos artigos, sem internet.'),
+   ogalt='Ícone do Savanna Browser com o título Documentação do Savanna Browser', edit='Esta documentação acompanha o app. A Central de Ajuda dentro do Savanna tem os mesmos artigos, sem internet.'),
 }
 DOCS_URL = {'en': BASE + 'docs/', 'pt': BASE + 'pt/docs/'}
 
@@ -261,20 +263,16 @@ def page(k, secs):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{t['title']}</title>
-<meta name="description" content="{t['desc']}">
-<link rel="icon" href="{r}icon.png">
+{seo.head(k, {'en': 'docs/', 'pt': 'pt/docs/'}, t['title'], t['desc'], r, f'og-docs-{k}.png', t['ogalt'], seo.docs(k, t['title'], t['desc'], [(sid, secs[sid][0]['titulo']) for _, ids in NAV for sid in ids]))}
 <link rel="alternate" type="text/markdown" title="llms.txt" href="{r}llms.txt">
-<link rel="alternate" hreflang="{other[1]}" href="{other[0]}">
 <script>{THEME}</script>
 <link rel="stylesheet" href="{r}docs.css">
 <script src="{r}docs.js" defer></script>
 </head>
 <body id="top" data-copied="{t['copied']}">
 <header>
-<a class="brand" href="{r}{'pt/' if k == 'pt' else ''}"><img src="{r}icon.png" alt="">Savanna <span>{t['docs']}</span></a>
-<nav><a class="btn hide-s" href="{r}{'pt/' if k == 'pt' else ''}">{t['home']}</a><a class="btn" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button class="btn theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn quiet dl" href="{t['zip']}" download>{icon('download')}<span class="hide-s">{t['dl']}</span></a></nav>
+<a class="brand" href="{r}{'pt/' if k == 'pt' else ''}"><img src="{r}icon.png" alt="" width="40" height="40">Savanna <span>{t['docs']}</span></a>
+<nav><a class="btn hide-s" href="{r}{'pt/' if k == 'pt' else ''}">{t['home']}</a><a class="btn" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button class="btn theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn quiet dl" href="{t['zip']}" download="Savanna-Browser.zip">{icon('download')}<span class="hide-s">{t['dl']}</span></a></nav>
 </header>
 <div class="hero">
 <h1>{t['h1']}<b>.</b></h1>
