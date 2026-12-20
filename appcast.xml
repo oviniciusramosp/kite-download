@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Kite</title>
+    <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
+    <language>pt-BR</language>
+    <item>
+      <title>Kite 0.937</title>
+      <pubDate>Sun, 20 Dec 2026 04:03:11 GMT</pubDate>
+      <sparkle:version>937</sparkle:version>
+      <sparkle:shortVersionString>0.937</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>HTTPS Primeiro</b> Todo site abre antes pela conexão segura, mesmo com link em http, e só volta para o http quando o site não tem https. Rede local continua como está</li><li><b>Handoff com o iPhone</b> A aba da frente aparece no iPhone e no iPad para continuar no Safari, e com o Savanna como navegador padrão, a página aberta no iPhone continua aqui. Janela privada não entra</li><li><b>A Apple Intelligence Usa o Navegador</b> O modelo da Apple agora abre abas, lê a página, clica e digita no Savanna, como o Claude e o ChatGPT. Funciona melhor com um pedido por vez</li><li><b>Recarregar Sem Cache</b> ⇧⌘R, ⌘ e clique no Recarregar ou o clique direito nele buscam a página inteira de novo no site, como no Chrome. Lembrar Desta Aba agora fica no ⌥⌘R</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>HTTPS First</b> Every site first opens over a secure connection, even from an http link, and only falls back to http when the site has no https. Your local network stays as it is</li><li><b>Handoff with iPhone</b> The front tab shows up on your iPhone and iPad to continue in Safari, and with Savanna as your default browser, the page open on your iPhone continues here. Private windows are left out</li><li><b>Apple Intelligence Uses the Browser</b> Apple&#x27;s model now opens tabs, reads the page, clicks and types in Savanna, like Claude and ChatGPT. It works best with one request at a time</li><li><b>Reload Without Cache</b> ⇧⌘R, ⌘ and click on Reload, or a right click on it, fetch the whole page again from the site, like in Chrome. Remind Me of This Tab is now on ⌥⌘R</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>HTTPS Primero</b> Cada sitio abre primero por la conexión segura, incluso con un enlace http, y solo vuelve a http cuando el sitio no tiene https. Tu red local sigue igual</li><li><b>Handoff con el iPhone</b> La pestaña del frente aparece en el iPhone y el iPad para seguir en Safari, y con Savanna como navegador predeterminado, la página abierta en el iPhone sigue aquí. Las ventanas privadas quedan fuera</li><li><b>Apple Intelligence Usa el Navegador</b> El modelo de Apple ahora abre pestañas, lee la página, hace clic y escribe en Savanna, como Claude y ChatGPT. Funciona mejor con un pedido a la vez</li><li><b>Recargar Sin Caché</b> ⇧⌘R, ⌘ y clic en Recargar o el clic derecho en él vuelven a traer toda la página del sitio, como en Chrome. Recordarme Esta Pestaña ahora está en ⌥⌘R</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.937/Savanna-0.937.zip" length="14759577" type="application/octet-stream" sparkle:edSignature="Q/l5XBDJBIZssDPJPqovuj54Y/63EcREJn+PCBqRsT2K/6PwFn5CTSkOwv4UzKdkAFntjLGYj4l9Yv9uAkAJAA=="/>
+    </item>
+  </channel>
+</rss>
