@@ -36,7 +36,10 @@ int main(int argc,char**argv){@autoreleasepool{
     for(int y=0;y<H;y++)for(int x=0;x<W;x++) if(px[y*bpr+x*4+3]>127){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
     CGRect ink=CGRectMake(x0/(double)K,(H-1-y1)/(double)K,(x1-x0+1)/(double)K,(y1-y0+1)/(double)K);
     CGRect pb=CGPathGetPathBoundingBox(acc);
-    double k=(ink.size.width/pb.size.width+ink.size.height/pb.size.height)/2; // AppKit às vezes desenha o glifo um pouco maior
+    // AppKit às vezes desenha o glifo um pouco maior. Em símbolo achatado (minus, ellipsis), o lado curto é só a
+    // espessura do traço e distorce a média: aí vale a escala do lado longo.
+    double kx=ink.size.width/pb.size.width, ky=ink.size.height/pb.size.height;
+    double k=pb.size.height<pb.size.width*0.25? kx : pb.size.width<pb.size.height*0.25? ky : (kx+ky)/2;
     CGAffineTransform tr=CGAffineTransformMake(k,0,0,-k,CGRectGetMidX(ink)-k*CGRectGetMidX(pb),CGRectGetMidY(ink)+k*CGRectGetMidY(pb));
     CGPathRef path=CGPathCreateCopyByTransformingPath(acc,&tr);
     NSBitmapImageRep*v=[[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL pixelsWide:W pixelsHigh:H bitsPerSample:8 samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace bytesPerRow:0 bitsPerPixel:0];
