@@ -41,21 +41,21 @@ def shot(p, name, alt, eager=False, k='en'):
 # A história: cansou de navegador cheio de firula? O Savanna junta o melhor do Chrome com o motor do Safari,
 # feito para quem vive com IA, com memória sobrando para ela, o dia inteiro num lugar e o perfil certo sempre.
 CHAPTERS = [
- ('ai', 'sparkles', ('AI', 'IA'), ('Made for People Who Live With AI', 'Feito para Quem Vive com IA')),
- ('memory', 'cpu', ('Memory', 'Memória'), ('Memory for Your AI, Not for Idle Tabs', 'Memória para a Sua IA, Não para Aba Parada')),
+ ('ai', 'sparkles', ('AI', 'IA'), ('An AI That Sees the Page You’re On', 'Uma IA que Vê a Página em que Você Está')),
+ ('memory', 'cpu', ('Memory', 'Memória'), ('Idle Tabs Hand Their Memory to Your AI', 'Aba Parada Devolve a Memória para a Sua IA')),
  ('day', 'calendar', ('Your Day', 'Seu Dia'), ('Your Whole Day Without Leaving the Browser', 'O Seu Dia Inteiro sem Sair do Navegador')),
  ('profiles', 'user-circle', ('Profiles', 'Perfis'), ('The Right Profile, Every Time', 'O Perfil Certo, Sempre')),
- ('privacy', 'shield-check', ('Privacy', 'Privacidade'), ('Private by Default. Locked When You Step Away.', 'Privado por Padrão. Trancado Quando Você Sai.')),
+ ('privacy', 'shield-check', ('Privacy', 'Privacidade'), ('Private Windows That Lock When You Step Away', 'Janelas Privadas que Trancam Quando Você Sai')),
 ]
 
 # O melhor dos dois lados: o que a pessoa gosta no Chrome e no Dia, e o que só o motor do Safari dá.
 MIX = [
- ('layout-grid', ('What You Love in Chrome and Dia', 'O Que Você Gosta no Chrome e no Dia'), [
+ ('layout-grid', ('From Chrome and Dia', 'Do Chrome e do Dia'), [
   ('Profiles that keep every login apart', 'Perfis que separam cada login'),
   ('Chrome extensions from the Web Store', 'Extensões do Chrome, da Chrome Web Store'),
   ('Tab groups, folders and pinned sites', 'Grupos de abas, pastas e sites fixos'),
   ('AI right next to the page', 'IA bem ao lado da página')]),
- ('compass', ('What Only Safari’s Engine Gives You', 'O Que Só o Motor do Safari Dá'), [
+ ('compass', ('From Safari', 'Do Safari'), [
   ('WebKit, the engine Apple tunes for the Mac', 'WebKit, o motor que a Apple afina para o Mac'),
   ('Native Swift, with no Chromium or Electron inside', 'Swift nativo, sem Chromium nem Electron por dentro'),
   ('Light on memory, made for Apple silicon', 'Leve na memória, feito para Apple silicon'),
@@ -64,13 +64,13 @@ MIX = [
 
 # Blocos com print: capítulo, print, título, frase e três pontos.
 BLOCKS = [
- ('ai', '03-ia', ('Built In, Not an Extension', 'Embutida, Não uma Extensão'),
-  ('Savanna talks straight to Claude Code and Codex on your Mac, with the subscription you already pay for, or to your own API key.', 'O Savanna fala direto com o Claude Code e o Codex do seu Mac, com a assinatura que você já paga, ou com a sua chave de API.'),
+ ('ai', '03-ia', ('Claude and Codex Next to the Page', 'Claude e Codex ao Lado da Página'),
+  ('Savanna talks to the Claude Code and Codex on your Mac, with the subscription you already pay for. No extension to install, and an API key works too.', 'O Savanna conversa com o Claude Code e o Codex do seu Mac, na assinatura que você já paga. Não tem extensão para instalar, e uma chave de API também serve.'),
   [('Always one click away, next to any page', 'Sempre a um clique, ao lado de qualquer página'),
    ('Reads the page, sums it up and answers about it', 'Lê a página, resume e responde sobre ela'),
    ('Act on the Page fills and clicks for you, only when you allow it', 'Agir na Página preenche e clica por você, só quando você deixa')]),
- ('day', '11-notas-meet', ('Meet Notes, Free and Automatic', 'Notas do Meet, Grátis e Automáticas'),
-  ('Savanna reads the Google Meet captions while you talk and builds the transcript, with screenshots and notes, ready for your AI. No bot joins the call.', 'O Savanna lê as legendas do Google Meet enquanto vocês conversam e monta a transcrição, com prints e notas, pronta para a sua IA. Nenhum robô entra na reunião.'),
+ ('day', '11-notas-meet', ('Meet Notes With No Bot in the Call', 'Notas do Meet sem Robô na Reunião'),
+  ('While you talk, Savanna reads the Google Meet captions and writes down who said what, with screenshots of the screen, for your AI to read later.', 'Enquanto vocês conversam, o Savanna lê as legendas do Google Meet e anota quem disse o quê, com prints da tela, para a sua IA ler depois.'),
   [('Minutes and tasks written by your AI when the call ends', 'Ata e tarefas escritas pela sua IA no fim da reunião'),
    ('Transcription on your Mac when a call has no captions', 'Transcrição no Mac quando a reunião não tem legenda'),
    ('Saved to your folder as soon as you leave', 'Salva na sua pasta assim que você sai')]),
@@ -79,8 +79,8 @@ BLOCKS = [
   [('Each profile keeps its own logins, tabs and color', 'Cada perfil tem os próprios logins, abas e cor'),
    ('Two Google accounts side by side, no signing out', 'Duas contas do Google lado a lado, sem sair de nenhuma'),
    ('Meetings join in the profile of their calendar', 'Reuniões entram no perfil da agenda delas')]),
- ('profiles', '04-grupos', ('Bookmarks for Always. Read Later for Once.', 'Favoritos para Sempre. Ler Depois para uma Vez.'),
-  ('Bookmarks hold the sites you open every day. Read Later keeps what you need just once and clears it like a to-do.', 'Os favoritos guardam os sites que você abre todo dia. O Ler Depois guarda o que você precisa uma vez só e some como uma tarefa feita.'),
+ ('profiles', '04-grupos', ('Bookmarks and Read Later', 'Favoritos e Ler Depois'),
+  ('Bookmarks are for the sites you open every day. Read Later holds the article you’ll read once, and it leaves the list when you check it off.', 'Favoritos são os sites que você abre todo dia. O Ler Depois guarda aquele artigo que você vai ler uma vez, e ele sai da lista quando você marca como lido.'),
   [('Save to Read Later with ⇧⌘L and the tab closes', 'Salve no Ler Depois com ⇧⌘L e a aba fecha'),
    ('Folders and subfolders, sorted by the AI if you want', 'Pastas e subpastas, arrumadas pela IA se você quiser'),
    ('Import from Safari, Chrome, Arc, Brave, Edge and Vivaldi', 'Importe do Safari, Chrome, Arc, Brave, Edge e Vivaldi')]),
@@ -103,8 +103,8 @@ MEMORY = [
 
 # Grade de três do Seu Dia, embaixo das Notas do Meet.
 DAY = [
- ('calendar', ('Calendar Built In', 'Agenda Embutida'), ('Every account from your Mac’s Calendar in one panel, with Join opening the right profile. No other app to keep open.', 'Todas as contas do Calendário do Mac num painel, com Entrar no perfil certo. Nenhum outro app aberto.')),
- ('checkbox', ('Tasks in Sync', 'Tarefas Sincronizadas'), ('Tasks for each profile, always at hand, and the same list on your iPhone through Reminders.', 'Tarefas de cada perfil sempre à mão, e a mesma lista no iPhone pelo Lembretes.')),
+ ('calendar', ('Calendar Built In', 'Agenda Embutida'), ('Every account from your Mac’s Calendar in a side panel, and Join opens the meeting in the right profile.', 'As contas do Calendário do Mac num painel ao lado, e o Entrar abre a reunião no perfil certo.')),
+ ('checkbox', ('Tasks in Sync', 'Tarefas Sincronizadas'), ('Each profile has its own tasks, and they show up on your iPhone through Reminders.', 'Cada perfil tem as próprias tarefas, e elas aparecem no iPhone pelo Lembretes.')),
  ('notes', ('Notes Anytime', 'Notas a Qualquer Hora'), ('Press ⌥⌘N, talk or type, and the AI turns it into a clean note for Apple Notes.', 'Aperte ⌥⌘N, fale ou escreva, e a IA transforma numa nota pronta para o Notas.')),
 ]
 
@@ -126,9 +126,9 @@ WORKS = [
 ]
 
 STEPS = [
- (('Download and Drag', 'Baixe e Arraste'), ('Open Savanna.dmg and drag Savanna to Applications. No account to create.', 'Abra o Savanna.dmg e arraste o Savanna para Aplicativos. Sem conta para criar.')),
+ (('Download and Drag', 'Baixe e Arraste'), ('Open Savanna.dmg and drag Savanna to Applications. You don’t need an account.', 'Abra o Savanna.dmg e arraste o Savanna para Aplicativos. Você não precisa criar conta.')),
  (('Connect Your AI', 'Conecte a Sua IA'), ('Savanna finds Claude Code and Codex already signed in on your Mac. Or add an API key.', 'O Savanna acha o Claude Code e o Codex que já estão no seu Mac. Ou use uma chave de API.')),
- (('Ask It to Set Up', 'Peça para Configurar'), ('Tell the AI how you work. Profiles, bookmarks and features are ready in a minute.', 'Conte para a IA como você trabalha. Perfis, favoritos e recursos ficam prontos em um minuto.')),
+ (('Ask It to Set Up', 'Peça para Configurar'), ('Tell the AI how you work and it sets up your profiles and bookmarks for you.', 'Conte para a IA como você trabalha e ela monta os seus perfis e favoritos.')),
 ]
 
 FAQ = [
@@ -151,22 +151,22 @@ FAQ = [
 T = {
  'en': dict(lang='en', title='Savanna Browser, the Mac Browser for People Who Live With AI', desc='Savanna is a light Mac browser for people who live with AI. Built on Safari’s WebKit, with profiles, Chrome extensions, Meet notes and your own AI. Free in beta.',
    other=('pt/', 'pt-BR', 'Português'), docs='Docs', features='Features', faqn='FAQ', dl='Download', main='Download for Mac',
-   h1='Everything That Matters. No Gimmicks.', sub='Savanna is the Mac browser for people who live with AI. Built on Safari’s engine, with the power of Chrome, and only the features you use every day.',
+   h1='The Mac Browser for People Who Live With AI', sub='Savanna runs on Safari’s engine, opens your Chrome extensions and keeps Claude or Codex next to every page.',
    req='Free in beta · macOS 14 or later · Apple silicon', sound='Watch With Sound', filmalt='Savanna Browser feature film',
-   works='Works with what you already use', why='Why Savanna', mixT='The Best of Chrome and Safari in One Browser',
-   mixS='Tired of browsers that pile on features to look clever? Savanna keeps what works and leaves the gimmicks out.',
-   asksT='Set Up by Asking', done='Done. Savanna is ready for you.', asksS='Tell the AI how you work and it gets Savanna ready for you. Profiles, bookmarks, features and memory, all in one conversation.',
+   works='Works with what you already use', why='Why Savanna', mixT='Chrome’s Habits on Safari’s Engine',
+   mixS='Arc and Dia keep adding features. Savanna has the profiles, extensions and AI you use every day, and very little beyond that.',
+   asksT='Set Up by Asking', done='Done. Two profiles, your Chrome bookmarks in Work and 9 features turned off.', asksS='Tell the AI how you work. It creates the profiles, brings your bookmarks and turns off what you don’t use.',
    stepsT='Up and Running in a Minute', faq='Questions', end='Ready for a Calmer Browser?', endS='Free while in beta. Updates itself.',
    theme='Light or Dark Theme', tag='The Mac browser for people who live with AI.',
    credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and a Wikipedia article, CC BY-SA 4.0.',
    ogalt='Savanna Browser icon next to its window on a Mac', p=''),
  'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador de Mac para Quem Vive com IA', desc='O Savanna é um navegador leve para Mac, para quem vive com IA. Feito sobre o WebKit do Safari, com perfis, extensões do Chrome, notas do Meet e a sua IA. Grátis no beta.',
    other=('../', 'en', 'English'), docs='Documentação', features='Recursos', faqn='Perguntas', dl='Baixar', main='Baixar para Mac',
-   h1='Tudo o Que Importa. Nada de Firula.', sub='O Savanna é o navegador de Mac para quem vive com IA. Feito sobre o motor do Safari, com a força do Chrome, e só com o que você usa todo dia.',
+   h1='O Navegador de Mac para Quem Vive com IA', sub='O Savanna roda no motor do Safari, abre as suas extensões do Chrome e deixa o Claude ou o Codex ao lado de cada página.',
    req='Grátis no beta · macOS 14 ou mais recente · Apple silicon', sound='Ver com Som', filmalt='Filme dos recursos do Savanna Browser',
-   works='Funciona com o que você já usa', why='Por Que o Savanna', mixT='O Melhor do Chrome e do Safari num Navegador Só',
-   mixS='Cansou de navegador que empilha recurso para parecer esperto? O Savanna fica com o que funciona e deixa a firula de fora.',
-   asksT='Configurado com um Pedido', done='Pronto. O Savanna está do seu jeito.', asksS='Conte para a IA como você trabalha e ela deixa o Savanna pronto para você. Perfis, favoritos, recursos e memória, numa conversa só.',
+   works='Funciona com o que você já usa', why='Por Que o Savanna', mixT='Os Hábitos do Chrome no Motor do Safari',
+   mixS='O Arc e o Dia não param de ganhar recurso. O Savanna tem os perfis, as extensões e a IA que você usa todo dia, e pouca coisa além disso.',
+   asksT='Configurado com um Pedido', done='Pronto. Dois perfis, os favoritos do Chrome no Trabalho e 9 recursos desligados.', asksS='Conte para a IA como você trabalha. Ela cria os perfis, traz os seus favoritos e desliga o que você não usa.',
    stepsT='Pronto em um Minuto', faq='Perguntas', end='Pronto para um Navegador sem Firula?', endS='Grátis no beta. Se atualiza sozinho.',
    theme='Tema Claro ou Escuro', tag='O navegador de Mac para quem vive com IA.',
    credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e um artigo da Wikipédia em inglês, CC BY-SA 4.0.',
