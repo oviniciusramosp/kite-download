@@ -86,8 +86,8 @@ li{{font:600 22px/1 Inter,sans-serif;padding:14px 20px;border-radius:16px;backgr
 <h1>{titulo}</h1><p>{sub}</p><ul>{li}</ul>'''
 
 PAGINAS = {
- 'og-en.png': pagina_site('Everything That Matters. No Gimmicks.', 'The Mac browser for people who live with AI, built on Safari’s engine.', 'Free Beta'),
- 'og-pt.png': pagina_site('Tudo o Que Importa. Nada de Firula.', 'O navegador de Mac para quem vive com IA, feito sobre o motor do Safari.', 'Beta Grátis'),
+ 'og-en.png': pagina_site('The Mac Browser for People Who Live With AI', 'Built on Safari’s engine, with your Chrome extensions and your AI.', 'Free Beta'),
+ 'og-pt.png': pagina_site('O Navegador de Mac para Quem Vive com IA', 'Feito sobre o motor do Safari, com as suas extensões do Chrome e a sua IA.', 'Beta Grátis'),
  'og-docs-en.png': pagina_docs('Docs', 'Set up your AI, use the tools and understand every setting.',
                                ['Claude Code', 'Codex', 'Apple Intelligence', 'MCP Server', 'Profiles', 'Shortcuts']),
  'og-docs-pt.png': pagina_docs('Documentação', 'Configure a sua IA, use as ferramentas e entenda cada ajuste.',
