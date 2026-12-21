@@ -21,6 +21,10 @@ While the page is open, a check shows at the end of the address. Click it, or pr
 
 **Clear List** removes every page still to read at once, and asks first.
 
+## Read Without Internet
+
+When you save an open page, Savanna also keeps a copy of it on your Mac. If the internet is down when you open the page from the list, the copy shows up instead of the error, and the notice offers **Reload** to fetch the page again. Videos and links saved with a right click have no copy, because the page was not open. The copy goes away with the page when it leaves the list.
+
 ## Delete and Undo
 
 Hover over an item and click the trash can, or use **Erase** in the right-click menu. The item leaves the list without going to Completed. Marked or deleted by mistake? Click **Undo** in the notice or press **⌘Z**, and **⇧⌘Z** redoes it.

@@ -6,7 +6,7 @@
 
 ## Create a Reminder
 
-- Press **⇧⌘R**, or use **Tabs › Remind Me of This Tab…**, and pick **In 1 Hour**, **Tonight**, **Tomorrow Morning**, **Next Week** or another date.
+- Press **⌥⌘R**, or use **Tabs › Remind Me of This Tab…**, and pick **In 1 Hour**, **Tonight**, **Tomorrow Morning**, **Next Week** or another date.
 - In the sidebar, right-click a tab and choose **Remind Me of This Tab**. The ready-made times create it right away.
 
 The first time, macOS asks whether Savanna can use Reminders. The reminder goes to your default list. After creating it, the notice offers **Close Tab**, since the reminder keeps the link.

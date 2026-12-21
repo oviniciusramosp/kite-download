@@ -23,13 +23,18 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Ler Depois**: Guarda a página numa lista de cada perfil e fecha a aba, com os vídeos à parte para assistir em sequência. Desligado: Sem botão nem atalho, e a lista fica guardada para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/ler-depois.md)
 - **Gerenciador de Downloads**: Lista com pausa, histórico e pasta por perfil. Desligado: Baixa em Downloads e mostra no Finder, sem lista.
 - **Contador de Não Lidos**: Número de mensagens novas na aba e na pasta, pelo título do site e pelos avisos dele. Desligado: Sem número nas abas, e o título aparece como o site escreveu.
+- **Abas Repetidas**: Selo na aba aberta de novo com o mesmo endereço, que fecha a cópia antiga com um clique. Desligado: Sem selo nas abas abertas duas vezes. O Organizar Abas continua fechando as repetidas.
 - **Notificações dos Sites**: Avisos dos sites na Central de Notificações, enquanto a aba está aberta. Desligado: Os sites não avisam, e nenhum script entra nas páginas.
 - **Modo Escuro nos Sites**: Escurece os sites escolhidos na lua do endereço, ou todos, com o Mac claro ou escuro. Desligado: Sem lua e sem script nas páginas, e a lista de sites fica guardada.
+- **Traduzir Páginas**: Botão no endereço traduz a página de outro idioma no próprio Mac, sem IA e sem mandar o texto para fora, como no Safari. Desligado: Sem botão e sem script nas páginas, e as páginas traduzidas voltam ao original.
 - **Leitor de Markdown**: Arquivos .md abrem formatados, com tabelas, tarefas, código, fórmulas e diagramas. Desligado: Arquivos .md aparecem como texto puro.
+- **Modo Leitura**: Botão no endereço das páginas com artigo, que mostra só o texto, sem anúncios e menus, com tema, fonte e tamanho. Desligado: Sem botão, e nenhum script procura artigos nas páginas.
 - **Extensões do Chrome**: Extensões do Chrome nos perfis escolhidos, com botão na barra e permissões por site. Desligado: Nenhuma extensão roda, e elas continuam instaladas para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/extensoes.md)
+- **Handoff**: A aba da frente aparece no iPhone e no iPad da mesma conta do iCloud para continuar no Safari. Janela privada não entra. Desligado: Nenhuma aba aparece nos outros aparelhos, e o que vem do Safari do iPhone continua abrindo aqui.
+- **Texto ao Vivo nas Imagens**: No clique direito de uma imagem, Selecionar Texto na Imagem deixa copiar o texto dela, pesquisar o que aparece e recortar o objeto, tudo analisado no Mac. Desligado: Some do clique direito das imagens, e nada é analisado.
 - **Teste de Velocidade**: Mede download, upload e responsividade da internet com o networkQuality do macOS, com histórico. Desligado: Some do menu, e o histórico fica no disco.
 - **Novidades**: Os destaques de cada versão nova aparecem na primeira vez que o Savanna abre. Desligado: Não abre sozinho, e as Novidades continuam no menu Ajuda.
-- **Atualização Automática**: Procura uma versão nova ao abrir e uma vez por dia, baixa sozinho e troca o Savanna quando ele fecha. Desligado: Nada é procurado sozinho, e Procurar Atualizações continua no menu Savanna Browser.
+- **Atualização Automática**: Procura uma versão nova ao abrir e uma vez por dia, baixa sozinho e troca o Savanna quando ele fecha. Desligado: Nada é procurado sozinho, e Procurar Atualizações continua no menu Savanna.
 
 ## IA
 
@@ -40,6 +45,7 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Comentar Elementos**: Pins numerados nos elementos da página, cada um com o seu comentário, enviados à IA de uma vez. Desligado: Sem o modo de comentar, e os pins saem das páginas e do painel. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **Modo Desenvolvedor**: Nos comentários, mude o CSS do elemento como no Figma, e o clique direito mostra a árvore de elementos para escolher um filho. Desligado: Os comentários voltam a ser só texto, e o clique direito abre o menu de sempre. Precisa de **Comentar Elementos**. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **IAs Usam o Navegador**: As IAs leem, clicam e preenchem nas páginas e organizam as abas, com seu OK antes de enviar, comprar ou apagar. Desligado: As IAs não clicam, não preenchem e não mexem nas abas.
+- **Cursor da IA**: Uma seta na cor de cada IA desliza até onde ela clica, digita e rola, com o nome dela ao lado. Desligado: As IAs agem sem a seta, só com o contorno onde mexeram. Precisa de **IAs Usam o Navegador**.
 - **Organizar Abas com IA**: A IA propõe pastas para as abas do perfil, você vê a prévia e aplica com um clique. Desligado: Sem botão nem menu para organizar, e a IA pede o OK no modal simples.
 - **Organizar Favoritos com IA**: Em Gerenciar Favoritos, a IA propõe pastas e nomes, e o Savanna acha repetidos e links quebrados, com prévia e Desfazer. Desligado: Sem o botão Organizar com IA em Gerenciar Favoritos.
 - **Ajuda na IA**: A IA do painel lê a Central de Ajuda quando a pergunta é sobre o Savanna. Desligado: A IA responde sem os artigos, e a Central de Ajuda continua no menu Ajuda. [Saiba mais](https://savannabrowser.com/pt/docs/central-de-ajuda.md)
@@ -57,6 +63,9 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Meus Dados nos Formulários**: Nome, e-mail, telefone e endereço do seu cartão nos Contatos logo abaixo dos campos que os Campos Inteligentes reconhecem. Desligado: Sem sugestão nos formulários, e os Contatos não são lidos.
 - **Cartões**: Cartões guardados no Keychain, preenchidos com Touch ID nos campos de cartão. Desligado: Sem sugestão nos campos de cartão, e os cartões continuam no Keychain.
 - **Câmera e Microfone**: Só os sites que você permitir abrem a câmera e veem a lista de dispositivos. Desligado: O macOS pergunta a cada site, e todos veem a lista de dispositivos.
+- **Links Sem Rastreio**: Tira do endereço os marcadores de rastreio, como utm, fbclid e gclid, antes de a página abrir, como no Safari. Desligado: Os endereços abrem como vieram, com os marcadores de rastreio.
+- **Bloqueio de Rastreadores**: Barra os rastreadores conhecidos da lista do EasyPrivacy em todos os sites, como a Prevenção de Rastreamento do Safari. Desligado: A lista sai da memória e dos sites, e os rastreadores voltam a carregar.
+- **Relatório de Privacidade**: Quantos rastreadores o bloqueio barrou em cada site nos últimos 7 dias, no menu do cadeado, num modal e num card da aba nova, como no Safari. Desligado: Nada é contado, e o que já foi contado fica no disco.
 
 ## Vídeo e Som
 
@@ -66,7 +75,7 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Music e Spotify no Player**: O player também mostra e controla os apps Music e Spotify do Mac. Desligado: O player mostra só a música das abas, e o Savanna não escuta os apps.
 - **Volume por Aba**: Alto-falante na aba que toca som, com volume e mudo só para ela. Desligado: Sem alto-falante nas abas, e as páginas voltam ao volume delas.
 - **Selo de Som**: Selo de som no ícone da aba que toca áudio ou vídeo, e no ponto do perfil quando ela é de outro perfil. Desligado: Sem selo nos ícones nem nos perfis.
-- **Som de Verdade nos Ícones**: Os ícones de som das abas e do player sobem e descem com o volume do que toca. Pede a permissão de Gravação de Áudio do macOS. Desligado: Os ícones de som ficam parados, e o Savanna não ouve o próprio som.
+- **Ícones que Seguem o Som**: Os ícones de som das abas e do player sobem e descem com o que toca, medido na própria página. Onde o site não deixa medir, a onda se mexe sozinha enquanto toca. Desligado: Os ícones de som ficam parados, e as páginas deixam de medir o som.
 - **Mídias da Página**: Imagens, vídeos e áudios da aba numa grade, para copiar o endereço ou baixar com a sessão do perfil. Desligado: Some do menu e das abas, e nenhum script procura mídias.
 - **Baixar Mídia**: Botão nas páginas de curso da Hotmart, do Circle, da Upward e da Altra, e no YouTube, no X e no Instagram, com Baixar Vídeo no hover, para baixar os vídeos com o yt-dlp. Desligado: Sem botão nos cursos nem no hover dos vídeos, e o que estava baixando fica pausado. Precisa de **Gerenciador de Downloads**. [Saiba mais](https://savannabrowser.com/pt/docs/cursos.md)
 - **Transcrição**: O som de uma aba ou reunião vira texto no próprio Mac, sem internet. Desligado: Some do menu das abas, e nada ouve o som do Savanna.

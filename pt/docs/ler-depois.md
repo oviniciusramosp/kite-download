@@ -21,6 +21,10 @@ Quando a página está aberta, aparece um check no fim do endereço. Clique nele
 
 **Limpar Lista** tira de uma vez todas as páginas que faltam, e pergunta antes.
 
+## Ler Sem Internet
+
+Ao guardar uma página aberta, o Savanna guarda também uma cópia dela no Mac. Se a internet faltar quando você abrir a página pela lista, a cópia aparece no lugar do erro, e o aviso oferece **Recarregar** para buscar a página de novo. Vídeos e links guardados pelo clique direito não têm cópia, porque a página não estava aberta. A cópia sai junto com a página quando ela deixa a lista.
+
 ## Apagar e Desfazer
 
 Passe o mouse num item e clique na lixeira, ou use **Apagar** no clique direito. O item sai da lista sem ir para Concluídas. Marcou ou apagou sem querer? Clique em **Desfazer** no aviso ou aperte **⌘Z**, e **⇧⌘Z** refaz.

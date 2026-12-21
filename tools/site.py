@@ -111,9 +111,14 @@ PRIVACY = [
   ('The WebKit content blocker, the same as Safari, built in and set per site.', 'O bloqueador do WebKit, o mesmo do Safari, já vem pronto e se ajusta por site.')),
 ]
 
-# Funciona com o que a pessoa já usa (a faixa de "logos" do topo, em texto).
-WORKS = ['Claude Code', 'Codex', 'Apple Intelligence', ('Chrome Extensions', 'Extensões do Chrome'), 'Google Meet',
-         ('Calendar', 'Calendário'), ('Reminders', 'Lembretes'), ('Notes', 'Notas')]
+# Funciona com o que a pessoa já usa: o ícone de cada app (apps/*.png, exportados do Mac pelo NSWorkspace) com um check,
+# passando num marquee. Quem não tem app no Mac (a Apple Intelligence e o Meet) usa um ícone do Tabler num quadrado.
+WORKS = [
+ ('claude', None, 'Claude Code'), ('codex', None, 'Codex'), (None, 'sparkles', 'Apple Intelligence'),
+ ('chrome', None, ('Chrome Extensions', 'Extensões do Chrome')), (None, 'video', 'Google Meet'),
+ ('calendario', None, ('Calendar', 'Calendário')), ('lembretes', None, ('Reminders', 'Lembretes')), ('notas', None, ('Notes', 'Notas')),
+ ('telegram', None, 'Telegram'),
+]
 
 STEPS = [
  (('Download and Drag', 'Baixe e Arraste'), ('Open Savanna.dmg and drag Savanna to Applications. No account to create.', 'Abra o Savanna.dmg e arraste o Savanna para Aplicativos. Sem conta para criar.')),
@@ -167,6 +172,9 @@ VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
     tr = lambda x: x if isinstance(x, str) else x[i]
+    # O ícone como o macOS 27 desenha: o claro e o escuro, e o CSS mostra o do tema.
+    appimg = lambda n, c='': (f'<span class="appimg {c}"><img class="light" src="{p}icon.png" alt="" width="{n}" height="{n}">'
+                              f'<img class="dark" src="{p}icon-dark.png" alt="" width="{n}" height="{n}"></span>')
     cta = f'<div class="cta"><a class="btn main" href="{DMG}">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
 
     def block(n, b):
@@ -181,7 +189,11 @@ def page(k):
 
     blocks = {cid: '\n'.join(block(n, b) for n, b in enumerate(x for x in BLOCKS if x[0] == cid)) for cid, *_ in CHAPTERS}
     tabs = ''.join(f'<a class="tab" href="#{c}" aria-label="{n[i]}">{icon(ic)}<span>{n[i]}</span></a>' for c, ic, n, _ in CHAPTERS)
-    works = ''.join(f'<span>{tr(w)}</span>' for w in WORKS)
+    def app_icon(f, ic):
+        if f and os.path.exists(f'{SITE}/apps/{f}.png'):
+            return f'<img src="{p}apps/{f}.png" alt="" width="56" height="56" loading="lazy">'
+        return f'<span class="tile">{icon(ic or "app-window")}</span>'
+    works = ''.join(f'<li><span class="ic">{app_icon(f, ic)}<i class="ok">{icon("check")}</i></span>{tr(n)}</li>' for f, ic, n in WORKS)
     privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i])}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
     cells = lambda rows: '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in rows)
     mix = '\n'.join(f'<div class="side" data-p>{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
@@ -203,14 +215,14 @@ def page(k):
 </head>
 <body>
 <header class="top">
-<a class="brand" href="./"><img src="{p}icon.png" alt="" width="32" height="32">Savanna <small>Beta {VERSION}</small></a>
+<a class="brand" href="./">{appimg(32)}Savanna <small>Beta {VERSION}</small></a>
 <nav class="links"><a href="#features">{t['features']}</a><a href="#faq">{t['faqn']}</a><a href="docs/">{t['docs']}</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></nav>
 <div class="actions"><button class="icon-btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn small" href="{DMG}">{DL}{t['dl']}</a></div>
 </header>
 <main>
 <section class="hero">
 <div class="glow" aria-hidden="true"></div>
-<img class="appicon" src="{p}icon.png" alt="" width="72" height="72">
+{appimg(72, "appicon")}
 <h1>{t['h1']}</h1>
 <p class="sub">{t['sub']}</p>
 {cta}
@@ -221,15 +233,16 @@ def page(k):
 </section>
 <section class="works">
 <p>{t['works']}</p>
-<div class="names">{works}</div>
+<div class="marquee"><ul class="track">{works}</ul><ul class="track" aria-hidden="true">{works}</ul></div>
 </section>
 <section class="mix" id="features">
 <div class="chead reveal"><span class="kicker">{icon('feather')}{t['why']}</span><h2>{t['mixT']}</h2><p class="lead">{t['mixS']}</p></div>
 <div class="sides">
 {mix}
 </div>
-<nav class="tabs" aria-label="{t['features']}">{tabs}</nav>
 </section>
+<div class="story">
+<nav class="tabs" aria-label="{t['features']}">{tabs}</nav>
 <section class="chapter" id="ai">
 {chapter('ai')}
 {blocks['ai']}
@@ -259,6 +272,7 @@ def page(k):
 {privacy}
 </div>
 </section>
+</div>
 <section class="chapter steps">
 <div class="chead reveal"><h2>{t['stepsT']}</h2></div>
 <ol>
@@ -270,14 +284,14 @@ def page(k):
 {faq}
 </section>
 <section class="end">
-<img src="{p}icon.png" alt="" width="112" height="112">
+{appimg(112)}
 <h2>{t['end']}</h2>
 <p class="sub">{t['endS']}</p>
 {cta}
 </section>
 </main>
 <footer>
-<div class="fbrand"><img src="{p}icon.png" alt="" width="28" height="28"><b>Savanna</b><span>{t['tag']}</span></div>
+<div class="fbrand">{appimg(28)}<b>Savanna</b><span>{t['tag']}</span></div>
 <nav><a href="{DMG}">{t['dl']}</a><a href="docs/">{t['docs']}</a><a href="#faq">{t['faqn']}</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></nav>
 <p class="credit">{t['credit']}</p>
 </footer>

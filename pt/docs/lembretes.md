@@ -6,7 +6,7 @@
 
 ## Criar um Lembrete
 
-- Aperte **⇧⌘R**, ou use o menu **Abas › Lembrar Desta Aba…**, e escolha **Daqui a 1 Hora**, **Hoje à Noite**, **Amanhã de Manhã**, **Semana que Vem** ou outra data.
+- Aperte **⌥⌘R**, ou use o menu **Abas › Lembrar Desta Aba…**, e escolha **Daqui a 1 Hora**, **Hoje à Noite**, **Amanhã de Manhã**, **Semana que Vem** ou outra data.
 - Na barra lateral, clique com o botão direito numa aba e escolha **Lembrar Desta Aba**. As horas prontas criam na hora.
 
 Na primeira vez, o macOS pergunta se o Savanna pode usar os Lembretes. O lembrete vai para a sua lista padrão. Depois de criar, o aviso oferece **Fechar Aba**, já que o lembrete guarda o link.

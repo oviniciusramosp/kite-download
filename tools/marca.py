@@ -2,7 +2,7 @@
 #
 # - icon.svg: o ícone do Savanna montado com as camadas do Icon Composer (Resources/AppIcon.icon do kite-browser),
 #   sem o vidro do macOS 26 (o navegador não desenha refração). Serve de favicon nos navegadores que aceitam SVG.
-# - icon.png (512), icon-192.png, apple-touch-icon.png (180, com fundo) e favicon.ico (16, 32 e 48).
+# - icon.png e icon-dark.png (512, do ícone que o macOS 27 desenha, em tools/icone/), icon-192.png, apple-touch-icon.png (180, com fundo) e favicon.ico (16, 32 e 48).
 # - og-en.png, og-pt.png, og-docs-en.png e og-docs-pt.png: 1200 x 630, para links no X, iMessage, Slack, WhatsApp e afins.
 #
 # Uso: python3 tools/marca.py [/caminho/do/kite-browser]   (precisa do Playwright com o Chromium e do Pillow)
@@ -45,7 +45,11 @@ open(os.path.join(SITE, 'icon.svg'), 'w').write(re.sub(r'\n+', '\n', svg))
 def data_uri(caminho, tipo):
     return f'data:{tipo};base64,' + base64.b64encode(open(caminho, 'rb').read()).decode()
 
-ICON = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+# O ícone de verdade é o que o macOS 27 desenha (tools/icone/, exportado do app instalado pelo IconServices).
+# Sem ele, fica o ícone montado das camadas, sem o vidro.
+MACOS = {k: os.path.join(HERE, 'icone', f'macos-{k}.png') for k in ('claro', 'escuro')}
+REAL = os.path.exists(MACOS['claro'])
+ICON = data_uri(MACOS['claro'], 'image/png') if REAL else 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
 JANELA = data_uri(os.path.join(SITE, 'telas/01-janela.webp'), 'image/webp')
 
 ESTILO = '''*{margin:0;box-sizing:border-box}
@@ -115,13 +119,20 @@ js = '''const {chromium} = require('playwright');
 })();'''
 subprocess.run(['node', '-e', js, json.dumps(trabalhos)], check=True, cwd=tmp)
 
-big = Image.open(os.path.join(tmp, 'icon-1024.png')).convert('RGBA')
+big = Image.open(MACOS['claro'] if REAL else os.path.join(tmp, 'icon-1024.png')).convert('RGBA').resize((1024, 1024), Image.LANCZOS)
+if REAL and os.path.exists(MACOS['escuro']):
+    Image.open(MACOS['escuro']).convert('RGBA').resize((512, 512), Image.LANCZOS).save(os.path.join(SITE, 'icon-dark.png'), optimize=True)
 big.resize((512, 512), Image.LANCZOS).save(os.path.join(SITE, 'icon.png'), optimize=True)
 big.resize((192, 192), Image.LANCZOS).save(os.path.join(SITE, 'icon-192.png'), optimize=True)
 # O favicon usa só a forma, sem a margem da grade do macOS, para não ficar pequeno na aba.
-fav = big.crop((100, 100, 924, 924))
+fav = big.crop(big.getbbox() if REAL else (100, 100, 924, 924))
 fav.save(os.path.join(SITE, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
-Image.open(os.path.join(tmp, 'icon-cheio.png')).convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(SITE, 'apple-touch-icon.png'), optimize=True)
+if REAL:
+    # O iOS arredonda sozinho: a forma do macOS, sem a margem, sobre o branco do próprio ícone.
+    forma = big.crop(big.getbbox()); fundo = Image.new('RGBA', forma.size, (255, 255, 255, 255)); fundo.alpha_composite(forma)
+    fundo.convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(SITE, 'apple-touch-icon.png'), optimize=True)
+else:
+    Image.open(os.path.join(tmp, 'icon-cheio.png')).convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(SITE, 'apple-touch-icon.png'), optimize=True)
 for nome in PAGINAS:
     Image.open(os.path.join(SITE, nome)).convert('RGB').save(os.path.join(SITE, nome), optimize=True)
 print('ok', ', '.join(list(PAGINAS) + ['icon.svg', 'icon.png', 'icon-192.png', 'apple-touch-icon.png', 'favicon.ico']))

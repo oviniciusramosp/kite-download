@@ -30,7 +30,7 @@ def head(k, path, title, desc, r, image, image_alt, ld):
         '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
         '<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">',
         f'<link rel="icon" href="{r}favicon.ico" sizes="32x32">',
-        f'<link rel="icon" href="{r}icon.svg" type="image/svg+xml">',
+        f'<link rel="icon" href="{r}icon-192.png" type="image/png" sizes="192x192">',
         f'<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">',
         f'<link rel="manifest" href="{r}site.webmanifest">',
         '<meta property="og:type" content="website">',
@@ -107,8 +107,7 @@ def manifest():
     return json.dumps({'name': NOME, 'short_name': 'Savanna', 'start_url': './', 'display': 'browser',
                        'background_color': '#f5f5f7', 'theme_color': '#ffffff',
                        'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
-                                 {'src': 'icon.png', 'sizes': '512x512', 'type': 'image/png'},
-                                 {'src': 'icon.svg', 'sizes': 'any', 'type': 'image/svg+xml'}]}, indent=1) + '\n'
+                                 {'src': 'icon.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n'
 
 if __name__ == '__main__':
     import os, datetime

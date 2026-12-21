@@ -268,6 +268,7 @@ O painel de IA fica ao lado da página e conversa com o Claude, o Codex, o model
 ### Abrir e Perguntar
 
 - **⇧⌘E** abre e fecha o painel. **⇧⌘U** pede um resumo da página atual.
+- **↩** envia a pergunta. Com a IA respondendo, **↩** para a resposta e manda a nova na hora, e **⌘↩** põe a pergunta na fila: ela aparece acima do campo e sai sozinha quando a resposta terminar. Parar, um erro ou um OK pendente seguram a fila. A seta manda uma pergunta da fila agora, e o X tira ela.
 - Com **Usar Página** marcado, o texto da página (e o que estiver selecionado) vai junto da pergunta.
 - Clique com o botão direito num trecho da página e escolha **Enviar para a IA** para perguntar só sobre ele.
 - Arraste, cole ou escolha imagens, PDFs e arquivos no clipe para anexar.
@@ -280,7 +281,7 @@ O painel de IA fica ao lado da página e conversa com o Claude, o Codex, o model
 - Os pins aparecem no painel, acima do campo. Clique num deles para ir até ele na página. Arraste para mudar a ordem, ou use o lápis e o X para mudar o texto e tirar.
 - Clicar num pin da página, com o modo ligado, abre o comentário dele de novo.
 - **esc** ou **Concluir** sai do modo. Os pins continuam na página.
-- Ao enviar, cada pin vai com o seu comentário, o seletor do elemento, o texto, um trecho do HTML e uma foto dele. Depois os pins ficam vazados na página, para comparar com a resposta, até você clicar em **Limpar**.
+- Ao enviar, cada pin vai com o seu comentário, o seletor do elemento, o texto, um trecho do HTML e uma foto dele. Depois os pins enviados saem da página, e o que foi junto fica na mensagem da conversa.
 - Com uma pasta escolhida, os pins vão só com o comentário e o seletor, sem o conteúdo da página.
 
 #### Modo Desenvolvedor
@@ -288,7 +289,7 @@ O painel de IA fica ao lado da página e conversa com o Claude, o Codex, o model
 Com o **Modo Desenvolvedor** ligado (Ajustes › Recursos), o comentário vira uma ferramenta de design:
 
 - O botão **</>** no campo do comentário abre o **Estilo** do elemento, como no Figma: tamanho, espaço interno, margem, texto, fundo, borda, sombra e opacidade, com amostras de cor, steppers, slider e os valores comuns em dropdown. Cada mudança aparece na página na hora. As setas do teclado aumentam e diminuem os números (com ⇧, de 10 em 10). Aberto uma vez, ele já vem aberto nos próximos comentários, até você fechar.
-- Os ajustes vão junto do comentário, como antes e depois de cada propriedade, para a IA levar para o código. **Desfazer Ajustes**, **Limpar** ou tirar o pin devolve o elemento ao que era.
+- Os ajustes vão junto do comentário, como antes e depois de cada propriedade, para a IA levar para o código. Só os ajustes, sem texto, também valem como comentário. **Desfazer Ajustes**, **Limpar** ou tirar o pin devolve o elemento ao que era.
 - O **clique direito** mostra a **Árvore de Elementos** do ponto: os pais em cima e o elemento do ponto embaixo, com a seta para abrir os filhos. O mouse numa linha destaca o elemento na página, e o clique escolhe esse elemento para comentar, mesmo um ícone pequeno.
 
 ### Sugestões Para Cada Site
@@ -301,20 +302,25 @@ Numa conversa nova, o painel sugere pedidos que combinam com o site aberto, como
 
 O nome no topo do painel troca a IA. Ao lado dele, o modelo e o esforço mostram o que vai responder, já com o padrão de cada conta. Para ter várias contas, veja [Conectar Mais Contas do Claude e do Codex](https://savannabrowser.com/pt/docs/contas-da-ia.md).
 
+### A IA Usa o Navegador
+
+Com **IAs Usam o Navegador** ligado em Ajustes › Recursos, o Claude, o Codex e o modelo da Apple podem abrir e trocar abas, ir a um endereço, ler a página, clicar, digitar e rolar. Cada passo aparece na resposta. Enviar formulário, abrir um site novo ou preencher senha pede o seu OK antes.
+
+O modelo da Apple roda no próprio Mac e lê pouco de cada vez, então funciona melhor com um pedido por vez, como "abre o Gmail" ou "clica em Entrar".
+
 ### Trabalhar Numa Pasta
 
 Com o Claude Code ou o Codex, **Escolher Pasta…** dá à IA uma pasta do seu Mac.
 
-- A IA começa em **Só Leitura**: ela lê os arquivos, mas não muda nada.
+- A IA já começa podendo mudar arquivos da pasta. Para ela só ler, desligue **Pode Editar** no menu do modelo e do esforço. A escolha vale para toda pasta.
 - Com uma pasta, a página fica de fora da pergunta e a IA não age nela, para o texto de um site não guiar o que a IA lê no seu Mac. Ligar **Usar Página** tira a pasta.
-- **Pode Editar** deixa a IA mudar arquivos da pasta.
 - Um comando fora do permitido pede o seu OK no painel, e o OK vale só para aquele comando.
 
 ### Conversas Guardadas
 
 O relógio no topo abre o histórico das conversas do perfil, com busca. **Nova Conversa** começa outra. Uma conversa vazia some ao fechar o painel.
 
-Em **Fora do Savanna**, no mesmo histórico, ficam as conversas do Claude Code e do Codex que você abriu no Terminal ou no editor, de cada conta conectada. Escolha uma para ver as mensagens e continuar de onde parou, na mesma pasta e só lendo. Ela só entra no histórico do perfil quando você escreve nela. Desligue em Ajustes › Recursos › Conversas Fora do Savanna.
+Em **Fora do Savanna**, no mesmo histórico, ficam as conversas do Claude Code e do Codex que você abriu no Terminal ou no editor, de cada conta conectada. Escolha uma para ver as mensagens e continuar de onde parou, na mesma pasta. Ela só entra no histórico do perfil quando você escreve nela. Desligue em Ajustes › Recursos › Conversas Fora do Savanna.
 
 ### A IA Conhece o Savanna
 
@@ -415,6 +421,10 @@ O botão com os óculos na barra do topo abre a lista (**⌥⇧⌘L**). Clique n
 Quando a página está aberta, aparece um check no fim do endereço. Clique nele, ou aperte **⇧⌘L** de novo, e a página passa para **Concluídas**. A aba continua aberta. Na lista, o círculo de cada página faz o mesmo.
 
 **Limpar Lista** tira de uma vez todas as páginas que faltam, e pergunta antes.
+
+### Ler Sem Internet
+
+Ao guardar uma página aberta, o Savanna guarda também uma cópia dela no Mac. Se a internet faltar quando você abrir a página pela lista, a cópia aparece no lugar do erro, e o aviso oferece **Recarregar** para buscar a página de novo. Vídeos e links guardados pelo clique direito não têm cópia, porque a página não estava aberta. A cópia sai junto com a página quando ela deixa a lista.
 
 ### Apagar e Desfazer
 
@@ -751,7 +761,7 @@ Em **Ajustes › Recursos**, desligue **Tarefas**. O botão, o menu e os atalhos
 
 ### Criar um Lembrete
 
-- Aperte **⇧⌘R**, ou use o menu **Abas › Lembrar Desta Aba…**, e escolha **Daqui a 1 Hora**, **Hoje à Noite**, **Amanhã de Manhã**, **Semana que Vem** ou outra data.
+- Aperte **⌥⌘R**, ou use o menu **Abas › Lembrar Desta Aba…**, e escolha **Daqui a 1 Hora**, **Hoje à Noite**, **Amanhã de Manhã**, **Semana que Vem** ou outra data.
 - Na barra lateral, clique com o botão direito numa aba e escolha **Lembrar Desta Aba**. As horas prontas criam na hora.
 
 Na primeira vez, o macOS pergunta se o Savanna pode usar os Lembretes. O lembrete vai para a sua lista padrão. Depois de criar, o aviso oferece **Fechar Aba**, já que o lembrete guarda o link.
@@ -1075,13 +1085,18 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Ler Depois**: Guarda a página numa lista de cada perfil e fecha a aba, com os vídeos à parte para assistir em sequência. Desligado: Sem botão nem atalho, e a lista fica guardada para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/ler-depois.md)
 - **Gerenciador de Downloads**: Lista com pausa, histórico e pasta por perfil. Desligado: Baixa em Downloads e mostra no Finder, sem lista.
 - **Contador de Não Lidos**: Número de mensagens novas na aba e na pasta, pelo título do site e pelos avisos dele. Desligado: Sem número nas abas, e o título aparece como o site escreveu.
+- **Abas Repetidas**: Selo na aba aberta de novo com o mesmo endereço, que fecha a cópia antiga com um clique. Desligado: Sem selo nas abas abertas duas vezes. O Organizar Abas continua fechando as repetidas.
 - **Notificações dos Sites**: Avisos dos sites na Central de Notificações, enquanto a aba está aberta. Desligado: Os sites não avisam, e nenhum script entra nas páginas.
 - **Modo Escuro nos Sites**: Escurece os sites escolhidos na lua do endereço, ou todos, com o Mac claro ou escuro. Desligado: Sem lua e sem script nas páginas, e a lista de sites fica guardada.
+- **Traduzir Páginas**: Botão no endereço traduz a página de outro idioma no próprio Mac, sem IA e sem mandar o texto para fora, como no Safari. Desligado: Sem botão e sem script nas páginas, e as páginas traduzidas voltam ao original.
 - **Leitor de Markdown**: Arquivos .md abrem formatados, com tabelas, tarefas, código, fórmulas e diagramas. Desligado: Arquivos .md aparecem como texto puro.
+- **Modo Leitura**: Botão no endereço das páginas com artigo, que mostra só o texto, sem anúncios e menus, com tema, fonte e tamanho. Desligado: Sem botão, e nenhum script procura artigos nas páginas.
 - **Extensões do Chrome**: Extensões do Chrome nos perfis escolhidos, com botão na barra e permissões por site. Desligado: Nenhuma extensão roda, e elas continuam instaladas para quando voltar a ligar. [Saiba mais](https://savannabrowser.com/pt/docs/extensoes.md)
+- **Handoff**: A aba da frente aparece no iPhone e no iPad da mesma conta do iCloud para continuar no Safari. Janela privada não entra. Desligado: Nenhuma aba aparece nos outros aparelhos, e o que vem do Safari do iPhone continua abrindo aqui.
+- **Texto ao Vivo nas Imagens**: No clique direito de uma imagem, Selecionar Texto na Imagem deixa copiar o texto dela, pesquisar o que aparece e recortar o objeto, tudo analisado no Mac. Desligado: Some do clique direito das imagens, e nada é analisado.
 - **Teste de Velocidade**: Mede download, upload e responsividade da internet com o networkQuality do macOS, com histórico. Desligado: Some do menu, e o histórico fica no disco.
 - **Novidades**: Os destaques de cada versão nova aparecem na primeira vez que o Savanna abre. Desligado: Não abre sozinho, e as Novidades continuam no menu Ajuda.
-- **Atualização Automática**: Procura uma versão nova ao abrir e uma vez por dia, baixa sozinho e troca o Savanna quando ele fecha. Desligado: Nada é procurado sozinho, e Procurar Atualizações continua no menu Savanna Browser.
+- **Atualização Automática**: Procura uma versão nova ao abrir e uma vez por dia, baixa sozinho e troca o Savanna quando ele fecha. Desligado: Nada é procurado sozinho, e Procurar Atualizações continua no menu Savanna.
 
 ### IA
 
@@ -1092,6 +1107,7 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Comentar Elementos**: Pins numerados nos elementos da página, cada um com o seu comentário, enviados à IA de uma vez. Desligado: Sem o modo de comentar, e os pins saem das páginas e do painel. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **Modo Desenvolvedor**: Nos comentários, mude o CSS do elemento como no Figma, e o clique direito mostra a árvore de elementos para escolher um filho. Desligado: Os comentários voltam a ser só texto, e o clique direito abre o menu de sempre. Precisa de **Comentar Elementos**. [Saiba mais](https://savannabrowser.com/pt/docs/painel-de-ia.md)
 - **IAs Usam o Navegador**: As IAs leem, clicam e preenchem nas páginas e organizam as abas, com seu OK antes de enviar, comprar ou apagar. Desligado: As IAs não clicam, não preenchem e não mexem nas abas.
+- **Cursor da IA**: Uma seta na cor de cada IA desliza até onde ela clica, digita e rola, com o nome dela ao lado. Desligado: As IAs agem sem a seta, só com o contorno onde mexeram. Precisa de **IAs Usam o Navegador**.
 - **Organizar Abas com IA**: A IA propõe pastas para as abas do perfil, você vê a prévia e aplica com um clique. Desligado: Sem botão nem menu para organizar, e a IA pede o OK no modal simples.
 - **Organizar Favoritos com IA**: Em Gerenciar Favoritos, a IA propõe pastas e nomes, e o Savanna acha repetidos e links quebrados, com prévia e Desfazer. Desligado: Sem o botão Organizar com IA em Gerenciar Favoritos.
 - **Ajuda na IA**: A IA do painel lê a Central de Ajuda quando a pergunta é sobre o Savanna. Desligado: A IA responde sem os artigos, e a Central de Ajuda continua no menu Ajuda. [Saiba mais](https://savannabrowser.com/pt/docs/central-de-ajuda.md)
@@ -1109,6 +1125,9 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Meus Dados nos Formulários**: Nome, e-mail, telefone e endereço do seu cartão nos Contatos logo abaixo dos campos que os Campos Inteligentes reconhecem. Desligado: Sem sugestão nos formulários, e os Contatos não são lidos.
 - **Cartões**: Cartões guardados no Keychain, preenchidos com Touch ID nos campos de cartão. Desligado: Sem sugestão nos campos de cartão, e os cartões continuam no Keychain.
 - **Câmera e Microfone**: Só os sites que você permitir abrem a câmera e veem a lista de dispositivos. Desligado: O macOS pergunta a cada site, e todos veem a lista de dispositivos.
+- **Links Sem Rastreio**: Tira do endereço os marcadores de rastreio, como utm, fbclid e gclid, antes de a página abrir, como no Safari. Desligado: Os endereços abrem como vieram, com os marcadores de rastreio.
+- **Bloqueio de Rastreadores**: Barra os rastreadores conhecidos da lista do EasyPrivacy em todos os sites, como a Prevenção de Rastreamento do Safari. Desligado: A lista sai da memória e dos sites, e os rastreadores voltam a carregar.
+- **Relatório de Privacidade**: Quantos rastreadores o bloqueio barrou em cada site nos últimos 7 dias, no menu do cadeado, num modal e num card da aba nova, como no Safari. Desligado: Nada é contado, e o que já foi contado fica no disco.
 
 ### Vídeo e Som
 
@@ -1118,7 +1137,7 @@ Tudo o que dá para ligar e desligar em **Ajustes › Recursos**, na ordem dos g
 - **Music e Spotify no Player**: O player também mostra e controla os apps Music e Spotify do Mac. Desligado: O player mostra só a música das abas, e o Savanna não escuta os apps.
 - **Volume por Aba**: Alto-falante na aba que toca som, com volume e mudo só para ela. Desligado: Sem alto-falante nas abas, e as páginas voltam ao volume delas.
 - **Selo de Som**: Selo de som no ícone da aba que toca áudio ou vídeo, e no ponto do perfil quando ela é de outro perfil. Desligado: Sem selo nos ícones nem nos perfis.
-- **Som de Verdade nos Ícones**: Os ícones de som das abas e do player sobem e descem com o volume do que toca. Pede a permissão de Gravação de Áudio do macOS. Desligado: Os ícones de som ficam parados, e o Savanna não ouve o próprio som.
+- **Ícones que Seguem o Som**: Os ícones de som das abas e do player sobem e descem com o que toca, medido na própria página. Onde o site não deixa medir, a onda se mexe sozinha enquanto toca. Desligado: Os ícones de som ficam parados, e as páginas deixam de medir o som.
 - **Mídias da Página**: Imagens, vídeos e áudios da aba numa grade, para copiar o endereço ou baixar com a sessão do perfil. Desligado: Some do menu e das abas, e nenhum script procura mídias.
 - **Baixar Mídia**: Botão nas páginas de curso da Hotmart, do Circle, da Upward e da Altra, e no YouTube, no X e no Instagram, com Baixar Vídeo no hover, para baixar os vídeos com o yt-dlp. Desligado: Sem botão nos cursos nem no hover dos vídeos, e o que estava baixando fica pausado. Precisa de **Gerenciador de Downloads**. [Saiba mais](https://savannabrowser.com/pt/docs/cursos.md)
 - **Transcrição**: O som de uma aba ou reunião vira texto no próprio Mac, sem internet. Desligado: Some do menu das abas, e nada ouve o som do Savanna.
