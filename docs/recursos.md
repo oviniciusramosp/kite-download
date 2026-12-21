@@ -23,13 +23,18 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Read Later**: Saves the page to a list in each profile and closes the tab, with videos apart to watch in a row. Off: No button or shortcut, and the list is kept for when you turn it back on. [Learn more](https://savannabrowser.com/docs/ler-depois.md)
 - **Download Manager**: List with pause, history and a folder per profile. Off: Saves to Downloads and shows it in Finder, no list.
 - **Unread Counter**: Number of new messages on the tab and folder, from the site's title and its notifications. Off: No number on tabs, and the title shows as the site wrote it.
+- **Duplicate Tabs**: Badge on a tab opened again at the same address, which closes the older copy with one click. Off: No badge on tabs opened twice. Organize Tabs still closes the duplicates.
 - **Site Notifications**: Site alerts in Notification Center while the tab is open. Off: Sites can't alert you, and no script goes into pages.
 - **Dark Mode for Websites**: Darkens the sites chosen with the moon in the address, or all of them, whether the Mac is light or dark. Off: No moon and no script in pages, and the site list is kept.
+- **Translate Pages**: A button in the address bar translates pages in other languages right on your Mac, with no AI and without sending the text anywhere, like in Safari. Off: No button and no script on pages, and translated pages go back to the original.
 - **Markdown Reader**: .md files open formatted, with tables, tasks, code, math and diagrams. Off: .md files show as plain text.
+- **Reader Mode**: Button in the address bar of pages with an article that shows just the text, without ads and menus, with theme, font and size. Off: No button, and no script looks for articles in pages.
 - **Chrome Extensions**: Chrome extensions in the profiles you choose, with a toolbar button and per-site permissions. Off: No extension runs, and they stay installed for when you turn it back on. [Learn more](https://savannabrowser.com/docs/extensoes.md)
+- **Handoff**: The front tab shows up on the iPhone and iPad on the same iCloud account to continue in Safari. Private windows are left out. Off: No tab shows up on your other devices, and what comes from Safari on the iPhone still opens here.
+- **Live Text in Images**: Right-click an image and Select Text in Image lets you copy its text, look up what it shows and lift the subject, all analyzed on your Mac. Off: Gone from the image right-click menu, and nothing is analyzed.
 - **Speed Test**: Measures internet download, upload and responsiveness with macOS networkQuality, with history. Off: Gone from the menu, and the history stays on disk.
 - **What's New**: The highlights of each new version show up the first time Savanna opens. Off: Doesn't open by itself, and What's New stays in the Help menu.
-- **Automatic Updates**: Looks for a new version at launch and once a day, downloads it on its own and swaps Savanna when it quits. Off: Nothing is checked on its own, and Check for Updates stays in the Savanna Browser menu.
+- **Automatic Updates**: Looks for a new version at launch and once a day, downloads it on its own and swaps Savanna when it quits. Off: Nothing is checked on its own, and Check for Updates stays in the Savanna menu.
 
 ## AI
 
@@ -40,6 +45,7 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Comment on Elements**: Numbered pins on page elements, each with your comment, sent to the AI at once. Off: No comment mode, and the pins leave the pages and the panel. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **Developer Mode**: In comments, change the element's CSS like in Figma, and right-click shows the element tree to pick a child. Off: Comments go back to text only, and right-click opens the usual menu. Needs **Comment on Elements**. [Learn more](https://savannabrowser.com/docs/painel-de-ia.md)
 - **AIs Use the Browser**: AIs read, click and fill in pages and organize your tabs, with your OK before sending, buying or deleting. Off: AIs don't click, fill in or touch your tabs.
+- **AI Cursor**: An arrow in each AI's color glides to where it clicks, types and scrolls, with its name beside it. Off: AIs act without the arrow, only with the outline where they acted. Needs **AIs Use the Browser**.
 - **Organize Tabs with AI**: The AI suggests folders for the profile's tabs, you preview them and apply with one click. Off: No organize button or menu, and the AI asks for OK in the simple dialog.
 - **Organize Bookmarks with AI**: In Manage Bookmarks, the AI suggests folders and names, and Savanna finds duplicates and broken links, with a preview and Undo. Off: No Organize with AI button in Manage Bookmarks.
 - **Help in AI**: The AI panel reads the Help Center when the question is about Savanna. Off: The AI answers without the articles, and the Help Center stays in the Help menu. [Learn more](https://savannabrowser.com/docs/central-de-ajuda.md)
@@ -57,6 +63,9 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **My Info in Forms**: Name, email, phone and address from your Contacts card right below fields that Smart Fields recognizes. Off: No suggestions in forms, and Contacts aren't read.
 - **Cards**: Cards saved in the Keychain, filled with Touch ID in card fields. Off: No suggestions in card fields, and cards stay in the Keychain.
 - **Camera and Microphone**: Only sites you allow open the camera and see your device list. Off: macOS asks for each site, and every site sees the device list.
+- **Links Without Tracking**: Removes tracking markers like utm, fbclid and gclid from the address before the page opens, like in Safari. Off: Addresses open as they came, with the tracking markers.
+- **Tracker Blocking**: Stops known trackers from the EasyPrivacy list on every site, like Safari's Tracking Prevention. Off: The list leaves memory and sites, and trackers load again.
+- **Privacy Report**: How many trackers blocking stopped on each site in the last 7 days, in the lock menu, in a modal and in a new tab card, like in Safari. Off: Nothing is counted, and what was already counted stays on disk.
 
 ## Video and Sound
 
@@ -66,7 +75,7 @@ Everything you can turn on and off in **Settings › Features**, in the order of
 - **Music and Spotify in the Player**: The player also shows and controls the Music and Spotify apps on your Mac. Off: The player shows only the music in your tabs, and Savanna does not listen to the apps.
 - **Per-Tab Volume**: Speaker on the tab playing sound, with volume and mute just for it. Off: No speaker on tabs, and pages go back to their own volume.
 - **Sound Badge**: Sound badge on the icon of a tab playing audio or video, and on the profile dot when the tab is in another profile. Off: No badge on icons or profiles.
-- **Real Sound in Icons**: Tab and player sound icons rise and fall with the volume of what plays. Asks for macOS Audio Recording permission. Off: Sound icons stay still, and Savanna does not listen to its own sound.
+- **Icons That Follow the Sound**: Tab and player sound icons rise and fall with what plays, measured inside the page. Where the site does not allow measuring, the wave moves on its own while it plays. Off: Sound icons stay still, and pages stop measuring the sound.
 - **Page Media**: The tab's images, videos and audio in a grid, to copy the address or download with the profile's session. Off: Gone from the menu and the tabs, and no script looks for media.
 - **Download Media**: Button on Hotmart, Circle, Upward and Altra course pages, and on YouTube, X and Instagram, with Download Video on hover, to download the videos with yt-dlp. Off: No button on courses or when hovering videos, and what was downloading stays paused. Needs **Download Manager**. [Learn more](https://savannabrowser.com/docs/cursos.md)
 - **Transcription**: The sound of a tab or meeting turns into text on your Mac, with no internet. Off: Gone from the tab menu, and nothing listens to Savanna's sound.

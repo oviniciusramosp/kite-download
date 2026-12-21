@@ -81,7 +81,7 @@
   const byId = new Map(tabs.map(t => [t.hash.slice(1), t]));
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('on', t === byId.get(e.target.id)));
-  }), { rootMargin: '-45% 0px -50% 0px' });
+  }), { rootMargin: '-30% 0px -69% 0px' });
   byId.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
   const f = document.getElementById('features'); if (f) spy.observe(f);
 })();
