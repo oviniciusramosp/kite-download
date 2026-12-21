@@ -28,6 +28,21 @@
     t.finished.finally(() => root.classList.remove('vt'));
   });
 
+  // Idioma: abre e fecha o menu. Fecha com Esc, com clique fora e ao escolher.
+  const lb = document.querySelector('.tp-langbtn'), menu = document.querySelector('.tp-menu');
+  const setOpen = open => { if (!lb) return; lb.setAttribute('aria-expanded', open); menu.hidden = !open; if (open) menu.querySelector('a')?.focus(); };
+  lb?.addEventListener('click', e => { e.stopPropagation(); setOpen(menu.hidden); });
+  menu?.querySelector('[aria-current]')?.addEventListener('click', e => { e.preventDefault(); setOpen(false); lb.focus(); });
+  document.addEventListener('click', e => { if (menu && !menu.hidden && !e.target.closest('.tp-lang')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (!menu || menu.hidden) return;
+    if (e.key === 'Escape') { setOpen(false); lb.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const it = [...menu.querySelectorAll('a')], i = it.indexOf(document.activeElement);
+      it[(i + (e.key === 'ArrowDown' ? 1 : it.length - 1)) % it.length].focus(); e.preventDefault();
+    }
+  });
+
   const top = document.querySelector('.top');
   let ticking = false;
   const onScroll = () => { ticking = false; top?.classList.toggle('scrolled', scrollY > 8); };
