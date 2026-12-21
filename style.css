@@ -147,13 +147,13 @@ main { margin-top: -64px; }
   margin: 40px auto 0; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow), 0 0 0 1px var(--line); scrollbar-width: none;
 }
-.tab {
+.tabs .tab {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
   font-size: 15px; font-weight: 600; color: var(--fg2); white-space: nowrap; transition: background-color .25s, color .25s;
 }
-.tab svg { width: 18px; height: 18px; }
-.tab:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.tab.on { color: var(--bg); background: var(--fg); }
+.tabs .tab svg { width: 18px; height: 18px; }
+.tabs .tab:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.tabs .tab.on { color: var(--bg); background: var(--fg); }
 
 /* Capítulos */
 .chapter { max-width: calc(var(--max) + 48px); margin: 0 auto; padding-top: 140px !important; }
@@ -255,7 +255,7 @@ footer nav a:hover { color: var(--fg); }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
-  .tab span { display: none; }
+  .tabs .tab span { display: none; }
   .track { gap: 32px; }
   .track li { font-size: 15px; }
   .film { border-radius: 18px; }

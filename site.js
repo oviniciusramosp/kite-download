@@ -65,7 +65,7 @@
   progress();
 
   // Aba do capítulo que está na tela.
-  const tabs = [...document.querySelectorAll('.tab')];
+  const tabs = [...document.querySelectorAll('nav.tabs .tab')];
   const byId = new Map(tabs.map(t => [t.hash.slice(1), t]));
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('on', t === byId.get(e.target.id)));

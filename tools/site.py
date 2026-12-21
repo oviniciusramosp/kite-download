@@ -4,6 +4,7 @@
 import re, os, sys, html, json
 from seo import head, app
 from topo import topo
+from cenas import cena, POR_PRINT
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DMG = 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg'
@@ -27,7 +28,10 @@ CROP = {
  '06-escuro': (1.25, 70, 20), '08b-player-aberto': (2.2, 84, 0), '05-opcoes-do-site': (2.0, 38, 10),
 }
 
-def shot(p, name, alt, eager=False):
+def shot(p, name, alt, eager=False, k='en'):
+    # Os argumentos com cena animada mostram a função acontecendo (tools/cenas.py) no lugar do print.
+    if name in POR_PRINT:
+        return cena(POR_PRINT[name], k, icon)
     z, x, y = CROP[name]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<figure class="shot" data-p style="--z:{z};--x:{x}%;--y:{y}%"><img src="{p}telas/{name}.webp" width="2880" height="1800" '
@@ -182,7 +186,7 @@ def page(k):
         _, name, h, d, pts = b
         lis = ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts)
         return (f'<div class="block{" flip" if n % 2 else ""}"><div class="copy" data-p><h3>{h[i]}</h3><p>{d[i]}</p><ul>{lis}</ul></div>'
-                f'{shot(p, name, h[i])}</div>')
+                f'{shot(p, name, h[i], k=k)}</div>')
 
     def chapter(cid):
         c = next(c for c in CHAPTERS if c[0] == cid)
@@ -195,7 +199,7 @@ def page(k):
             return f'<img src="{p}apps/{f}.png" alt="" width="56" height="56" loading="lazy">'
         return f'<span class="tile">{icon(ic or "app-window")}</span>'
     works = ''.join(f'<li><span class="ic">{app_icon(f, ic)}<i class="ok">{icon("check")}</i></span>{tr(n)}</li>' for f, ic, n in WORKS)
-    privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i])}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
+    privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i], k=k)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
     cells = lambda rows: '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in rows)
     mix = '\n'.join(f'<div class="side" data-p>{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
                     for ic, h, pts in MIX)
@@ -213,8 +217,10 @@ def page(k):
 <script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
 <link rel="stylesheet" href="{p}topo.css">
 <link rel="stylesheet" href="{p}style.css">
+<link rel="stylesheet" href="{p}cenas.css">
 <script src="{p}topo.js" defer></script>
 <script src="{p}site.js" defer></script>
+<script src="{p}cenas.js" defer></script>
 </head>
 <body>
 {topo(k, p, '', t['other'][0], 'home', VERSION, icon, DL)}
@@ -249,7 +255,7 @@ def page(k):
 </section>
 <section class="chapter" id="memory">
 {chapter('memory')}
-<div class="wide">{shot(p, '10-memoria', CHAPTERS[1][3][i])}</div>
+<div class="wide">{shot(p, '10-memoria', CHAPTERS[1][3][i], k=k)}</div>
 <div class="grid">
 {cells(MEMORY)}
 </div>
