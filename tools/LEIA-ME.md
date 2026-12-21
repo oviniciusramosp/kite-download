@@ -18,7 +18,7 @@ python3 tools/telas.py /pasta/com/os/prints   # os PNGs de 2880 x 1800 do Savann
 python3 tools/site.py
 ```
 
-Os prints saem do Kite compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto.
+Os prints saem do Savanna compilado como o `scripts/test-app.sh` faz, numa pasta de usuário temporária, em inglês, com o apple.com aberto.
 
 As cores seguem a paleta da Apple (#fbfbfd, #1d1d1f, #0071e3 e as do escuro), com o brilho âmbar do ícone atrás do título. O botão do topo troca entre claro e escuro e guarda a escolha; sem escolha, segue o Mac.
 

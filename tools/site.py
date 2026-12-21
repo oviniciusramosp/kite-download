@@ -102,8 +102,8 @@ STEPS = [
 FAQ = [
  (('Is Savanna free?', 'O Savanna é grátis?'),
   ('Yes, Savanna Browser is free while it is in beta. Download Savanna.dmg, drag Savanna to Applications and open it.', 'Sim, o Savanna Browser é grátis enquanto está em beta. Baixe o Savanna.dmg, arraste o Savanna para Aplicativos e abra.')),
- (('Is Savanna the same as Kite?', 'O Savanna é o mesmo que o Kite?'),
-  ('Yes. Kite is now called Savanna Browser. It updates by itself, and your profiles, tabs and logins stay where they are.', 'Sim. O Kite agora se chama Savanna Browser. Ele se atualiza sozinho, e os seus perfis, abas e logins continuam onde estão.')),
+ (('Does Savanna update itself?', 'O Savanna se atualiza sozinho?'),
+  ('Yes. New versions arrive on their own, and your profiles, tabs and logins stay where they are.', 'Sim. As versões novas chegam sozinhas, e os seus perfis, abas e logins continuam onde estão.')),
  (('Which Macs does it run on?', 'Em quais Macs ele roda?'),
   ('Macs with Apple silicon on macOS 14 or later. Chrome extensions need macOS 15.4 or later.', 'Macs com Apple silicon no macOS 14 ou mais recente. As extensões do Chrome pedem o macOS 15.4 ou mais recente.')),
  (('Do I need an AI subscription?', 'Preciso de uma assinatura de IA?'),
@@ -115,23 +115,23 @@ FAQ = [
 ]
 
 T = {
- 'en': dict(lang='en', title='Savanna Browser, the Light Web Browser for Mac', desc='Savanna Browser (formerly Kite) is a light, native web browser for Mac with separate profiles, AI with your own account and Meet notes. Free in beta.',
+ 'en': dict(lang='en', title='Savanna Browser, the Light Web Browser for Mac', desc='Savanna Browser is a light, native web browser for Mac with separate profiles, AI with your own account and Meet notes. Free in beta.',
    other=('pt/', 'pt-BR', 'Português'), docs='Docs', features='Features', faqn='FAQ', dl='Download', main='Download for Mac',
    h1='The Light Web Browser for Your Mac', sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
    req='Free in beta · macOS 14 or later · Apple silicon', sound='Watch With Sound', filmalt='Savanna Browser feature film',
    works='Works with what you already use', statement='Savanna isn’t just for browsing. It’s for everything around it.',
    yoursT='Make It Yours', stepsT='Up and Running in a Minute', faq='Questions', end='Make More of Every Tab', endS='Free while in beta. Updates itself.',
    theme='Light or Dark Theme', tag='The light web browser for Mac.',
-   credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.',
+   credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and a Wikipedia article, CC BY-SA 4.0.',
    ogalt='Savanna Browser icon next to its window on a Mac, with the title The Light Web Browser for Your Mac', p=''),
- 'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador Leve para Mac', desc='O Savanna Browser (antes Kite) é um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta e notas do Meet. Grátis no beta.',
+ 'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador Leve para Mac', desc='O Savanna Browser é um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta e notas do Meet. Grátis no beta.',
    other=('../', 'en', 'English'), docs='Documentação', features='Recursos', faqn='Perguntas', dl='Baixar', main='Baixar para Mac',
    h1='O Navegador Leve para o Seu Mac', sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
    req='Grátis no beta · macOS 14 ou mais recente · Apple silicon', sound='Ver com Som', filmalt='Filme dos recursos do Savanna Browser',
    works='Funciona com o que você já usa', statement='O Savanna não é só para navegar. É para tudo em volta disso.',
    yoursT='Do Seu Jeito', stepsT='Pronto em um Minuto', faq='Perguntas', end='Tire Mais de Cada Aba', endS='Grátis no beta. Se atualiza sozinho.',
    theme='Tema Claro ou Escuro', tag='O navegador leve para Mac.',
-   credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.',
+   credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e um artigo da Wikipédia em inglês, CC BY-SA 4.0.',
    ogalt='Ícone do Savanna Browser ao lado da janela dele num Mac, com o título O Navegador Leve para o Seu Mac', p='../'),
 }
 VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[0]
