@@ -4,16 +4,6 @@
   root.classList.add('js');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Tema: segue o Mac até a pessoa escolher. Escolher o mesmo do Mac volta a seguir o Mac.
-  const sys = matchMedia('(prefers-color-scheme: dark)');
-  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches;
-  document.querySelector('.theme')?.addEventListener('click', () => {
-    const next = dark() ? 'light' : 'dark';
-    if (next === (sys.matches ? 'dark' : 'light')) delete root.dataset.theme;
-    else root.dataset.theme = next;
-    try { root.dataset.theme ? localStorage.setItem('kite-theme', next) : localStorage.removeItem('kite-theme'); } catch (e) {}
-  });
-
   // Entradas ao rolar: cada bloco aparece uma vez.
   const seen = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
@@ -37,12 +27,10 @@
     });
   }
 
-  // O topo ganha a linha depois de rolar, e o filme cresce até o tamanho inteiro ao subir na tela.
-  const top = document.querySelector('.top');
+  // O filme cresce até o tamanho inteiro ao subir na tela.
   let ticking = false;
   const onScroll = () => {
     ticking = false;
-    top.classList.toggle('scrolled', scrollY > 8);
     if (film && !calm.matches) {
       const r = film.getBoundingClientRect();
       const t = Math.min(1, Math.max(0, 1 - (r.top - innerHeight * .2) / (innerHeight * .6)));

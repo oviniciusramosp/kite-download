@@ -4,15 +4,6 @@
   root.classList.add('js');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Tema claro ou escuro, a mesma escolha da página inicial.
-  var theme = document.querySelector('.theme');
-  if (theme) theme.addEventListener('click', function () {
-    var dark = !root.classList.contains('dark-on');
-    root.classList.toggle('dark-on', dark);
-    root.dataset.theme = dark ? 'dark' : 'light';
-    try { localStorage.setItem('kite-theme', root.dataset.theme); } catch (e) {}
-  });
-
   var header = document.querySelector('header');
   function headerHeight() { root.style.setProperty('--hh', header.offsetHeight + 'px'); }
   headerHeight();

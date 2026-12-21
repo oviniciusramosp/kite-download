@@ -236,6 +236,9 @@ def md_export(k, sid, meta, body):
 
 # ---------- Página ----------
 
+from topo import topo
+VERSION = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')).read().split('<small>Beta ')[1].split('<')[0]
+
 THEME = "(function(){var r=document.documentElement,m;try{m=localStorage.getItem('kite-theme')}catch(e){}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')})()"
 
 def page(k, secs):
@@ -266,14 +269,13 @@ def page(k, secs):
 {seo.head(k, {'en': 'docs/', 'pt': 'pt/docs/'}, t['title'], t['desc'], r, f'og-docs-{k}.png', t['ogalt'], seo.docs(k, t['title'], t['desc'], [(sid, secs[sid][0]['titulo']) for _, ids in NAV for sid in ids]))}
 <link rel="alternate" type="text/markdown" title="llms.txt" href="{r}llms.txt">
 <script>{THEME}</script>
+<link rel="stylesheet" href="{r}topo.css">
 <link rel="stylesheet" href="{r}docs.css">
+<script src="{r}topo.js" defer></script>
 <script src="{r}docs.js" defer></script>
 </head>
 <body id="top" data-copied="{t['copied']}">
-<header>
-<a class="brand" href="{r}{'pt/' if k == 'pt' else ''}"><img src="{r}icon.png" alt="" width="40" height="40">Savanna <span>{t['docs']}</span></a>
-<nav><a class="btn hide-s" href="{r}{'pt/' if k == 'pt' else ''}">{t['home']}</a><a class="btn" href="{other[0]}" hreflang="{other[1]}" lang="{other[1]}">{other[2]}</a><button class="btn theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn quiet dl" href="{t['zip']}">{icon('download')}<span class="hide-s">{t['dl']}</span></a></nav>
-</header>
+{topo(k, r, '../', other[0], 'docs', VERSION, icon, icon('download'))}
 <div class="hero">
 <h1>{t['h1']}<b>.</b></h1>
 <p>{t['sub']}</p>
