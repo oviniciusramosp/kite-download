@@ -1,9 +1,11 @@
 # Gera index.html (en) e pt/index.html do site de download a partir de um modelo só.
-# O tour mostra os prints reais do Savanna (antes Kite) dentro do MacBook (telas/, feitas pelo tools/telas.py), e o demo.js troca e aproxima a câmera.
+# Estrutura no padrão do shotbase.com: o filme no topo, logo depois do título e do botão de baixar,
+# e depois os argumentos do produto, cada um com um print real do Savanna (telas/*.webp).
 import re, os, sys, html, json
 from seo import head, app
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+DMG = 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg'
 
 def paths(n, kind='outline'):
     s = open(ICD + kind + '/' + n + '.svg').read()
@@ -17,72 +19,91 @@ def filled(n):
 
 DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2M7 11l5 5l5 -5M12 4l0 12"/></svg>'
 
-# Cada cena do tour: ícone, nome, frase curta e os passos. Cada passo é um print da janela (telas/*.webp)
-# e, se houver, o ponto onde o cursor clica antes dele aparecer (x e y de 0 a 1 dentro da janela de 1440 x 900).
-P = lambda x, y: (round(x / 1440, 4), round(y / 900, 4))
-TOUR = [
- ('profiles', 'user-circle', ('Separate Profiles', 'Perfis Separados'),
-  ('Each one with its own tabs, logins and color. Switch with one click.', 'Cada um com suas abas, logins e cor. Troque com um clique.'),
-  [('01-janela', None), ('02-perfis', P(125, 844)), ('02b-perfis', P(139, 844))]),
- ('ai', 'sparkles', ('AI With Your Own Account', 'IA com a Sua Conta'),
-  ('Claude Code and Codex next to the page, with the subscription you already have.', 'Claude Code e Codex ao lado da página, com a assinatura que você já tem.'),
-  [('01-janela', None), ('03-ia', P(1411, 26))]),
- ('groups', 'folders', ('Tab Groups', 'Grupos de Abas'),
-  ('Folders and subfolders for your tabs, or let the AI sort them for you.', 'Pastas e subpastas para as abas, ou deixe a IA arrumar para você.'),
-  [('01-janela', None), ('04-grupos', P(233, 494))]),
- ('memory', 'cpu', ('Light on Memory', 'Leve na Memória'),
-  ('Idle tabs hibernate, and what you switch off gives its memory back.', 'Abas paradas hibernam, e o que você desliga devolve a memória.'),
-  [('01-janela', None), ('10-memoria', None)]),
- ('meet', 'microphone', ('Meet Notes', 'Notas do Meet'),
-  ('Captions and notes from every call, with minutes and tasks written by the AI.', 'Legendas e notas de cada reunião, com ata e tarefas escritas pela IA.'),
-  [('01-janela', None), ('11-notas-meet', None)]),
- ('dark', 'moon', ('Dark Mode for Every Site', 'Modo Escuro em Todo Site'),
-  ('Even the sites that never had one, set per site.', 'Até nos sites que nunca tiveram, ajustado por site.'),
-  [('06-escuro', None)]),
- ('block', 'shield-check', ('Ad and Tracker Blocking', 'Bloqueio de Anúncios'),
-  ('Built in with the WebKit blocker, with options for each site.', 'Já vem pronto, com o bloqueador do WebKit e opções para cada site.'),
-  [('01-janela', None), ('05-opcoes-do-site', P(582, 26)), ('07-bloqueio', None)]),
- ('music', 'music', ('Music Player', 'Player de Música'),
-  ('A pill in the top bar for your tabs, Spotify and Music.', 'Uma pílula na barra do topo para as abas, o Spotify e o Music.'),
-  [('01-janela', None), ('08-player-pilula', None), ('08b-player-aberto', P(1111, 26))]),
- ('private', 'fingerprint', ('Touch ID for Private Windows', 'Touch ID nas Janelas Privadas'),
-  ('Nothing saved, and locked when you step away.', 'Nada fica salvo, e trancam quando você sai.'),
-  [('09-privada', None), ('09b-privada-trancada', None)]),
-]
-MENU = {'en': ['File', 'Edit', 'View', 'History', 'Profiles', 'Window', 'Help'], 'pt': ['Arquivo', 'Editar', 'Visualizar', 'Histórico', 'Perfis', 'Janela', 'Ajuda']}
-CLOCK = {'en': 'Fri Dec 18  9:41 AM', 'pt': 'sex. 18 de dez.  9:41'}
+# Recorte de cada print (2880 x 1800): zoom e o ponto que fica parado (x e y de 0 a 100), para a parte que importa aparecer grande.
+CROP = {
+ '02b-perfis': (1.9, 0, 0), '04-grupos': (2.0, 0, 20), '03-ia': (1.9, 100, 0), '11-notas-meet': (1.9, 100, 0),
+ '09b-privada-trancada': (1.5, 50, 50), '07-bloqueio': (1.7, 22, 30), '10-memoria': (1.7, 66, 56),
+ '06-escuro': (1.25, 70, 20), '08b-player-aberto': (2.2, 84, 0), '05-opcoes-do-site': (2.0, 38, 10),
+}
 
-# Cartões numerados do carrossel. Os palcos são a interface do Kite redesenhada em vetor (tools/cartoes.py), animada pelo cartoes.js.
-MORE = [
- ('opcoes', ('Options for Each Site', 'Opções de Cada Site'),
-  ('Zoom, dark mode, ad blocking and permissions, one click away from the address bar.', 'Zoom, modo escuro, bloqueio e permissões, a um clique da barra de endereço.')),
- ('player', ('Media in the Top Bar', 'Mídia na Barra do Topo'),
-  ('Music or video playing in a tab turns into a pill. Click it for the full player.', 'Música ou vídeo tocando numa aba vira uma pílula. Clique para abrir o player.')),
- ('ia', ('Ask About the Page', 'Pergunte Sobre a Página'),
-  ('The AI reads the page you are on and answers right next to it.', 'A IA lê a página aberta e responde bem ao lado dela.')),
- ('meet', ('Meet Notes, Live', 'Notas do Meet ao Vivo'),
-  ('Every line of the call lands in the panel while you talk, ready for the minutes.', 'Cada fala da reunião chega ao painel enquanto vocês conversam, pronta para a ata.')),
- ('privada', ('Locked When You Step Away', 'Trancada Quando Você Sai'),
-  ('Private windows cover themselves and only come back with Touch ID.', 'As janelas privadas se cobrem e só voltam com o Touch ID.')),
- ('memoria', ('Memory You Can See', 'Memória à Vista'),
-  ('See what Savanna uses right now and free it with one click.', 'Veja quanto o Savanna usa agora e libere com um clique.')),
-]
-from cartoes import build as cartoes
+def shot(p, name, alt, eager=False):
+    z, x, y = CROP[name]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<figure class="shot" style="--z:{z};--x:{x}%;--y:{y}%"><img src="{p}telas/{name}.webp" width="2880" height="1800" '
+            f'alt="{html.escape(alt)}" {load}></figure>')
 
-LIGHT = [
- ('cpu', ('Light on Memory', 'Leve na Memória'),
-  ('Idle tabs hibernate and give memory back, and a feature you switch off uses nothing at all.', 'Abas paradas hibernam e devolvem a memória, e um recurso desligado não gasta nada.')),
- ('shield-check', ('Ads and Trackers, Blocked', 'Anúncios e Rastreadores Bloqueados'),
+# Capítulos da página: a âncora, o ícone da aba, o nome da aba e o título da seção.
+CHAPTERS = [
+ ('profiles', 'user-circle', ('Profiles', 'Perfis'), ('Every Part of Your Life in Its Own Profile', 'Cada Parte da Sua Vida no Seu Perfil')),
+ ('ai', 'sparkles', ('AI', 'IA'), ('Your Own AI, Right Next to the Page', 'A Sua IA, Bem ao Lado da Página')),
+ ('meetings', 'microphone', ('Meetings', 'Reuniões'), ('Meetings That Write Their Own Notes', 'Reuniões Que Escrevem as Próprias Notas')),
+ ('privacy', 'shield-check', ('Privacy', 'Privacidade'), ('Private by Default. Locked When You Step Away.', 'Privado por Padrão. Trancado Quando Você Sai.')),
+ ('light', 'feather', ('Light', 'Leveza'), ('Light on Memory. Native to Your Mac.', 'Leve na Memória. Nativo do Seu Mac.')),
+]
+
+# Blocos com print: capítulo, print, título, frase e três pontos.
+BLOCKS = [
+ ('profiles', '02b-perfis', ('Separate Profiles', 'Perfis Separados'),
+  ('Work, home and side projects never mix. Each profile keeps its own tabs, logins and color.', 'Trabalho, casa e projetos nunca se misturam. Cada perfil tem as próprias abas, logins e cor.'),
+  [('Switch with one click at the bottom of the sidebar', 'Troque com um clique no pé da barra lateral'),
+   ('Cookies and sessions kept apart, so two accounts live side by side', 'Cookies e sessões separados, duas contas lado a lado'),
+   ('A color for each profile, so you always know where you are', 'Uma cor para cada perfil, para saber sempre onde você está')]),
+ ('profiles', '04-grupos', ('Tab Groups That Stay Tidy', 'Grupos de Abas Sempre Arrumados'),
+  ('Folders and subfolders for your tabs, pinned sites on top, and an AI that sorts the mess for you.', 'Pastas e subpastas para as abas, sites fixos no topo e uma IA que arruma a bagunça para você.'),
+  [('Drag tabs into folders, or ask the AI to organize them', 'Arraste abas para pastas, ou peça para a IA organizar'),
+   ('Unread counters on Gmail, Slack and WhatsApp tabs', 'Contador de não lidos nas abas do Gmail, Slack e WhatsApp'),
+   ('Read Later keeps what you want to see, then closes the tab', 'Ler Depois guarda o que você quer ver e fecha a aba')]),
+ ('ai', '03-ia', ('Ask About the Page', 'Pergunte Sobre a Página'),
+  ('Claude Code and Codex open beside the page, with the subscription you already pay for.', 'Claude Code e Codex abertos ao lado da página, com a assinatura que você já paga.'),
+  [('Summaries, answers and translations of the page you are on', 'Resumos, respostas e traduções da página aberta'),
+   ('Act on the Page fills forms and clicks for you, only when you allow it', 'Agir na Página preenche e clica por você, só quando você deixa'),
+   ('Also works with Apple Intelligence or your own API keys', 'Também funciona com a Apple Intelligence ou as suas chaves de API')]),
+ ('meetings', '11-notas-meet', ('Meet Notes, Live', 'Notas do Meet ao Vivo'),
+  ('Every line of the call lands in the panel while you talk. When it ends, the AI writes the minutes and the tasks.', 'Cada fala da reunião chega ao painel enquanto vocês conversam. No fim, a IA escreve a ata e as tarefas.'),
+  [('Transcription on your Mac for calls without captions', 'Transcrição no Mac para reuniões sem legenda'),
+   ('Your calendar in the sidebar, with Join in the right profile', 'A agenda na barra lateral, com Entrar no perfil certo'),
+   ('In-person notes, dictated and turned into Markdown', 'Notas presenciais, ditadas e viradas em Markdown')]),
+]
+
+# Os dois cartões lado a lado de Privacidade.
+PRIVACY = [
+ ('09b-privada-trancada', ('Touch ID for Private Windows', 'Touch ID nas Janelas Privadas'),
+  ('Nothing is saved, and the window covers itself when you step away.', 'Nada fica salvo, e a janela se cobre quando você sai.')),
+ ('07-bloqueio', ('Ads and Trackers, Blocked', 'Anúncios e Rastreadores Bloqueados'),
   ('The WebKit content blocker, the same as Safari, built in and set per site.', 'O bloqueador do WebKit, o mesmo do Safari, já vem pronto e se ajusta por site.')),
- ('brand-swift', ('Native, Not Chromium', 'Nativo, Sem Chromium'),
-  ('Written in Swift with WebKit, the same engine as Safari. No Electron, no hidden copy of Chrome.', 'Feito em Swift com o WebKit, o mesmo motor do Safari. Sem Electron e sem um Chrome escondido.'))
+]
+
+# Grade de seis da Leveza, embaixo do print de memória.
+LIGHT = [
+ ('zzz', ('Tabs That Hibernate', 'Abas Que Hibernam'), ('Tabs you are not using sleep and give their memory back.', 'Abas paradas dormem e devolvem a memória.')),
+ ('toggle-left', ('Off Means Off', 'Desligado É Desligado'), ('A feature you switch off uses nothing at all.', 'Um recurso desligado não gasta nada.')),
+ ('brand-swift', ('Native, Not Chromium', 'Nativo, Sem Chromium'), ('Swift and WebKit, the engine of Safari. No Electron.', 'Swift e WebKit, o motor do Safari. Sem Electron.')),
+ ('gauge', ('Memory You Can See', 'Memória à Vista'), ('See what Savanna uses right now and free it in one click.', 'Veja quanto o Savanna usa agora e libere com um clique.')),
+ ('ruler-measure', ('Limits per Site', 'Limite por Site'), ('Heavy sites reload before they slow your Mac down.', 'Sites pesados recarregam antes de pesar no Mac.')),
+ ('lock', ('Your Data Stays Here', 'Seus Dados Ficam Aqui'), ('Profiles live on your Mac and passwords go to the Keychain.', 'Os perfis ficam no Mac e as senhas vão para o Chaveiro.')),
+]
+
+# Três cartões de "Do Seu Jeito".
+YOURS = [
+ ('06-escuro', ('Dark Mode on Every Site', 'Modo Escuro em Todo Site'), ('Even the sites that never had one.', 'Até nos sites que nunca tiveram.')),
+ ('08b-player-aberto', ('Music in the Top Bar', 'Música na Barra do Topo'), ('A pill for your tabs, Spotify and Music.', 'Uma pílula para as abas, o Spotify e o Music.')),
+ ('05-opcoes-do-site', ('Options for Each Site', 'Opções de Cada Site'), ('Zoom, permissions and blocking from the lock.', 'Zoom, permissões e bloqueio pelo cadeado.')),
+]
+
+# Funciona com o que a pessoa já usa (a faixa de "logos" do topo, em texto).
+WORKS = ['Claude Code', 'Codex', 'Apple Intelligence', ('Chrome Extensions', 'Extensões do Chrome'), 'Safari', 'Arc', 'Google Meet', 'Telegram']
+
+STEPS = [
+ (('Download and Drag', 'Baixe e Arraste'), ('Open Savanna.dmg and drag Savanna to Applications. No account to create.', 'Abra o Savanna.dmg e arraste o Savanna para Aplicativos. Sem conta para criar.')),
+ (('Bring Your Bookmarks', 'Traga os Favoritos'), ('Import from Safari, Chrome, Arc, Brave, Edge or Vivaldi into the profile you choose.', 'Importe do Safari, Chrome, Arc, Brave, Edge ou Vivaldi para o perfil que escolher.')),
+ (('Connect Your AI', 'Conecte a Sua IA'), ('Optional. Savanna finds Claude Code and Codex already signed in on your Mac.', 'Opcional. O Savanna acha o Claude Code e o Codex que já estão no seu Mac.')),
 ]
 
 FAQ = [
  (('Is Savanna free?', 'O Savanna é grátis?'),
   ('Yes, Savanna Browser is free while it is in beta. Download Savanna.dmg, drag Savanna to Applications and open it.', 'Sim, o Savanna Browser é grátis enquanto está em beta. Baixe o Savanna.dmg, arraste o Savanna para Aplicativos e abra.')),
- (('Is Savanna the same as Kite?', 'O Savanna é o mesmo que o Kite?'),
-  ('Yes. Kite is now called Savanna Browser. It updates by itself, and your profiles, tabs and logins stay where they are.', 'Sim. O Kite agora se chama Savanna Browser. Ele se atualiza sozinho, e os seus perfis, abas e logins continuam onde estão.')),
+ (('Does Savanna update itself?', 'O Savanna se atualiza sozinho?'),
+  ('Yes. New versions arrive on their own, and your profiles, tabs and logins stay where they are.', 'Sim. As versões novas chegam sozinhas, e os seus perfis, abas e logins continuam onde estão.')),
  (('Which Macs does it run on?', 'Em quais Macs ele roda?'),
   ('Macs with Apple silicon on macOS 14 or later. Chrome extensions need macOS 15.4 or later.', 'Macs com Apple silicon no macOS 14 ou mais recente. As extensões do Chrome pedem o macOS 15.4 ou mais recente.')),
  (('Do I need an AI subscription?', 'Preciso de uma assinatura de IA?'),
@@ -93,163 +114,142 @@ FAQ = [
   ('On your Mac. Each profile keeps its own cookies and logins apart, and passwords go to the Keychain.', 'No seu Mac. Cada perfil guarda os próprios cookies e logins, e as senhas vão para o Chaveiro.')),
 ]
 
-GROUPS = [
- ('world', 'Browsing', 'Navegação', [
-  ('Read Later', 'Ler Depois'), ('Site Options', 'Opções do Site'), ('Unread Counter', 'Contador de Não Lidos'),
-  ('Sound Badge on Tabs', 'Selo de Som nas Abas'), ('Per-Tab Volume', 'Volume por Aba'), ('Memory Limit', 'Limite de Memória'),
-  ('Double-Click to Rename', 'Renomear com Duplo Clique'), ('Bookmarks Bar', 'Barra de Favoritos'), ('Manage Bookmarks', 'Gerenciar Favoritos'),
-  ('Markdown Reader', 'Leitor de Markdown'), ('Picture in Picture', 'Imagem Sobre Imagem'), ('Page Media', 'Mídias da Página'),
-  ('Speed Test', 'Teste de Velocidade'), ('Site Notifications', 'Notificações dos Sites'), ('Your CSS and JavaScript', 'Seu CSS e JavaScript')]),
- ('sparkles', 'AI', 'IA', [
-  ('Floating AI Button', 'Botão Flutuante de IA'), ('Act on the Page', 'Agir na Página'), ('AI Suggestions for Each Site', 'Sugestões da IA Para Cada Site'),
-  ('Attachments', 'Anexos'), ('Reply to the AI', 'Responder à IA'), ('Dictation', 'Ditado'), ('Comment on Elements', 'Comentar Elementos'),
-  ('Organize Tabs with AI', 'Organizar Abas com IA'), ('Organize Bookmarks with AI', 'Organizar Favoritos com IA'),
-  ('Chats Outside Savanna', 'Conversas Fora do Savanna'), ('AI Usage', 'Consumo das IAs'), ('Telegram Bots', 'Bots do Telegram'),
-  ('MCP Server', 'Servidor MCP'), ('Siri and Shortcuts', 'Siri e Atalhos')]),
- ('calendar', 'Meetings and Your Day', 'Reuniões e o Seu Dia', [
-  ('Meetings Without Captions', 'Reunião sem Legendas'), ('Transcription on Your Mac', 'Transcrição no Mac'), ('In-Person Notes', 'Notas Presenciais'),
-  ('Calendar', 'Agenda'), ('Next Event', 'Próximo Evento'), ('Tasks', 'Tarefas'), ('Remind Me of This Tab', 'Lembrar Desta Aba'),
-  ('Personal Dashboard', 'Painel Pessoal'), ('Download Course Lessons', 'Baixar Aulas de Cursos')]),
- ('lock', 'Privacy and Sign In', 'Privacidade e Login', [
-  ('Decoy Password', 'Senha de Fachada'), ('Open Link in Private Window', 'Abrir Link em Janela Privada'), ('Passwords at Sign In', 'Senhas no Login'),
-  ('Smart Fields', 'Campos Inteligentes'), ('My Info in Forms', 'Meus Dados nos Formulários'), ('Cards With Touch ID', 'Cartões com Touch ID')]),
- ('adjustments', 'Make It Yours', 'Do Seu Jeito', [
-  ('App Icon', 'Ícone do App'), ('English, Portuguese and Spanish', 'Português, Inglês e Espanhol'), ('Help Center', 'Central de Ajuda'),
-  ('What\'s New', 'Novidades'), ('Report a Bug', 'Reportar Bug')]),
-]
-
 T = {
- 'en': dict(lang='en', title='Savanna Browser, the Light Web Browser for Mac', desc='Savanna Browser (formerly Kite) is a light, native web browser for Mac with separate profiles, AI with your own account and Meet notes. Free in beta.',
-   other=('pt/', 'pt-BR', 'Português'), docs='Docs', dl='Download', h1='The Light Web Browser for <span>Your <mark>Mac</mark></span>', main='Download for Mac',
-   sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
-   req='macOS 14 or later, Apple silicon. No account required.', alt='Savanna Browser on a MacBook Pro, showing its features one by one',
-   tour='Savanna features', theme='Light or Dark Theme', pause='Pause', play='Play',
-   moreT='More Ways to Make It Yours', prev='Previous', next='Next',
-   lightT='Built to Stay Light', lightS='Hibernating tabs, a built-in blocker and native code keep Savanna quick on any Mac.', film='See Savanna in Motion', filmalt='Savanna Browser feature film', faq='Questions', more='Everything in Savanna',
-   end='Ready to Explore?',
-   credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and Kite, on Wikipedia, CC BY-SA 4.0.', ogalt='Savanna Browser icon next to its window on a Mac, with the title The Light Web Browser for Your Mac', p=''),
- 'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador Leve para Mac', desc='O Savanna Browser (antes Kite) é um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta e notas do Meet. Grátis no beta.',
-   other=('../', 'en', 'English'), docs='Documentação', dl='Baixar', h1='O Navegador Leve para <span>o Seu <mark>Mac</mark></span>', main='Baixar para Mac',
-   sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
-   req='macOS 14 ou mais recente, com Apple silicon. Não precisa de conta.', alt='O Savanna Browser num MacBook Pro, mostrando os recursos um a um',
-   tour='Recursos do Savanna', theme='Tema Claro ou Escuro', pause='Pausar', play='Continuar',
-   moreT='Mais Jeitos de Usar o Savanna', prev='Anterior', next='Próximo',
-   lightT='Feito para Continuar Leve', lightS='Abas que hibernam, bloqueio embutido e código nativo deixam o Savanna rápido em qualquer Mac.', film='Veja o Savanna em Movimento', filmalt='Filme dos recursos do Savanna Browser', faq='Perguntas', more='Tudo no Savanna',
-   end='Pronto para Explorar?',
-   credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e Kite, na Wikipédia em inglês, CC BY-SA 4.0.', ogalt='Ícone do Savanna Browser ao lado da janela dele num Mac, com o título O Navegador Leve para o Seu Mac', p='../'),
+ 'en': dict(lang='en', title='Savanna Browser, the Light Web Browser for Mac', desc='Savanna Browser is a light, native web browser for Mac with separate profiles, AI with your own account and Meet notes. Free in beta.',
+   other=('pt/', 'pt-BR', 'Português'), docs='Docs', features='Features', faqn='FAQ', dl='Download', main='Download for Mac',
+   h1='The Light Web Browser for Your Mac', sub='Native, fast and calm. Profiles that keep to themselves, and your own AI right next to the page.',
+   req='Free in beta · macOS 14 or later · Apple silicon', sound='Watch With Sound', filmalt='Savanna Browser feature film',
+   works='Works with what you already use', statement='Savanna isn’t just for browsing. It’s for everything around it.',
+   yoursT='Make It Yours', stepsT='Up and Running in a Minute', faq='Questions', end='Make More of Every Tab', endS='Free while in beta. Updates itself.',
+   theme='Light or Dark Theme', tag='The light web browser for Mac.',
+   credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and a Wikipedia article, CC BY-SA 4.0.',
+   ogalt='Savanna Browser icon next to its window on a Mac, with the title The Light Web Browser for Your Mac', p=''),
+ 'pt': dict(lang='pt-BR', title='Savanna Browser, o Navegador Leve para Mac', desc='O Savanna Browser é um navegador nativo e leve para Mac, com perfis separados, IA com a sua conta e notas do Meet. Grátis no beta.',
+   other=('../', 'en', 'English'), docs='Documentação', features='Recursos', faqn='Perguntas', dl='Baixar', main='Baixar para Mac',
+   h1='O Navegador Leve para o Seu Mac', sub='Nativo, rápido e tranquilo. Perfis que não se misturam, e a sua IA bem ao lado da página.',
+   req='Grátis no beta · macOS 14 ou mais recente · Apple silicon', sound='Ver com Som', filmalt='Filme dos recursos do Savanna Browser',
+   works='Funciona com o que você já usa', statement='O Savanna não é só para navegar. É para tudo em volta disso.',
+   yoursT='Do Seu Jeito', stepsT='Pronto em um Minuto', faq='Perguntas', end='Tire Mais de Cada Aba', endS='Grátis no beta. Se atualiza sozinho.',
+   theme='Tema Claro ou Escuro', tag='O navegador leve para Mac.',
+   credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e um artigo da Wikipédia em inglês, CC BY-SA 4.0.',
+   ogalt='Ícone do Savanna Browser ao lado da janela dele num Mac, com o título O Navegador Leve para o Seu Mac', p='../'),
 }
 VERSION = open(SITE + '/index.html').read().split('<small>Beta ')[1].split('<')[0]
 
 def page(k):
     t = T[k]; i = 0 if k == 'en' else 1; p = t['p']
-    cta = f'<div class="cta"><a class="btn main" href="https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
-    chips = '\n'.join(
-        f'<button class="chip" type="button" role="tab" title="{name[i]}" data-scene="{s}" aria-selected="{"true" if n == 0 else "false"}">{icon(ic)}<span>{name[i]}</span><i class="bar"></i></button>'
-        for n, (s, ic, name, d, *_) in enumerate(TOUR))
-    caps = '\n'.join(f'<div class="cap" data-scene="{s}"{"" if n == 0 else " hidden"}><h2>{name[i]}</h2><p>{d[i]}</p></div>' for n, (s, ic, name, d, *_) in enumerate(TOUR))
-    S = cartoes(icon, filled, k)
-    def card(n, kd, name, d):
-        return (f'<article class="card" data-kind="{kd}"><span class="num">{n + 1:02d}</span><h3>{name[i]}</h3><p>{d[i]}</p>'
-                f'<div class="stage" aria-hidden="true"><div class="st">{S[kd]}</div></div></article>')
-    cards = '\n'.join(card(n, kd, name, d) for n, (kd, name, d) in enumerate(MORE))
-    # Ícone de vidro em 3D: a mesma figura repetida em camadas, girando (o CSS faz o volume e o brilho).
-    VID = {'cpu': 'chip', 'shield-check': 'shield', 'brand-swift': 'swift'}
-    light = '\n'.join(f'<div class="lt"><div class="ltstage"><canvas data-vidro="{VID[ic]}" aria-hidden="true"></canvas></div><div class="lttext"><h3>{name[i]}</h3><p>{d[i]}</p></div></div>' for ic, name, d in LIGHT)
+    tr = lambda x: x if isinstance(x, str) else x[i]
+    cta = f'<div class="cta"><a class="btn main" href="{DMG}">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
+
+    def block(n, b):
+        _, name, h, d, pts = b
+        lis = ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts)
+        return (f'<div class="block{" flip" if n % 2 else ""} reveal"><div class="copy"><h3>{h[i]}</h3><p>{d[i]}</p><ul>{lis}</ul></div>'
+                f'{shot(p, name, h[i])}</div>')
+
+    def chapter(cid):
+        c = next(c for c in CHAPTERS if c[0] == cid)
+        return f'<div class="chead reveal"><span class="kicker">{icon(c[1])}{c[2][i]}</span><h2>{c[3][i]}</h2></div>'
+
+    blocks = {cid: '\n'.join(block(n, b) for n, b in enumerate(x for x in BLOCKS if x[0] == cid)) for cid, *_ in CHAPTERS}
+    tabs = ''.join(f'<a class="tab" href="#{c}" aria-label="{n[i]}">{icon(ic)}<span>{n[i]}</span></a>' for c, ic, n, _ in CHAPTERS)
+    works = ''.join(f'<span>{tr(w)}</span>' for w in WORKS)
+    privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i])}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
+    light = '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in LIGHT)
+    yours = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i])}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in YOURS)
+    steps = '\n'.join(f'<li class="reveal"><span class="n">{n + 1:02d}</span><h3>{h[i]}</h3><p>{d[i]}</p></li>' for n, (h, d) in enumerate(STEPS))
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
-    groups = '\n'.join(
-        f'<div class="group"><h3>{icon(n)}{(en, pt)[i]}</h3><div class="chips">' + ''.join(f'<span>{html.escape(x[i], quote=False)}</span>' for x in items) + '</div></div>'
-        for n, en, pt, items in GROUPS)
-    seen = []
-    for *_, steps in TOUR:
-        seen += [x for x, _ in steps if x not in seen]
-    shots = '\n'.join(
-        f'<img class="shot{" on" if n == 0 else ""}" {"src" if n == 0 else "data-src"}="{p}telas/{x}.webp" width="2880" height="1800" alt=""{" fetchpriority=high" if n == 0 else ""}>'
-        for n, x in enumerate(seen))
-    menu = ''.join(f'<span>{m}</span>' for m in MENU[k])
-    demo = dict(scenes=[dict(id=s, steps=st) for s, ic, nm, d, st in TOUR], pause=t['pause'], play=t['play'])
     seo = head(k, {'en': '', 'pt': 'pt/'}, t['title'], t['desc'], p, f'og-{k}.png', t['ogalt'],
                app(k, t['desc'], VERSION, [(q[i], a[i]) for q, a in FAQ]))
-    data = json.dumps(demo, ensure_ascii=False, separators=(',', ':'))
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {seo}
-<script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')}})()</script>
+<script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
 <link rel="stylesheet" href="{p}style.css">
-<link rel="stylesheet" href="{p}cartoes.css">
-<script src="{p}vendor/motion.js" defer></script>
-<script src="{p}demo.js" defer></script>
-<script src="{p}cartoes.js" defer></script>
-<script src="{p}vidro.js" defer></script>
+<script src="{p}site.js" defer></script>
 </head>
 <body>
-<header>
-<div class="brand"><img src="{p}icon.png" alt="" width="40" height="40">Savanna <small>Beta {VERSION}</small></div>
-<nav><button class="btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn" href="docs/">{t['docs']}</a><a class="btn" href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a><a class="btn quiet dl" href="https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg">{DL}{t['dl']}</a></nav>
+<header class="top">
+<a class="brand" href="./"><img src="{p}icon.png" alt="" width="32" height="32">Savanna <small>Beta {VERSION}</small></a>
+<nav class="links"><a href="#features">{t['features']}</a><a href="#faq">{t['faqn']}</a><a href="docs/">{t['docs']}</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></nav>
+<div class="actions"><button class="icon-btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn small" href="{DMG}">{DL}{t['dl']}</a></div>
 </header>
 <main>
-<section class="tour" aria-label="{t['tour']}">
-<div class="pin">
-<div class="intro">
+<section class="hero">
+<div class="glow" aria-hidden="true"></div>
+<img class="appicon" src="{p}icon.png" alt="" width="72" height="72">
 <h1>{t['h1']}</h1>
 <p class="sub">{t['sub']}</p>
 {cta}
-</div>
-<div class="mac" role="img" aria-label="{t['alt']}">
-<img class="mesa" src="{p}telas/mesa.webp" width="2840" height="1893" alt="">
-<div class="menubar"><b>Savanna Browser</b>{menu}<span class="mr">{icon('search')}{icon('wifi')}{icon('battery-3')}<span>{CLOCK[k]}</span></span></div>
-<div class="win">
-{shots}
-</div>
-<svg class="cursor" viewBox="0 0 24 32" aria-hidden="true"><path d="M3.5 2.5v22.2l5.3-5.1 3.6 8.4 3.9-1.7-3.6-8.2h7.4z"/></svg>
-</div>
-<div class="dock">
-<div class="picker">
-<div class="chiprow" role="tablist">
-{chips}
-</div>
-<button class="playpause" type="button" aria-label="{t['pause']}">{filled('player-pause')}{filled('player-play')}</button>
-</div>
-<div class="caps" aria-live="polite">
-{caps}
-</div>
-</div>
+<div class="film">
+<video src="{p}film-{k}.mp4" poster="{p}film-{k}.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="{t['filmalt']}"></video>
+<button class="sound" type="button">{filled('player-play')}<span>{t['sound']}</span></button>
 </div>
 </section>
-<section class="more">
-<div class="more-head"><h2 class="title">{t['moreT']}</h2><div class="arrows"><button class="arrow" type="button" data-dir="-1" aria-label="{t['prev']}">{icon('chevron-left')}</button><button class="arrow" type="button" data-dir="1" aria-label="{t['next']}">{icon('chevron-right')}</button></div></div>
-<div class="track">
-{cards}
+<section class="works">
+<p>{t['works']}</p>
+<div class="names">{works}</div>
+</section>
+<section class="statement" id="features">
+<h2 class="reveal">{t['statement']}</h2>
+<nav class="tabs" aria-label="{t['features']}">{tabs}</nav>
+</section>
+<section class="chapter" id="profiles">
+{chapter('profiles')}
+{blocks['profiles']}
+</section>
+<section class="chapter" id="ai">
+{chapter('ai')}
+{blocks['ai']}
+</section>
+<section class="chapter" id="meetings">
+{chapter('meetings')}
+{blocks['meetings']}
+</section>
+<section class="chapter" id="privacy">
+{chapter('privacy')}
+<div class="pair">
+{privacy}
 </div>
 </section>
-<section class="light">
-<div class="lead"><h2>{t['lightT']}</h2><p>{t['lightS']}</p></div>
-<div class="lights">
+<section class="chapter" id="light">
+{chapter('light')}
+<div class="wide reveal">{shot(p, '10-memoria', CHAPTERS[4][3][i])}</div>
+<div class="grid">
 {light}
 </div>
 </section>
-<section class="film">
-<h2 class="title">{t['film']}</h2>
-<video src="{p}film-{k}.mp4" poster="{p}film-{k}.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="{t['filmalt']}"></video>
+<section class="chapter yours">
+<div class="chead reveal"><h2>{t['yoursT']}</h2></div>
+<div class="trio">
+{yours}
+</div>
 </section>
-<section class="faq">
-<h2 class="title">{t['faq']}</h2>
+<section class="chapter steps">
+<div class="chead reveal"><h2>{t['stepsT']}</h2></div>
+<ol>
+{steps}
+</ol>
+</section>
+<section class="faq" id="faq">
+<h2 class="reveal">{t['faq']}</h2>
 {faq}
 </section>
-<section class="all">
-<h2 class="title">{t['more']}</h2>
-{groups}
-</section>
 <section class="end">
-<img src="{p}icon.png" alt="" width="128" height="128">
-<h2 class="title">{t['end']}</h2>
+<img src="{p}icon.png" alt="" width="112" height="112">
+<h2>{t['end']}</h2>
+<p class="sub">{t['endS']}</p>
 {cta}
 </section>
 </main>
-<footer><p>{t['credit']}</p><div class="word" aria-hidden="true">Savanna</div></footer>
-<script type="application/json" id="kite-demo">{data}</script>
+<footer>
+<div class="fbrand"><img src="{p}icon.png" alt="" width="28" height="28"><b>Savanna</b><span>{t['tag']}</span></div>
+<nav><a href="{DMG}">{t['dl']}</a><a href="docs/">{t['docs']}</a><a href="#faq">{t['faqn']}</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></nav>
+<p class="credit">{t['credit']}</p>
+</footer>
 </body>
 </html>
 '''

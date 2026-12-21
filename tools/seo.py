@@ -61,7 +61,7 @@ def app(k, desc, version, faq=None):
     url = BASE + ('' if k == 'en' else 'pt/')
     obj = {
         '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-        'name': NOME, 'alternateName': ['Savanna', 'Kite Browser', 'Kite'],
+        'name': NOME, 'alternateName': ['Savanna'],
         'description': desc, 'url': url, 'inLanguage': HREFLANG[k],
         'applicationCategory': 'BrowserApplication', 'operatingSystem': 'macOS 14 or later',
         'processorRequirements': 'Apple silicon', 'softwareVersion': version,
