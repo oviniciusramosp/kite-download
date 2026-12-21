@@ -31,7 +31,7 @@ CROP = {
 def shot(p, name, alt, eager=False, k='en'):
     # Os argumentos com cena animada mostram a função acontecendo (tools/cenas.py) no lugar do print.
     if name in POR_PRINT:
-        return cena(POR_PRINT[name], k, icon)
+        return cena(POR_PRINT[name], k, p)
     z, x, y = CROP[name]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<figure class="shot" data-p style="--z:{z};--x:{x}%;--y:{y}%"><img src="{p}telas/{name}.webp" width="2880" height="1800" '
