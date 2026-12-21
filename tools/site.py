@@ -3,6 +3,7 @@
 # e depois os argumentos do produto, cada um com um print real do Savanna (telas/*.webp).
 import re, os, sys, html, json
 from seo import head, app
+from topo import topo
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DMG = 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg'
@@ -210,15 +211,13 @@ def page(k):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {seo}
 <script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
+<link rel="stylesheet" href="{p}topo.css">
 <link rel="stylesheet" href="{p}style.css">
+<script src="{p}topo.js" defer></script>
 <script src="{p}site.js" defer></script>
 </head>
 <body>
-<header class="top">
-<a class="brand" href="./">{appimg(32)}Savanna <small>Beta {VERSION}</small></a>
-<nav class="links"><a href="#features">{t['features']}</a><a href="#faq">{t['faqn']}</a><a href="docs/">{t['docs']}</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></nav>
-<div class="actions"><button class="icon-btn theme" type="button" aria-label="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="btn small" href="{DMG}">{DL}{t['dl']}</a></div>
-</header>
+{topo(k, p, '', t['other'][0], 'home', VERSION, icon, DL)}
 <main>
 <section class="hero">
 <div class="glow" aria-hidden="true"></div>

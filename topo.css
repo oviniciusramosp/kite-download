@@ -1,0 +1,83 @@
+/* A barra do topo, a mesma na página inicial e na documentação (tools/topo.py). */
+:root { --tp-bg: #fbfbfd; --tp-fg: #1d1d1f; --tp-fg2: #6e6e73; --tp-line: rgba(0, 0, 0, .08); --tp-spring: cubic-bezier(.2, .9, .25, 1.05); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --tp-bg: #000; --tp-fg: #f5f5f7; --tp-fg2: #a1a1a6; --tp-line: rgba(255, 255, 255, .1); } }
+:root[data-theme=dark] { --tp-bg: #000; --tp-fg: #f5f5f7; --tp-fg2: #a1a1a6; --tp-line: rgba(255, 255, 255, .1); }
+
+.top {
+  position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 24px; box-sizing: border-box;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  font: 15px/1.2 system-ui, -apple-system, "SF Pro Text", sans-serif; color: var(--tp-fg);
+  background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color .3s, border-color .3s, backdrop-filter .3s, -webkit-backdrop-filter .3s;
+}
+/* Sem rolagem, a barra some e deixa o fundo da página passar. Rolando, ganha o vidro e a linha. */
+.top.scrolled {
+  background: color-mix(in srgb, var(--tp-bg) 72%, transparent); border-bottom-color: var(--tp-line);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+.top a { color: inherit; text-decoration: none; }
+.top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.tp-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
+.tp-brand small { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--tp-fg2); border: 1px solid var(--tp-line); border-radius: 999px; padding: 2px 8px; }
+.tp-links { display: flex; gap: 4px; }
+.tp-pill {
+  padding: 8px 14px; border-radius: 999px; color: var(--tp-fg2) !important; font-weight: 500;
+  transition: color .15s, background-color .15s;
+}
+.tp-pill:hover { color: var(--tp-fg) !important; background: color-mix(in srgb, var(--tp-fg) 6%, transparent); }
+.tp-pill[aria-current] { color: var(--tp-fg) !important; background: color-mix(in srgb, var(--tp-fg) 10%, transparent); font-weight: 600; }
+.tp-actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.tp-lang {
+  height: 36px; padding: 0 12px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--tp-fg2) !important; transition: color .15s, background-color .15s;
+}
+.tp-lang:hover { color: var(--tp-fg) !important; background: color-mix(in srgb, var(--tp-fg) 6%, transparent); }
+.tp-ic {
+  width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--tp-fg);
+  display: grid; place-items: center; cursor: pointer; transition: background-color .15s;
+}
+.tp-ic:hover { background: color-mix(in srgb, var(--tp-fg) 10%, transparent); }
+.tp-ic:active { background: color-mix(in srgb, var(--tp-fg) 16%, transparent); }
+.tp-theme svg { grid-area: 1 / 1; transition: transform .4s var(--tp-spring), opacity .25s; }
+.tp-theme svg:last-child, :root[data-theme=dark] .tp-theme svg:first-child { opacity: 0; transform: rotate(-90deg) scale(.6); }
+:root[data-theme=dark] .tp-theme svg:last-child { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .tp-theme svg:first-child { opacity: 0; transform: rotate(-90deg) scale(.6); }
+  :root:not([data-theme=light]) .tp-theme svg:last-child { opacity: 1; transform: none; }
+}
+.tp-dl {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; margin-left: 4px; border-radius: 999px;
+  background: var(--tp-fg); color: var(--tp-bg) !important; font-weight: 600; transition: transform .25s var(--tp-spring);
+}
+.tp-dl:hover { transform: translateY(-1px) scale(1.02); }
+.tp-dl:active { transform: scale(.97); }
+
+/* O ícone claro e o escuro do macOS 27: aparece o do tema */
+.appimg { display: inline-grid; flex: none; }
+.appimg img { grid-area: 1 / 1; transition: opacity .3s; }
+.appimg .dark, :root[data-theme=dark] .appimg .light { opacity: 0; }
+:root[data-theme=dark] .appimg .dark { opacity: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .appimg .light { opacity: 0; }
+  :root:not([data-theme=light]) .appimg .dark { opacity: 1; }
+}
+
+/* Troca de tema: o tema novo abre num círculo a partir do botão (topo.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (max-width: 900px) {
+  .top { grid-template-columns: 1fr auto; padding: 0 16px; }
+  .tp-links { display: none; }
+}
+@media (max-width: 560px) {
+  .tp-brand small { display: none; }
+  .tp-dl span { display: none; }
+  .tp-dl { width: 36px; padding: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-theme svg { transform: none !important; }
+  .tp-dl { transition: none; }
+}
+.vt, .vt * { transition: none !important; }
