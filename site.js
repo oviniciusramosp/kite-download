@@ -52,6 +52,30 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  // Animações ligadas à rolagem: cada [data-p] ganha --p de 0 (entrando por baixo) a 1 (perto do meio da tela).
+  // Os prints começam mostrando a janela inteira e aproximam até a parte que importa. Os balões do pedido à IA
+  // aparecem um a um conforme a conversa sobe. Com "Reduzir movimento", tudo fica no estado final.
+  const parts = [...document.querySelectorAll('[data-p]')];
+  let busy = false;
+  const progress = () => {
+    busy = false;
+    const vh = innerHeight;
+    for (const el of parts) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      const p = calm.matches ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * .6)));
+      el.style.setProperty('--p', p.toFixed(3));
+      if (el.classList.contains('asks')) {
+        const bs = el.querySelectorAll('.bubble');
+        bs.forEach((b, n) => b.classList.toggle('on', p >= (n + 1) / (bs.length + .5)));
+      }
+    }
+  };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(progress); } }, { passive: true });
+  addEventListener('resize', progress);
+  calm.addEventListener?.('change', progress);
+  progress();
+
   // Aba do capítulo que está na tela.
   const tabs = [...document.querySelectorAll('.tab')];
   const byId = new Map(tabs.map(t => [t.hash.slice(1), t]));

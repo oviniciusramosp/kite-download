@@ -29,7 +29,7 @@ CROP = {
 def shot(p, name, alt, eager=False):
     z, x, y = CROP[name]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<figure class="shot" style="--z:{z};--x:{x}%;--y:{y}%"><img src="{p}telas/{name}.webp" width="2880" height="1800" '
+    return (f'<figure class="shot" data-p style="--z:{z};--x:{x}%;--y:{y}%"><img src="{p}telas/{name}.webp" width="2880" height="1800" '
             f'alt="{html.escape(alt)}" {load}></figure>')
 
 # Capítulos da página: a âncora, o ícone da aba, o nome da aba e o título da seção.
@@ -145,7 +145,7 @@ T = {
    req='Free in beta · macOS 14 or later · Apple silicon', sound='Watch With Sound', filmalt='Savanna Browser feature film',
    works='Works with what you already use', why='Why Savanna', mixT='The Best of Chrome and Safari in One Browser',
    mixS='Tired of browsers that pile on features to look clever? Savanna keeps what works and leaves the gimmicks out.',
-   asksT='Set Up by Asking', asksS='Tell the AI how you work and it gets Savanna ready for you. Profiles, bookmarks, features and memory, all in one conversation.',
+   asksT='Set Up by Asking', done='Done. Savanna is ready for you.', asksS='Tell the AI how you work and it gets Savanna ready for you. Profiles, bookmarks, features and memory, all in one conversation.',
    stepsT='Up and Running in a Minute', faq='Questions', end='Ready for a Calmer Browser?', endS='Free while in beta. Updates itself.',
    theme='Light or Dark Theme', tag='The Mac browser for people who live with AI.',
    credit='Screens taken from Savanna Browser running on a Mac. Pages shown: apple.com and a Wikipedia article, CC BY-SA 4.0.',
@@ -156,7 +156,7 @@ T = {
    req='Grátis no beta · macOS 14 ou mais recente · Apple silicon', sound='Ver com Som', filmalt='Filme dos recursos do Savanna Browser',
    works='Funciona com o que você já usa', why='Por Que o Savanna', mixT='O Melhor do Chrome e do Safari num Navegador Só',
    mixS='Cansou de navegador que empilha recurso para parecer esperto? O Savanna fica com o que funciona e deixa a firula de fora.',
-   asksT='Configurado com um Pedido', asksS='Conte para a IA como você trabalha e ela deixa o Savanna pronto para você. Perfis, favoritos, recursos e memória, numa conversa só.',
+   asksT='Configurado com um Pedido', done='Pronto. O Savanna está do seu jeito.', asksS='Conte para a IA como você trabalha e ela deixa o Savanna pronto para você. Perfis, favoritos, recursos e memória, numa conversa só.',
    stepsT='Pronto em um Minuto', faq='Perguntas', end='Pronto para um Navegador sem Firula?', endS='Grátis no beta. Se atualiza sozinho.',
    theme='Tema Claro ou Escuro', tag='O navegador de Mac para quem vive com IA.',
    credit='Telas do Savanna Browser rodando num Mac, em inglês. Páginas na imagem: apple.com e um artigo da Wikipédia em inglês, CC BY-SA 4.0.',
@@ -172,7 +172,7 @@ def page(k):
     def block(n, b):
         _, name, h, d, pts = b
         lis = ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts)
-        return (f'<div class="block{" flip" if n % 2 else ""} reveal"><div class="copy"><h3>{h[i]}</h3><p>{d[i]}</p><ul>{lis}</ul></div>'
+        return (f'<div class="block{" flip" if n % 2 else ""}"><div class="copy" data-p><h3>{h[i]}</h3><p>{d[i]}</p><ul>{lis}</ul></div>'
                 f'{shot(p, name, h[i])}</div>')
 
     def chapter(cid):
@@ -184,9 +184,9 @@ def page(k):
     works = ''.join(f'<span>{tr(w)}</span>' for w in WORKS)
     privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i])}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
     cells = lambda rows: '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in rows)
-    mix = '\n'.join(f'<div class="side reveal">{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
+    mix = '\n'.join(f'<div class="side" data-p>{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
                     for ic, h, pts in MIX)
-    asks = ''.join(f'<p class="bubble reveal">{x[i]}</p>' for x in ASKS)
+    asks = ''.join(f'<p class="bubble">{x[i]}</p>' for x in ASKS) + f'<p class="bubble reply">{t["done"]}</p>'
     steps = '\n'.join(f'<li class="reveal"><span class="n">{n + 1:02d}</span><h3>{h[i]}</h3><p>{d[i]}</p></li>' for n, (h, d) in enumerate(STEPS))
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
     seo = head(k, {'en': '', 'pt': 'pt/'}, t['title'], t['desc'], p, f'og-{k}.png', t['ogalt'],
@@ -233,11 +233,11 @@ def page(k):
 <section class="chapter" id="ai">
 {chapter('ai')}
 {blocks['ai']}
-<div class="block flip reveal"><div class="copy"><h3>{t['asksT']}</h3><p>{t['asksS']}</p></div><div class="asks" aria-hidden="true">{asks}</div></div>
+<div class="block flip"><div class="copy" data-p><h3>{t['asksT']}</h3><p>{t['asksS']}</p></div><div class="asks" data-p aria-hidden="true">{asks}</div></div>
 </section>
 <section class="chapter" id="memory">
 {chapter('memory')}
-<div class="wide reveal">{shot(p, '10-memoria', CHAPTERS[1][3][i])}</div>
+<div class="wide">{shot(p, '10-memoria', CHAPTERS[1][3][i])}</div>
 <div class="grid">
 {cells(MEMORY)}
 </div>
