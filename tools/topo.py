@@ -14,7 +14,7 @@ def topo(k, r, hp, other_href, atual, version, icon, dl_icon):
         on = ' aria-current="page"' if chave == atual else ''
         return f'<a class="tp-pill" href="{href}"{on}>{nome}</a>'
     marca = (f'<span class="appimg"><img class="light" src="{r}icon.png" alt="" width="32" height="32">'
-             f'<img class="dark" src="{r}icon-dark.png" alt="" width="32" height="32"></span>')
+             f'<img class="dark" src="{r}icon-dark.png?v=3" alt="" width="32" height="32"></span>')
     # Idioma: um dropdown com o atual marcado. O botão mostra a sigla curta (EN ou PT-BR).
     LINGUAS = {'en': ('EN', 'en', 'English'), 'pt': ('PT-BR', 'pt-BR', 'Português')}
     atual_l = LINGUAS[k]

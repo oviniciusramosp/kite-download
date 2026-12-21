@@ -2,7 +2,10 @@
 #
 # - icon.svg: o ícone do Savanna montado com as camadas do Icon Composer (Resources/AppIcon.icon do kite-browser),
 #   sem o vidro do macOS 26 (o navegador não desenha refração). Serve de favicon nos navegadores que aceitam SVG.
-# - icon.png e icon-dark.png (512, do ícone que o macOS 27 desenha, em tools/icone/), icon-192.png, apple-touch-icon.png (180, com fundo) e favicon.ico (16, 32 e 48).
+# - icon.png e icon-dark.png (512, do ícone que o macOS 27 desenha, em tools/icone/), icon-192.png, apple-touch-icon.png (180, com fundo),
+#   favicon.png e favicon-dark.png (64, só a forma, um para cada tema) e favicon.ico (16, 32 e 48, para os navegadores antigos).
+#   O macos-escuro.png sai do Icon Composer: ictool AppIcon.icon --export-image --platform macOS --rendition Dark (1024),
+#   reduzido para 824 e posto em (100, 100) sobre o anterior, que tem a sombra do macOS. Assim fica igual ao do IconServices.
 # - og-en.png, og-pt.png, og-docs-en.png e og-docs-pt.png: 1200 x 630, para links no X, iMessage, Slack, WhatsApp e afins.
 #
 # Uso: python3 tools/marca.py [/caminho/do/kite-browser]   (precisa do Playwright com o Chromium e do Pillow)
@@ -127,6 +130,11 @@ big.resize((192, 192), Image.LANCZOS).save(os.path.join(SITE, 'icon-192.png'), o
 # O favicon usa só a forma, sem a margem da grade do macOS, para não ficar pequeno na aba.
 fav = big.crop(big.getbbox() if REAL else (100, 100, 924, 924))
 fav.save(os.path.join(SITE, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+fav.resize((64, 64), Image.LANCZOS).save(os.path.join(SITE, 'favicon.png'), optimize=True)
+if REAL and os.path.exists(MACOS['escuro']):
+    # No tema escuro do navegador, a aba mostra o ícone escuro.
+    esc = Image.open(MACOS['escuro']).convert('RGBA').resize((1024, 1024), Image.LANCZOS)
+    esc.crop(esc.getbbox()).resize((64, 64), Image.LANCZOS).save(os.path.join(SITE, 'favicon-dark.png'), optimize=True)
 if REAL:
     # O iOS arredonda sozinho: a forma do macOS, sem a margem, sobre o branco do próprio ícone.
     forma = big.crop(big.getbbox()); fundo = Image.new('RGBA', forma.size, (255, 255, 255, 255)); fundo.alpha_composite(forma)
@@ -135,4 +143,4 @@ else:
     Image.open(os.path.join(tmp, 'icon-cheio.png')).convert('RGB').resize((180, 180), Image.LANCZOS).save(os.path.join(SITE, 'apple-touch-icon.png'), optimize=True)
 for nome in PAGINAS:
     Image.open(os.path.join(SITE, nome)).convert('RGB').save(os.path.join(SITE, nome), optimize=True)
-print('ok', ', '.join(list(PAGINAS) + ['icon.svg', 'icon.png', 'icon-192.png', 'apple-touch-icon.png', 'favicon.ico']))
+print('ok', ', '.join(list(PAGINAS) + ['icon.svg', 'icon.png', 'icon-192.png', 'apple-touch-icon.png', 'favicon.ico', 'favicon.png', 'favicon-dark.png']))
