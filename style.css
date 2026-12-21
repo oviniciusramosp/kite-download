@@ -114,9 +114,36 @@ main > section { padding: 0 24px; }
 .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin-top: 16px; max-width: 900px; margin-inline: auto; }
 .names span { font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--fg2); opacity: .75; }
 
-/* Frase e as abas dos capítulos */
-.statement { text-align: center; padding-top: 140px !important; }
-.statement h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; max-width: 20ch; margin: 0 auto; }
+/* Por que o Savanna: o melhor do Chrome e do Safari, e as abas dos capítulos */
+.mix { max-width: calc(var(--max) + 48px); margin: 0 auto; padding-top: 140px !important; }
+.lead { color: var(--fg2); font-size: clamp(18px, 1.8vw, 21px); max-width: 44ch; margin: 18px auto 0; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.side { background: var(--bg2); border-radius: var(--r); padding: 36px; }
+.side > svg { width: 32px; height: 32px; color: var(--accent); stroke-width: 1.75; }
+.side:last-child > svg { color: var(--warm); }
+.side h3 { font-size: 24px; margin-top: 18px; }
+.side ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
+.side li { display: flex; gap: 10px; }
+.side li svg { color: var(--accent); margin-top: 2px; }
+.side:last-child li svg { color: var(--warm); }
+
+/* Configurar com a IA: pedidos como balões de conversa */
+.asks {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 36px; border-radius: var(--r);
+  background:
+    radial-gradient(80% 90% at 15% 10%, color-mix(in srgb, var(--warm) 22%, transparent), transparent 60%),
+    radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%), var(--bg2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.bubble {
+  max-width: 82%; padding: 12px 18px; border-radius: 22px 22px 6px 22px; background: var(--accent); color: #fff;
+  font-size: 16px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.js .bubble.reveal:nth-child(2) { transition-delay: .12s; }
+.js .bubble.reveal:nth-child(3) { transition-delay: .24s; }
+.js .bubble.reveal:nth-child(4) { transition-delay: .36s; }
+.block + .grid { margin-top: 72px; }
+
 .tabs {
   position: sticky; top: 76px; z-index: 5; display: flex; gap: 4px; width: max-content; max-width: 100%; overflow-x: auto;
   margin: 36px auto 0; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent);
@@ -218,10 +245,10 @@ footer nav a:hover { color: var(--fg); }
   .top { grid-template-columns: 1fr auto; }
   .block, .block.flip { grid-template-columns: 1fr; gap: 28px; }
   .block.flip .copy { order: 0; }
-  .pair, .trio, .steps ol { grid-template-columns: 1fr; }
+  .pair, .trio, .steps ol, .sides { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr 1fr; }
   .wide .shot { aspect-ratio: 16 / 10; }
-  .chapter, .statement, .faq { padding-top: 96px !important; }
+  .chapter, .mix, .faq { padding-top: 96px !important; }
   footer { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
