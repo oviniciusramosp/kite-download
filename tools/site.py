@@ -283,6 +283,7 @@ def page(k):
 {faq}
 </section>
 <section class="end">
+<div class="glow end-glow" aria-hidden="true"></div>
 {appimg(112)}
 <h2>{t['end']}</h2>
 <p class="sub">{t['endS']}</p>
