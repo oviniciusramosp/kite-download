@@ -175,7 +175,7 @@ def page(k):
     tr = lambda x: x if isinstance(x, str) else x[i]
     # O ícone como o macOS 27 desenha: o claro e o escuro, e o CSS mostra o do tema.
     appimg = lambda n, c='': (f'<span class="appimg {c}"><img class="light" src="{p}icon.png" alt="" width="{n}" height="{n}">'
-                              f'<img class="dark" src="{p}icon-dark.png" alt="" width="{n}" height="{n}"></span>')
+                              f'<img class="dark" src="{p}icon-dark.png?v=3" alt="" width="{n}" height="{n}"></span>')
     cta = f'<div class="cta"><a class="btn main" href="{DMG}">{DL}{t["main"]}</a><small>{t["req"]}</small></div>'
 
     def block(n, b):
