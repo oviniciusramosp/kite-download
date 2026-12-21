@@ -30,7 +30,8 @@ body {
   -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s;
 }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { margin: 0; letter-spacing: -.02em; font-weight: 700; }
+h1, h2, h3 { margin: 0; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+p, li, summary, small, .bubble { text-wrap: pretty; }
 p { margin: 0; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 svg.fill { fill: currentColor; stroke: none; }
@@ -127,6 +128,13 @@ main > section { padding: 0 24px; }
 .side li svg { color: var(--accent); margin-top: 2px; }
 .side:last-child li svg { color: var(--warm); }
 
+/* Rolagem: o texto sobe e acende, os lados do Por Que entram de cada ponta */
+.js .copy[data-p] { opacity: calc(var(--p, 1) * 2.2 - .4); transform: translateY(calc((1 - var(--p, 1)) * 56px)); }
+.js .side[data-p] { opacity: calc(var(--p, 1) * 2 - .3); transform: translateX(calc((1 - var(--p, 1)) * -72px)) rotate(calc((1 - var(--p, 1)) * -2deg)); }
+.js .side[data-p]:last-child { transform: translateX(calc((1 - var(--p, 1)) * 72px)) rotate(calc((1 - var(--p, 1)) * 2deg)); }
+.js .grid .cell:nth-child(3n + 2), .js .steps li:nth-child(2) { transition-delay: .1s; }
+.js .grid .cell:nth-child(3n + 3), .js .steps li:nth-child(3) { transition-delay: .2s; }
+
 /* Configurar com a IA: pedidos como balões de conversa */
 .asks {
   display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 36px; border-radius: var(--r);
@@ -139,9 +147,13 @@ main > section { padding: 0 24px; }
   max-width: 82%; padding: 12px 18px; border-radius: 22px 22px 6px 22px; background: var(--accent); color: #fff;
   font-size: 16px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
 }
-.js .bubble.reveal:nth-child(2) { transition-delay: .12s; }
-.js .bubble.reveal:nth-child(3) { transition-delay: .24s; }
-.js .bubble.reveal:nth-child(4) { transition-delay: .36s; }
+.bubble.reply {
+  align-self: flex-start; border-radius: 22px 22px 22px 6px; background: var(--card); color: var(--fg);
+  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+}
+.js .bubble { opacity: 0; transform: translateY(16px) scale(.92); transform-origin: 100% 100%; transition: opacity .35s ease, transform .5s var(--spring); }
+.js .bubble.reply { transform-origin: 0 100%; }
+.js .bubble.on { opacity: 1; transform: none; }
 .block + .grid { margin-top: 72px; }
 
 .tabs {
@@ -184,7 +196,7 @@ main > section { padding: 0 24px; }
 }
 .shot img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  transform: scale(var(--z)); transform-origin: var(--x) var(--y);
+  transform: scale(calc(1 + (var(--z) - 1) * var(--p, 1))); transform-origin: var(--x) var(--y); will-change: transform;
 }
 
 .pair, .trio { display: grid; gap: 24px; }
@@ -265,5 +277,7 @@ footer nav a:hover { color: var(--fg); }
   html { scroll-behavior: auto; }
   .film { transform: none; }
   .js .reveal { transform: none; transition: opacity .4s ease; }
+  .js .copy[data-p], .js .side[data-p] { opacity: 1; transform: none; }
+  .js .bubble { transform: none; }
   * { transition-property: opacity, background-color, color, border-color !important; }
 }
