@@ -45,7 +45,7 @@ CHAPTERS = [
  ('memory', 'cpu', ('Memory', 'Memória'), ('Idle Tabs Hand Their Memory to Your AI', 'Aba Parada Devolve a Memória para a Sua IA')),
  ('day', 'calendar', ('Your Day', 'Seu Dia'), ('Your Whole Day Without Leaving the Browser', 'O Seu Dia Inteiro sem Sair do Navegador')),
  ('profiles', 'user-circle', ('Profiles', 'Perfis'), ('The Right Profile, Every Time', 'O Perfil Certo, Sempre')),
- ('privacy', 'shield-check', ('Privacy', 'Privacidade'), ('Private Windows That Lock When You Step Away', 'Janelas Privadas que Trancam Quando Você Sai')),
+ ('privacy', 'shield-check', ('Privacy', 'Privacidade'), ('Ads Blocked and Private Windows Locked', 'Anúncios Bloqueados e Janelas Privadas Trancadas')),
 ]
 
 # O melhor dos dois lados: o que a pessoa gosta no Chrome e no Dia, e o que só o motor do Safari dá.
