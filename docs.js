@@ -11,7 +11,7 @@
 
   // No celular, o índice começa fechado e fecha depois de escolher uma seção.
   var toc = document.querySelector('.toc');
-  var narrow = matchMedia('(max-width: 900px)');
+  var narrow = matchMedia('(max-width: 760px)');
   function fitToc() { toc.open = !narrow.matches; }
   fitToc();
   narrow.addEventListener('change', fitToc);

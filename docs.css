@@ -104,7 +104,7 @@ td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
 .js .doc{opacity:0;transform:translateY(16px);transition:opacity 500ms ease-out,transform 700ms var(--ease)}
 .js .doc.in{opacity:1;transform:none}
 
-@media (max-width:900px){
+@media (max-width:760px){
  :root{--hh:68px}
  .hide-s{display:none}
  .btn{padding:12px 14px}
