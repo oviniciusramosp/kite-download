@@ -119,8 +119,8 @@ PRIVACY = [
 # Funciona com o que a pessoa já usa: o ícone de cada app (apps/*.png, exportados do Mac pelo NSWorkspace) com um check,
 # passando num marquee. Quem não tem app no Mac (a Apple Intelligence e o Meet) usa um ícone do Tabler num quadrado.
 WORKS = [
- ('claude', None, 'Claude Code'), ('codex', None, 'Codex'), (None, 'sparkles', 'Apple Intelligence'),
- ('chrome', None, ('Chrome Extensions', 'Extensões do Chrome')), (None, 'video', 'Google Meet'),
+ ('claude', None, 'Claude Code'), ('codex', None, 'Codex'), ('apple-intelligence', 'sparkles', 'Apple Intelligence'),
+ ('chrome', None, ('Chrome Extensions', 'Extensões do Chrome')), ('meet', 'video', 'Google Meet'),
  ('calendario', None, ('Calendar', 'Calendário')), ('lembretes', None, ('Reminders', 'Lembretes')), ('notas', None, ('Notes', 'Notas')),
  ('telegram', None, 'Telegram'),
 ]
