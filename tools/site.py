@@ -232,7 +232,7 @@ def page(k):
 <p class="sub">{t['sub']}</p>
 {cta}
 <div class="film">
-<video src="{p}film-{k}.mp4" poster="{p}film-{k}.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="{t['filmalt']}"></video>
+<video src="{p}film-{k}.mp4?v=3" poster="{p}film-{k}.jpg?v=3" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="{t['filmalt']}"><track kind="captions" src="{p}film-{k}.vtt" srclang="{t['lang']}" label="{'Português' if k == 'pt' else 'English'}"></video>
 <button class="sound" type="button">{filled('player-play')}<span>{t['sound']}</span></button>
 </div>
 </section>

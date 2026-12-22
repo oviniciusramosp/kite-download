@@ -2,5 +2,8 @@
   "name": "kite-filme",
   "private": true,
   "description": "Filme de apresentação do Kite: animação HTML renderizada quadro a quadro",
-  "dependencies": { "@tabler/icons": "^3" }
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@tabler/icons": "^3"
+  }
 }
