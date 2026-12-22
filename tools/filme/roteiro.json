@@ -1,0 +1,38 @@
+{
+  "cenas": [
+    { "id": "dia",      "entrada": 0.7, "folga": 0.3, "saida": 0.6, "minimo": 9.4, "falas": ["h1", "h2", "h3"] },
+    { "id": "marca",    "entrada": 1.6, "folga": 0.3, "saida": 0.8, "minimo": 5.4,    "falas": ["i1", "i2"] },
+    { "id": "janela",   "entrada": 0.8, "folga": 0.25, "saida": 0.5, "minimo": 6.5,    "falas": ["w1", "w2"] },
+    { "id": "ia",       "entrada": 0.2, "folga": 0.35, "saida": 1.4, "minimo": 10,   "falas": ["a1", "a2"] },
+    { "id": "memoria",  "entrada": 0.8, "folga": 0.3, "saida": 0.9, "minimo": 6,    "falas": ["m1"] },
+    { "id": "reuniao",  "entrada": 0.8, "folga": 0.6, "saida": 1, "minimo": 8,  "falas": ["r1", "r2"] },
+    { "id": "perfis",   "entrada": 0.7, "folga": 0.4, "saida": 0.9, "minimo": 6.4,    "falas": ["p1", "p2"] },
+    { "id": "anuncios", "entrada": 0.8, "folga": 0.3, "saida": 1.4, "minimo": 4.8,    "falas": ["v1"] },
+    { "id": "privada",  "entrada": 0.7, "folga": 0.3, "saida": 0.9, "minimo": 5,    "falas": ["v2"] },
+    { "id": "pedido",   "entrada": 0.7, "folga": 0.3, "saida": 1.1, "minimo": 7.4,  "falas": ["s1", "s2"] },
+    { "id": "fim",      "entrada": 1.2, "folga": 0.35, "saida": 2.4, "minimo": 6.4,    "falas": ["e1", "e2"] }
+  ],
+  "falas": {
+    "h1": { "en": "You spend your whole day in the browser.", "pt": "Você passa o dia inteiro no navegador." },
+    "h2": { "en": "And now you work with an AI beside it.", "pt": "E agora trabalha com a sua IA do lado." },
+    "h3": { "en": "Copy from the page, paste in the chat, and back again.", "pt": "Copia da página, cola no chat, volta para a página." },
+    "i1": { "en": "Meet Savanna.", "pt": "Conheça o Savanna.", "diz": { "pt": "Conheça o Savana." } },
+    "i2": { "en": "The Mac browser for people who live with AI.", "pt": "O navegador de Mac para quem vive com IA." },
+    "w1": { "en": "It has Chrome's habits, on Safari's engine.", "pt": "Ele tem os hábitos do Chrome, no motor do Safari." },
+    "w2": { "en": "With your profiles, your tab groups, and your extensions.", "pt": "Com os seus perfis, os seus grupos e as suas extensões." },
+    "a1": { "en": "Claude and Codex sit next to the page, on the subscription you already pay for.", "pt": "O Claude e o Codex ficam ao lado da página, na assinatura que você já paga." },
+    "a2": { "en": "Ask for a summary, and the AI reads the page you're on.", "pt": "Peça um resumo, e o Claude lê a página em que você está." },
+    "m1": { "en": "Idle tabs freeze, and hand their memory back to your AI and your apps.", "pt": "Aba parada congela, e devolve a memória para a sua IA e os seus apps." },
+    "r1": { "en": "In a meeting, Savanna writes down who said what.", "pt": "Na reunião, o Savanna anota quem disse o quê.", "diz": { "pt": "Na reunião, o Savana anota quem disse o quê." } },
+    "r2": { "en": "With no bot in the call.", "pt": "Sem robô na chamada." },
+    "p1": { "en": "Got a link from work?", "pt": "Chegou um link do trabalho?" },
+    "p2": { "en": "It opens in your Work profile, with the right login.", "pt": "Ele abre no perfil do trabalho, com o login certo." },
+    "v1": { "en": "Ads disappear from the page.", "pt": "Os anúncios somem da página." },
+    "v2": { "en": "And private windows only open with your Touch ID.", "pt": "E a janela privada só abre com o seu Touch ID." },
+    "s1": { "en": "To get started, tell the AI how you work.", "pt": "Para começar, conte para a IA como você trabalha." },
+    "s2": { "en": "It sets up your profiles, and brings your bookmarks.", "pt": "Ela monta os perfis e traz os seus favoritos." },
+    "e1": { "en": "Savanna.", "pt": "Savanna.", "diz": { "pt": "Savana." } },
+    "e2": { "en": "Free in beta, at savannabrowser.com.", "pt": "Grátis no beta, em savannabrowser.com.",
+            "diz": { "en": "Free in beta, at Savanna Browser dot com.", "pt": "Grátis no beta, em Savana Bráuzer ponto com." } }
+  }
+}

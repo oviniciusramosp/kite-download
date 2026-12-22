@@ -28,19 +28,21 @@ Os botões de baixar apontam para `releases/latest/download/Savanna.dmg`, o DMG 
 
 ## Filme
 
-A animação está em `filme/reveal.html` e é desenhada quadro a quadro pelo Playwright, que manda as imagens para o ffmpeg. A trilha é sintetizada por `filme/music.py`, sem amostras de terceiros.
+Um filme por idioma, com narração, trilha e efeitos. A história é o dia de quem vive com IA: o vai e volta entre a página e o chat, o Savanna, e as funções dele, enquanto a manhã vira noite.
+
+- `filme/roteiro.json`: as falas nos dois idiomas e a ordem das cenas. Para mudar o texto, mude aqui.
+- `filme/voz.py` (inglês, Qwen3-TTS) e `filme/voz-pt.py` (português do Brasil, Kokoro): geram `voz/<idioma>/<fala>.wav`. São vozes sintéticas, de modelos Apache 2.0 que rodam na máquina. As falas prontas ficam no repositório, então só precisa deles quem mudar o texto.
+- `filme/tempos.js`: tira os tempos da duração de cada fala. A animação segue a voz, então cada idioma tem o seu ritmo.
+- `filme/filme.js` e `filme.css`: as cenas. As janelas do Savanna são as mesmas do site (`cenas.py` e `cenas.css`, pelo `janelas.py`), e o ícone sai das camadas do Icon Composer do kite-browser.
+- `filme/trilha.py`: a trilha e os efeitos, sintetizados sem amostras de terceiros, com a narração por cima.
 
 ```
 cd tools/filme && npm install
-cp ../../app-en.jpg ../../app-pt.jpg .
-python3 music.py trilha.wav 66
-KITE_NOVIDADES=/caminho/do/kite-browser/Resources/Novidades.md node render.js pt mudo-pt.mp4 30
-ffmpeg -i mudo-pt.mp4 -i trilha.wav -c:v copy -c:a aac -shortest -movflags +faststart filme-pt.mp4
-ffmpeg -i filme-pt.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +faststart ../../film-pt.mp4
+./gerar.sh pt && ./gerar.sh en     # film-*.mp4, film-*.jpg e film-*.vtt na raiz do site
+node render.js pt --quadros /tmp/quadros 3,14,36   # só esses segundos, para conferir
 ```
 
-`node render.js en saida.mp4 1 0 66 /tmp/quadros` grava um PNG por segundo para conferir sem gerar o vídeo.
-A lista do "e muito mais" vem dos títulos do `Novidades.md` do Kite.
+Quando o filme mudar, suba o `?v=` dele no `site.py`, para o navegador não mostrar o antigo.
 
 ## Documentação
 

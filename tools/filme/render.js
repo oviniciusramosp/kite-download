@@ -1,46 +1,56 @@
-// Uso: node render.js <en|pt> <saida.mp4> [fps] [inicio] [fim] [quadros-png]
+// Desenha o filme quadro a quadro e grava o vídeo mudo.
+// Uso: node render.js <en|pt> <saida.mp4> [fps] [processos]      o vídeo
+//      node render.js <en|pt> --quadros <pasta> <t1,t2,...>      só esses segundos, em JPEG, para conferir
+//      node render.js <en|pt> --sons <saida.json>                os efeitos sonoros e a hora de cada um
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
-const [lang = 'en', out = `kite-${lang}.mp4`, fpsArg = '30', fromArg, toArg, pngDir] = process.argv.slice(2);
-const fps = +fpsArg;
-const dir = __dirname;
-const iconDir = path.join(dir, 'node_modules/@tabler/icons/icons/outline');
-const ICONS = {};
-for (const n of ['sparkles','message-chatbot','notes','language','folders','microphone','lock-password','puzzle','shield-check','fingerprint'])
-  ICONS[n] = fs.readFileSync(path.join(iconDir, n + '.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+const fs = require('fs'), path = require('path'), { spawn, execFileSync } = require('child_process');
+const tempos = require('./tempos');
+const [lang, out, ...resto] = process.argv.slice(2), dir = __dirname;
+const T = tempos(lang);
+const J = JSON.parse(execFileSync('python3', [path.join(dir, 'janelas.py'), lang], { maxBuffer: 1 << 28 }));
 
-// Os nomes do "e muito mais" vêm do Novidades.md do Kite
-const nov = fs.readFileSync(process.env.KITE_NOVIDADES || path.join(dir, '../../../kite-browser/Resources/Novidades.md'), 'utf8');
-const skip = /Report a Bug|Reportar Bug|Tidier Sidebar|Barra Lateral|Smoother|Mais Fluido|Click Outside|Clique Fora|Double-Click|Duplo Clique|Who Sees|Quem Vê|Like for|Curtida|Kite in Browser|Kite nas Ações|Connect the AIs|Conectar as IAs|More Claude|Mais Contas|Summaries in|Resumos da|Blank New Tab|Nova Aba em Branco|Automatic Picture|Automática|Decoy|Fachada|Vault|Cofre|Chrome|Dark Mode|Modo Escuro|Music|Música|Player|Notification Settings|Ajustes de Notificações|Your Telegram|Sua Conta do Telegram/;
-const key = lang === 'pt' ? 'pt: ' : 'en: ';
-const seen = new Set();
-const FEATURES = nov.split('\n').filter(l => l.startsWith(key)).map(l => l.slice(4).split('|')[0].trim())
-  .filter(t => !skip.test(t) && !seen.has(t) && seen.add(t));
+async function abre() {
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  page.on('pageerror', e => { console.error('erro na página:', e.message); process.exitCode = 1; });
+  await page.addInitScript(([t, j]) => { window.__T = t; window.__J = j; }, [T, J]);
+  await page.goto('file://' + path.join(dir, 'filme.html'));
+  await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
+  return { browser, page };
+}
+// Anda sem fotografar até o quadro n: os cliques e as transições dependem de tudo que veio antes.
+const anda = (page, de, ate, fps) => page.evaluate(([a, b, f]) => { for (let i = a; i < b; i++) window.render(i / f); }, [de, ate, fps]);
+const foto = (page, i, fps) => page.evaluate(t => window.render(t), i / fps).then(() => page.screenshot({ type: 'jpeg', quality: 95 }));
 
 (async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.addInitScript(([l, i, f]) => { window.__LANG = l; window.__ICONS = i; window.__FEATURES = f; }, [lang, ICONS, FEATURES]);
-  await page.goto('file://' + path.join(dir, 'reveal.html'));
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(300);
-  const dur = await page.evaluate(() => window.DURATION);
-  const from = fromArg ? +fromArg : 0, to = toArg ? +toArg : dur;
-  const frames = Math.round((to - from) * fps);
-  let ff;
-  if (!pngDir) {
-    ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-  } else fs.mkdirSync(pngDir, { recursive: true });
-  for (let i = 0; i < frames; i++) {
-    const t = from + i / fps;
-    await page.evaluate(t => window.render(t), t);
-    const buf = await page.screenshot({ type: 'png' });
-    if (pngDir) fs.writeFileSync(path.join(pngDir, `${t.toFixed(2)}.png`), buf);
-    else if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-    if (i % 150 === 0) console.error(`${lang} ${i}/${frames}`);
+  if (out === '--sons') {
+    const { browser, page } = await abre();
+    fs.writeFileSync(resto[0], JSON.stringify(await page.evaluate(() => window.__sons)));
+    return browser.close();
   }
-  await browser.close();
-  if (ff) { ff.stdin.end(); await new Promise(r => ff.on('close', r)); }
-  console.error('pronto', FEATURES.length, 'recursos');
+  if (out === '--quadros') {
+    const fps = 30, { browser, page } = await abre(); let n = 0;
+    fs.mkdirSync(resto[0], { recursive: true });
+    for (const t of resto[1].split(',').map(Number).sort((a, b) => a - b)) {
+      const i = Math.round(t * fps); await anda(page, n, i, fps); n = i;
+      fs.writeFileSync(path.join(resto[0], `${lang}-${t.toFixed(2).padStart(6, '0')}.jpg`), await foto(page, i, fps));
+    }
+    return browser.close();
+  }
+  const fps = +(resto[0] || 30), procs = +(resto[1] || 4), total = Math.round(T.dur * fps), partes = [];
+  await Promise.all(Array.from({ length: procs }, async (_, k) => {
+    const de = Math.round(total * k / procs), ate = Math.round(total * (k + 1) / procs), arq = `${out}.${k}.mp4`;
+    partes[k] = arq;
+    const { browser, page } = await abre();
+    await anda(page, 0, de, fps);
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+      '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p',
+      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '1', arq], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = de; i < ate; i++) if (!ff.stdin.write(await foto(page, i, fps))) await new Promise(r => ff.stdin.once('drain', r));
+    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close();
+  }));
+  fs.writeFileSync(out + '.txt', partes.map(p => `file '${path.resolve(p)}'`).join('\n'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', out + '.txt', '-c', 'copy', '-movflags', '+faststart', out]);
+  [...partes, out + '.txt'].forEach(p => fs.unlinkSync(p));
+  console.error(lang, total, 'quadros,', T.dur.toFixed(1), 's');
 })();
