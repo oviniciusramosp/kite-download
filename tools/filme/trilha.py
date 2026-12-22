@@ -1,5 +1,5 @@
 # O som do filme: a trilha e os efeitos (sintetizados aqui, sem amostras de terceiros) e a narração por cima.
-# A trilha abaixa sozinha enquanto a voz fala.
+# A trilha segue a batida das cenas e abaixa sozinha enquanto a voz fala.
 # Uso: python3 trilha.py <en|pt> <sons.json> <saida.wav>     (sons.json sai do "node render.js <idioma> --sons")
 import json, os, subprocess, sys, wave
 import numpy as np
@@ -23,47 +23,65 @@ def rampa(n, a, r):
     e[:A] = np.linspace(0, 1, A) ** 2; e[-B:] *= np.linspace(1, 0, B) ** 2
     return e
 
-# ---- Trilha: um colchão morno, uma kalimba e uma batida leve do meio do dia até anoitecer ----
-batida = 60 / 100; compasso = 4 * batida
-ACORDES = [[50, 57, 62, 64, 66], [47, 54, 57, 62, 66], [43, 50, 57, 59, 62], [45, 52, 57, 62, 64]]
-def kalimba(m, d=1.6):
+# ---- Trilha: eletrônica leve, na batida em que as cenas trocam. Entra aos poucos, abre no mosaico e termina num acorde ----
+bt = T['batida']; compasso = 4 * bt
+ACORDES = [[43, 55, 59, 62, 66, 69], [45, 57, 61, 64, 69, 71], [47, 54, 59, 62, 66, 69], [42, 54, 57, 61, 64, 69]]   # Gmaj9, Aadd9, Bm7, F#m7
+marca, tudo, fim = C['marca']['a'], C['tudo']['a'], C['fim']['a']
+def filtro(x, f):   # passa-baixa suave
+    X = np.fft.rfft(x); q = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X / np.sqrt(1 + (q / f) ** 6), len(x))
+def serra(f, t, n): return sum(np.sin(2 * np.pi * f * h * t + h) / h for h in range(1, n))
+def pluck(m, d=.5, brilho=1.0):
     t = np.arange(int(d * SR)) / SR; f = nota(m)
-    x = np.sin(2 * np.pi * f * t) * np.exp(-t * 3.4) + .22 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 6) + .16 * np.sin(2 * np.pi * f * 5.42 * t) * np.exp(-t * 26)
-    return x * np.minimum(1, t * 700)
-for b in range(int(np.ceil(D / compasso))):
-    n = int((compasso + 1.2) * SR); t = np.arange(n) / SR; x = np.zeros(n)
-    for k, m in enumerate(ACORDES[b % 4]):
-        for h, a in ((1, 1), (2, .3), (3, .1)):
-            for det in (-.0025, .0025):
-                x += a * np.sin(2 * np.pi * nota(m) * h * (1 + det) * t + rng.random() * 6.28) / (1 + k * .15)
-    poe(musica, b * compasso, x * rampa(n, .9, 1.4), g=.02)
-PADRAO = [0, 2, 4, 1, 3, 2, 4, 3]
-comeca, anoitece = C['marca']['a'] + 1, C['fim']['a']
-for i in range(int(D / (batida / 2))):
-    t = i * batida / 2
-    if t > anoitece - .3: break
-    if t < comeca and i % 4: continue
-    if i % 8 in (3, 6) and rng.random() < .45: continue
-    m = ACORDES[int(t / compasso) % 4][PADRAO[i % 8]] + (24 if i % 16 in (4, 14) else 12)
-    poe(musica, t, kalimba(m), .5 + .28 * np.sin(i * .7), .085 if t >= comeca else .06)
-for i in range(int(D / batida)):
-    t = i * batida
-    if t < C['janela']['a'] or t > C['pedido']['a']: continue
-    if i % 2 == 0:
-        q = np.arange(int(.45 * SR)) / SR
-        poe(musica, t, np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-q * 32)) / SR) * np.exp(-q * 9), g=.2)
-    for k, g in ((0, .012), (.5, .02)):  # chocalho
-        r = np.diff(rng.standard_normal(int(.09 * SR)), prepend=0); q = np.arange(len(r)) / SR
-        poe(musica, t + k * batida, r * np.minimum(1, q * 120) * np.exp(-q * 45), .62, g)
-q = np.arange(N - int((anoitece + .45) * SR)) / SR
-for k, m in enumerate((38, 50, 57, 62, 66, 69, 74)):
-    poe(musica, anoitece + .45 + k * .05, np.sin(2 * np.pi * nota(m) * q) * np.exp(-q * .6) * np.minimum(1, q * 30), g=.06)
-    if m > 50: poe(musica, anoitece + .45 + k * .09, kalimba(m + 12, 3), .3 + k * .06, .09)
+    return sum(np.sin(2 * np.pi * f * h * t) / h ** 1.25 * np.exp(-t * (7 + h * 5 / brilho)) for h in range(1, 7)) * np.minimum(1, t * 500)
+def acorde(t): return ACORDES[int((t - marca) / compasso) % 4]
+bumbo = lambda: (lambda q: np.sin(2 * np.pi * np.cumsum(47 + 110 * np.exp(-q * 42)) / SR) * np.exp(-q * 7.5) + .25 * np.exp(-q * 400))(np.arange(int(.42 * SR)) / SR)
+def palma():
+    q = np.arange(int(.2 * SR)) / SR; r = rng.standard_normal(len(q)); r = r - filtro(r, 1100)
+    return r * (np.exp(-q * 26) * .6 + sum(np.exp(-np.abs(q - k) * 420) * .5 for k in (0, .011, .023)))
+def chiado(c): q = np.arange(int(.09 * SR)) / SR; r = rng.standard_normal(len(q)); return (r - filtro(r, 7000)) * np.exp(-q * c)
+colchao, base, bateria = (np.zeros((N, 2)) for _ in range(3))
+for b in range(-3, int((fim - marca) / compasso) + 1):
+    t0 = marca + b * compasso
+    if t0 + compasso <= 0 or t0 >= fim: continue
+    n = int((compasso + .5) * SR); q = np.arange(n) / SR
+    for lado, det in ((.18, -.0035), (.82, .0035)):
+        x = sum(serra(nota(m) * (1 + det), q + m * .13, 9) for m in ACORDES[b % 4][1:]) * rampa(n, .06, .5)
+        poe(colchao, max(0, t0), filtro(x, 520 if t0 < marca else 1500 if t0 < tudo else 3200), lado, .02 if t0 < marca else .034)
+    if t0 >= marca:
+        for k, d in ((0, .7), (1.5, .4), (2.5, .4), (3.5, .24)):
+            q = np.arange(int(d * bt * 2 * SR)) / SR; f = nota(ACORDES[b % 4][0])
+            poe(base, t0 + k * bt, np.tanh(1.6 * np.sin(2 * np.pi * f * q) + .3 * np.sin(4 * np.pi * f * q)) * rampa(len(q), .006, .06), g=.07)
+# As pausas: os letreiros de cada recurso respiram sem bateria
+pausas = [(C[c]['a'] - bt, C[c]['a'] + 2.6 * bt) for c in ('agir', 'apontar', 'reuniao')] + [(tudo - bt, tudo + bt), (fim - bt, D)]
+livre = lambda t: not any(a <= t < z for a, z in pausas)
+PADRAO = [1, 3, 5, 2, 4, 3, 5, 4, 1, 4, 2, 5, 3, 4, 2, 5]
+for i in range(int(D / (bt / 2))):
+    t = i * bt / 2
+    if marca + compasso <= t < fim - .1 and i % 16 not in (7, 13):
+        poe(musica, t, pluck(acorde(t)[PADRAO[i % 16]] + 12, brilho=1.0 if t < tudo else 1.7), .5 + .34 * np.sin(i * 1.3), .12 if livre(t) else .07)
+        poe(musica, t + bt * .75, pluck(acorde(t)[PADRAO[i % 16]] + 12), .5 - .34 * np.sin(i * 1.3), .035)
+    if t < C['agir']['a'] + 2 * bt or t >= fim: continue
+    if livre(t):
+        if i % 2 == 0: poe(bateria, t, bumbo(), g=.24)
+        if i % 4 == 2: poe(bateria, t, palma(), .5, .1)
+        poe(bateria, t, chiado(60 if i % 2 == 0 else 24), .6, .03 if i % 2 == 0 else .062)
+        poe(bateria, t + bt / 4, chiado(80), .42, .022)
+# O bumbo abre espaço no colchão e no baixo
+bomba = np.ones(N)
+for i in range(int(D / bt)):
+    t = i * bt
+    if t >= C['agir']['a'] + 2 * bt and livre(t):
+        s = int(t * SR); m = min(int(.34 * SR), N - s); bomba[s:s + m] = np.minimum(bomba[s:s + m], .28 + .72 * np.linspace(0, 1, m) ** 1.5)
+musica += (colchao + base) * bomba[:, None]
+q = np.arange(N - int(fim * SR)) / SR
+for k, m in enumerate((31, 43, 50, 55, 59, 62, 66, 69, 74)):
+    poe(musica, fim, (np.sin(2 * np.pi * nota(m) * q) + .25 * np.sin(4 * np.pi * nota(m) * q)) * np.exp(-q * .55) * np.minimum(1, q * 40), .3 + k * .05, .075)
+    if k > 2: poe(musica, fim + .5 + k * .125, pluck(m + 12, 1.4, 2), .25 + k * .06, .05)
 ir = rng.standard_normal(int(2.2 * SR)) * np.exp(-np.arange(int(2.2 * SR)) / SR * 2.8); ir /= np.abs(ir).sum() / 6
 M = 1 << int(np.ceil(np.log2(N + len(ir))))
 def eco(x, g):
     for c in (0, 1): x[:, c] += g * np.fft.irfft(np.fft.rfft(x[:, c], M) * np.fft.rfft(ir, M), M)[:N]
-eco(musica, .32)
+eco(musica, .2); musica += bateria
 
 # ---- Efeitos: baixos, só para o olho achar o clique ----
 def ruido(d, f0, f1):
@@ -72,10 +90,11 @@ def ruido(d, f0, f1):
     return y * np.sin(np.linspace(0, np.pi, n)) ** 2
 def tom(f0, f1, d, c): q = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f1, len(q))) / SR) * np.exp(-q * c) * np.minimum(1, q * 900)
 estalo = lambda c: np.diff(rng.standard_normal(int(.02 * SR)), prepend=0) * np.exp(-np.arange(int(.02 * SR)) / SR * c)
-SOM = {'clique': lambda: (np.concatenate([estalo(420), np.zeros(int(.06 * SR)), estalo(600) * .5]), .11), 'tique': lambda: (estalo(700), .05),
-       'tecla': lambda: (np.concatenate([estalo(260), np.zeros(200)]) + .0, .12), 'pop': lambda: (tom(420, 760, .14, 26), .07), 'sobe': lambda: (ruido(.7, 300, 2600), .16),
-       'passa': lambda: (ruido(.55, 2200, 500), .16), 'desce': lambda: (tom(880, 330, .5, 7), .045), 'foto': lambda: (np.concatenate([estalo(180), np.zeros(int(.05 * SR)), estalo(240)]), .14),
-       'tranca': lambda: (np.concatenate([tom(200, 140, .07, 40), tom(300, 260, .09, 40)]), .12), 'brilho': lambda: (kalimba(86) + np.pad(kalimba(90), (2600, 0))[:int(1.6 * SR)] + np.pad(kalimba(93), (5200, 0))[:int(1.6 * SR)], .035)}
+sino = lambda *ms: sum(np.pad(pluck(m, 1.2, 2.2), (int(k * .07 * SR), 0))[:int(1.2 * SR)] for k, m in enumerate(ms))
+grave = lambda d, f: (lambda q: np.sin(2 * np.pi * np.cumsum(f + 60 * np.exp(-q * 18)) / SR) * np.exp(-q * d) * np.minimum(1, q * 300))(np.arange(int(1.6 * SR)) / SR)
+SOM = {'clique': lambda: (np.concatenate([estalo(420), np.zeros(int(.06 * SR)), estalo(600) * .5]), .12), 'tique': lambda: (estalo(700), .035),
+       'toque': lambda: (tom(980, 700, .09, 48), .07), 'pop': lambda: (tom(420, 760, .14, 26), .06), 'sobe': lambda: (ruido(.9, 200, 2400), .1), 'passa': lambda: (ruido(.6, 2600, 400), .08),
+       'sub': lambda: (grave(3.4, 44), .2), 'impacto': lambda: (grave(2.6, 38), .34), 'sucesso': lambda: (sino(78, 83, 90), .07), 'brilho': lambda: (sino(83, 86, 90, 95), .04)}
 for s in json.load(open(sons)):
     x, g = SOM[s['tipo']](); poe(efeitos, s['t'], x, .5, g)
 eco(efeitos, .12)
@@ -94,7 +113,7 @@ if tem:
     baixa = np.interp(np.arange(N), np.arange(len(ab)) * 48 - k, ab)
     musica *= (1 - .5 * baixa)[:, None]; efeitos *= (1 - .35 * baixa)[:, None]
     voz *= 10 ** (-19 / 20) / np.sqrt((voz[fala > 0] ** 2).mean())
-musica *= .085 / np.sqrt((musica ** 2).mean())
+musica *= .1 / np.sqrt((musica ** 2).mean())
 
 x = musica + efeitos + voz
 x[:int(.2 * SR)] *= np.linspace(0, 1, int(.2 * SR))[:, None]; x[-int(1.4 * SR):] *= np.linspace(1, 0, int(1.4 * SR))[:, None] ** 1.5

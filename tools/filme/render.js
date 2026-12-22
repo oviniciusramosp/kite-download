@@ -10,7 +10,8 @@ const T = tempos(lang);
 const J = JSON.parse(execFileSync('python3', [path.join(dir, 'janelas.py'), lang], { maxBuffer: 1 << 28 }));
 
 async function abre() {
-  const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const browser = await chromium.launch({ // Um ladrilho só por quadro: com os pequenos, as sombras grandes saem com emendas.
+    args: ['--allow-file-access-from-files', '--run-all-compositor-stages-before-draw', '--disable-checker-imaging', '--disable-partial-raster', '--force-gpu-mem-available-mb=2048', '--default-tile-width=4096', '--default-tile-height=4096', '--max-untiled-layer-width=4096', '--max-untiled-layer-height=4096'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('erro na página:', e.message); process.exitCode = 1; });
   await page.addInitScript(([t, j]) => { window.__T = t; window.__J = j; }, [T, J]);
@@ -44,7 +45,7 @@ const foto = (page, i, fps) => page.evaluate(t => window.render(t), i / fps).the
     const { browser, page } = await abre();
     await anda(page, 0, de, fps);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-      '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p',
+      '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '1', arq], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = de; i < ate; i++) if (!ff.stdin.write(await foto(page, i, fps))) await new Promise(r => ff.stdin.once('drain', r));
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close();

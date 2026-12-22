@@ -25,12 +25,14 @@ module.exports = function tempos(lang) {
       const wav = path.join(__dirname, 'voz', lang, id + '.wav'), texto = R.falas[id][lang];
       const d = fs.existsSync(wav) ? segundos(wav) : texto.length / 15 + .3;
       if (i) t += c.folga;
+      t = Math.max(t, inicio + ((c.em || {})[id] || 0));    // a fala espera a ação dela
       falas[id] = { a: t, b: t + d, texto };
       t += d;
     });
-    t = Math.max(t + c.saida, inicio + c.minimo);
+    // As cenas trocam sempre na batida da trilha.
+    t = Math.ceil((Math.max(t + c.saida, inicio + c.minimo) - .001) / R.batida) * R.batida;
     cenas[c.id] = { a: inicio, b: t };
   }
-  return { lang, dur: t, cenas, falas };
+  return { lang, batida: R.batida, dur: t, cenas, falas };
 };
 if (require.main === module) console.log(JSON.stringify(module.exports(process.argv[2] || 'en'), null, 1));

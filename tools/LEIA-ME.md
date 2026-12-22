@@ -28,12 +28,12 @@ Os botões de baixar apontam para `releases/latest/download/Savanna.dmg`, o DMG 
 
 ## Filme
 
-Um filme por idioma, com narração, trilha e efeitos. A história é o dia de quem vive com IA: o vai e volta entre a página e o chat, o Savanna, e as funções dele, enquanto a manhã vira noite.
+Um filme por idioma, com narração, trilha e efeitos. Ele mostra a IA fazendo coisas, e não só conversando: reserva uma mesa na página, muda o código do que você aponta, organiza as abas e tira as suas tarefas da reunião. O fundo é claro do começo ao fim, o ícone é o PNG do macOS (nunca redesenhado) e, no zoom, a interface ocupa o quadro inteiro.
 
-- `filme/roteiro.json`: as falas nos dois idiomas e a ordem das cenas. Para mudar o texto, mude aqui.
-- `filme/voz.py` (inglês, Qwen3-TTS) e `filme/voz-pt.py` (português do Brasil, Kokoro): geram `voz/<idioma>/<fala>.wav`. São vozes sintéticas, de modelos Apache 2.0 que rodam na máquina. As falas prontas ficam no repositório, então só precisa deles quem mudar o texto.
+- `filme/roteiro.json`: as falas nos dois idiomas, a ordem das cenas e a batida. Para mudar o texto, mude aqui.
+- `filme/voz.py`: grava `voz/<idioma>/<fala>.wav` com a voz do HeyGen. As falas prontas ficam no repositório.
 - `filme/tempos.js`: tira os tempos da duração de cada fala. A animação segue a voz, então cada idioma tem o seu ritmo.
-- `filme/filme.js` e `filme.css`: as cenas. As janelas do Savanna são as mesmas do site (`cenas.py` e `cenas.css`, pelo `janelas.py`), e o ícone sai das camadas do Icon Composer do kite-browser.
+- `filme/filme.js` e `filme.css`: as cenas. As janelas do Savanna usam as peças do site (`cenas.py` e `cenas.css`, pelo `janelas.py`). O restaurante e o site da luminária são inventados.
 - `filme/trilha.py`: a trilha e os efeitos, sintetizados sem amostras de terceiros, com a narração por cima.
 
 ```
