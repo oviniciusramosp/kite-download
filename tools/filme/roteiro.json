@@ -1,0 +1,26 @@
+{
+  "batida": 0.5,
+  "cenas": [
+    { "id": "gancho",    "entrada": 0.5, "folga": 0.3, "saida": 0.6, "minimo": 3.5, "falas": ["h1"] },
+    { "id": "marca",     "entrada": 0.9, "folga": 0.3, "saida": 0.8, "minimo": 5, "falas": ["i1"] },
+    { "id": "agir",      "entrada": 0.4, "folga": 0.4, "saida": 1, "minimo": 16.5, "em": { "a2": 7.4 }, "falas": ["a1", "a2"] },
+    { "id": "apontar",   "entrada": 0.4, "folga": 0.3, "saida": 1, "minimo": 13, "em": { "c2": 7.6 }, "falas": ["c1", "c2"] },
+    { "id": "organizar", "entrada": 0.4, "folga": 0.3, "saida": 1, "minimo": 6, "falas": ["o1"] },
+    { "id": "reuniao",   "entrada": 0.4, "folga": 0.4, "saida": 1, "minimo": 13, "em": { "r2": 8.2 }, "falas": ["r1", "r2"] },
+    { "id": "tudo",      "entrada": 0.7, "folga": 0.3, "saida": 0.8, "minimo": 5.5, "falas": ["l1"] },
+    { "id": "fim",       "entrada": 0.6, "folga": 0.3, "saida": 2, "minimo": 5.5, "falas": ["e1"] }
+  ],
+  "falas": {
+    "h1": { "en": "Your AI can do a lot more than chat.", "pt": "A sua IA sabe fazer muito mais do que conversar." },
+    "i1": { "en": "Meet Savanna, the Mac browser for people who live with AI.", "pt": "Conheça o Savanna, o navegador de Mac para quem vive com IA." },
+    "a1": { "en": "Say what you need, and Claude does it right on the page.", "pt": "Diga o que você precisa, e o Claude faz direto na página." },
+    "a2": { "en": "It picks the day, fills in the form, and waits for your OK.", "pt": "Ele escolhe o dia, preenche tudo e espera o seu OK." },
+    "c1": { "en": "Building a site? Point at what you want to change.", "pt": "Está criando um site? Aponte o que você quer mudar." },
+    "c2": { "en": "Claude edits the code, and you see it happen.", "pt": "O Claude edita o código, e você vê acontecer." },
+    "o1": { "en": "Too many tabs? It sorts them for you.", "pt": "Abas demais? Ele organiza para você." },
+    "r1": { "en": "In meetings, it writes down who said what, with no bot in the call.", "pt": "Nas reuniões, ele anota quem disse o quê, sem robô na chamada." },
+    "r2": { "en": "Then it hands you your to-dos.", "pt": "Depois, separa as suas tarefas." },
+    "l1": { "en": "All with your Chrome extensions, on Safari's engine.", "pt": "Tudo com as suas extensões do Chrome, no motor do Safari." },
+    "e1": { "en": "Savanna. Put your AI to work.", "pt": "Savanna. Ponha a sua IA para trabalhar." }
+  }
+}

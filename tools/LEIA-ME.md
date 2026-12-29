@@ -42,7 +42,27 @@ Cena nova: um desenho no `cena()`, um roteiro no `roteiros.json` e `python3 tool
 
 ## Filme
 
-O filme é em 3D e fica em `filme3d/`. A história é um dia na savana: cada argumento do Savanna é uma cena, com a cor e a luz dela. O texto, a ordem e a duração estão no `roteiro.json`.
+Um filme por idioma, com narração, trilha e efeitos. Ele mostra a IA fazendo coisas, e não só conversando: reserva uma mesa na página, muda o código do que você aponta, organiza as abas e tira as suas tarefas da reunião. O fundo é claro do começo ao fim, o ícone é o PNG do macOS (nunca redesenhado) e, no zoom, a interface ocupa o quadro inteiro.
+
+- `filme/roteiro.json`: as falas nos dois idiomas, a ordem das cenas e a batida. Para mudar o texto, mude aqui.
+- `filme/voz.py`: grava `voz/<idioma>/<fala>.wav` com a voz do HeyGen. As falas prontas ficam no repositório.
+- `filme/tempos.js`: tira os tempos da duração de cada fala. A animação segue a voz, então cada idioma tem o seu ritmo.
+- `filme/filme.js` e `filme.css`: as cenas. As janelas do Savanna (`janelas.py`) usam `pecas.py` e `pecas.css`, uma cópia das cenas do site de quando o filme foi desenhado, para uma mudança no site não mexer nele. O restaurante e o site da luminária são inventados.
+- `filme/trilha.py`: a trilha e os efeitos, sintetizados sem amostras de terceiros, com a narração por cima.
+
+```
+cd tools/filme && npm install
+./gerar.sh pt && ./gerar.sh en     # film-*.mp4, film-*.jpg e film-*.vtt na raiz do site
+node render.js pt --quadros /tmp/quadros 3,14,36   # só esses segundos, para conferir
+```
+
+Quando o filme mudar, suba o `?v=` dele no `site.py`, para o navegador não mostrar o antigo.
+
+Os ícones do Tabler do `site.py` e do `docs.py` também vêm do `node_modules` desta pasta.
+
+### Filme em 3D
+
+Uma versão em 3D, que saiu do site, fica em `filme3d/`. A história é um dia na savana: cada argumento do Savanna é uma cena, com a cor e a luz dela. O texto, a ordem e a duração estão no `roteiro.json`.
 
 1. `cenas3d.py` desenha e renderiza cada cena no Blender (Cycles, só com o processador). As janelas saem com um buraco no lugar da tela, então um render só serve para os dois idiomas.
 2. `telas.js` grava os módulos das cenas do site (`cenas/`), em inglês e português, para entrarem nesses buracos.
@@ -63,8 +83,6 @@ for l in en pt; do ffmpeg -y -ss 8.4 -i /tmp/filme/film-$l.mp4 -frames:v 1 -q:v 
 O render leva umas 3 horas num computador de 4 núcleos e continua de onde parou. Para mudar um texto, basta rodar o `montar.sh`. Para ver só alguns quadros, passe os números no lugar do `-` e use `compor.js` com `--foto`. A duração de cada cena está no `roteiro.json` e no `cenas3d.py`, e as duas precisam bater.
 
 A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` também.
-
-A pasta `filme/` ficou só com os ícones do Tabler que o `site.py` e o `docs.py` usam.
 
 ## Documentação
 
