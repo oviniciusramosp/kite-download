@@ -34,7 +34,9 @@ As janelas animadas do Savanna são um módulo à parte, na pasta `cenas/`, sem 
 - `cenas/motor.js`: toca qualquer roteiro. Cuida do cursor, do hover, do clique, do texto e das voltas, e não conhece nenhuma cena. O formato está explicado no topo do arquivo.
 - `cenas/cenas.css`: o desenho, todo dentro de `.sv`, para nenhuma classe alcançar a página em volta.
 - `tools/cenas.py`: monta o HTML de cada janela e diz o que cada peça faz quando uma marca liga (`data-n`, `data-on`, `data-quando`).
-- `cenas/<nome>.<en|pt>.html`: cada cena sozinha, enchendo a janela. Com `?vezes=2`, toca duas vezes, para sem gastar mais nada e avisa com o evento `cena-fim`. É o jeito de usar uma delas no navegador, num `WKWebView`. Para uma versão nativa, o roteiro vira uma lista de `SceneStep`.
+- `cenas/<nome>.<en|pt>.html`: cada cena sozinha, enchendo a janela. Toca uma vez (duas com `?vezes=2`), para sem gastar mais nada e avisa com o evento `cena-fim`. É o jeito de usar uma delas no navegador, num `WKWebView`. Para uma versão nativa, o roteiro vira uma lista de `SceneStep`.
+
+Na página, cada cena toca uma vez, quando o quadro está inteiro na tela, e para no fim com um botão de ver de novo no canto (`.replay`). Se quase sumir antes de terminar, recomeça na próxima vez que estiver inteira.
 
 Cena nova: um desenho no `cena()`, um roteiro no `roteiros.json` e `python3 tools/site.py`. O estado é só marca, texto e número, então nunca mude nada de uma cena por fora do roteiro. Nunca use `scale`, `rotate` ou `translate` soltos no `.cur`: eles mudam a posição do cursor.
 

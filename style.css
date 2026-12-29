@@ -3,7 +3,7 @@
   --bg: #fbfbfd; --bg2: #f5f5f7; --card: #ffffff; --line: rgba(0, 0, 0, .08);
   --fg: #1d1d1f; --fg2: #6e6e73; --accent: #0071e3; --warm: #f5a524;
   --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 40px rgba(0, 0, 0, .08);
-  --r: 28px; --max: 1180px;
+  --r: 20px; --max: 1180px;
   --spring: cubic-bezier(.2, .9, .25, 1.05);
   color-scheme: light;
 }
@@ -48,16 +48,17 @@ main > section { padding: 0 24px; }
 
 /* Hero: título, botão e o filme logo embaixo */
 main { margin-top: -64px; }
-.hero { position: relative; text-align: center; padding-top: 120px !important; overflow: hidden; }
+/* Sem overflow: a sombra do filme passa para a seção de baixo. Quem corta o brilho nos lados é o main. */
+.hero { position: relative; text-align: center; padding-top: 120px !important; }
 .glow {
-  position: absolute; inset: -6% -20% auto; height: 900px; z-index: -1; pointer-events: none; filter: blur(60px); opacity: .55;
+  position: absolute; inset: 0 -20% auto; height: min(900px, 90%); z-index: -1; pointer-events: none; filter: blur(60px); opacity: .55;
   background:
     radial-gradient(40% 50% at 30% 45%, color-mix(in srgb, var(--warm) 55%, transparent), transparent 70%),
     radial-gradient(40% 50% at 72% 40%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%);
 }
 .appicon { display: grid; width: max-content; margin: 0 auto 20px; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .18)); }
 .hero h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.035em; max-width: 16ch; margin: 0 auto; }
-.sub { font-size: clamp(18px, 1.8vw, 21px); color: var(--fg2); max-width: 40ch; margin: 18px auto 0; }
+.sub { font-size: clamp(18px, 1.8vw, 21px); color: var(--fg2); max-width: 54ch; margin: 18px auto 0; text-wrap: balance; }
 .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; }
 .cta small { color: var(--fg2); font-size: 14px; }
 .film {
@@ -77,7 +78,7 @@ main { margin-top: -64px; }
 .film.playing .sound { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
 /* Funciona com */
-.works { text-align: center; padding-top: 56px !important; }
+.works { position: relative; text-align: center; padding-top: 56px !important; }
 .works p { color: var(--fg2); font-size: 14px; font-weight: 500; }
 .marquee {
   display: flex; overflow: hidden; margin-top: 24px; max-width: var(--max); margin-inline: auto;
@@ -106,8 +107,8 @@ main { margin-top: -64px; }
 .lead { color: var(--fg2); font-size: clamp(18px, 1.8vw, 21px); max-width: 44ch; margin: 18px auto 0; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .side { background: var(--bg2); border-radius: var(--r); padding: 36px; }
-.side > svg { width: 32px; height: 32px; color: var(--accent); stroke-width: 1.75; }
-.side:last-child > svg { color: var(--warm); }
+.side .from { display: flex; gap: 8px; margin: -4px; }
+.side .from img { width: 56px; height: 56px; display: block; }
 .side h3 { font-size: 24px; margin-top: 18px; }
 .side ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
 .side li { display: flex; gap: 10px; }
@@ -123,20 +124,25 @@ main { margin-top: -64px; }
 
 /* Configurar com a IA: pedidos como balões de conversa */
 .asks {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding: 36px; border-radius: var(--r);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 36px; border-radius: var(--r);
   background:
     radial-gradient(80% 90% at 15% 10%, color-mix(in srgb, var(--warm) 22%, transparent), transparent 60%),
     radial-gradient(80% 90% at 90% 90%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%), var(--bg2);
   box-shadow: 0 0 0 1px var(--line);
 }
 .bubble {
-  max-width: 82%; padding: 12px 18px; border-radius: 22px 22px 6px 22px; background: var(--accent); color: #fff;
+  position: relative; max-width: 82%; padding: 12px 18px; border-radius: 22px; background: var(--accent); color: #fff;
   font-size: 16px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 .bubble.reply {
-  align-self: flex-start; border-radius: 22px 22px 22px 6px; background: var(--card); color: var(--fg);
-  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  align-self: flex-start; margin-top: 12px; background: var(--card); color: var(--fg); box-shadow: var(--shadow);
 }
+/* A pontinha dos apps de mensagens, só na última de cada lado. */
+.bubble:has(+ .reply)::after, .bubble.reply::after {
+  content: ""; position: absolute; right: -6px; bottom: 0; width: 24px; height: 20px; background: inherit;
+  clip-path: path("M18 0C18 9 19.5 15.5 24 19.4C24.3 19.7 24.1 20 23.7 20C18.8 20 14.6 18.6 11.4 15.8L0 20V0Z");
+}
+.bubble.reply::after { right: auto; left: -6px; transform: scaleX(-1); }
 .js .bubble { opacity: 0; transform: translateY(16px) scale(.92); transform-origin: 100% 100%; transition: opacity .35s ease, transform .5s var(--spring); }
 .js .bubble.reply { transform-origin: 0 100%; }
 .js .bubble.on { opacity: 1; transform: none; }
