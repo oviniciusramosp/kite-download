@@ -13,7 +13,7 @@ This documentation also comes as plain text, made for AIs. That way Claude, Chat
 | [`/pt/llms-full.txt`](https://savannabrowser.com/pt/llms-full.txt) | The whole documentation in Portuguese, in one file |
 | `/docs/<section>.md` | Each section in Markdown, like [comecar.md](https://savannabrowser.com/docs/comecar.md) |
 
-In each section of this page, **Copy Markdown** copies its text, and **Copy All** at the top copies the whole documentation, ready to paste into a chat.
+On each page, **Copy Markdown** copies its text. **Copy All**, on the [first page](https://savannabrowser.com/docs/comecar.md), copies the whole documentation, ready to paste into a chat.
 
 ## Give It to Your AI
 

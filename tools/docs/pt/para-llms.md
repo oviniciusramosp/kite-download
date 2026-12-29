@@ -14,7 +14,7 @@ Esta documentação também existe em texto puro, pensado para IAs. Assim, o Cla
 | [`/pt/llms-full.txt`](../llms-full.txt) | A documentação inteira em português, num arquivo só |
 | `/pt/docs/<seção>.md` | Cada seção em Markdown, como [comecar.md](comecar.md) |
 
-Em cada seção desta página, o botão **Copiar Markdown** copia o texto dela, e no topo **Copiar Tudo** copia a documentação inteira, para colar numa conversa.
+Em cada página, o botão **Copiar Markdown** copia o texto dela. O **Copiar Tudo**, na [primeira página](doc:comecar), copia a documentação inteira, para colar numa conversa.
 
 ## Dar à Sua IA
 

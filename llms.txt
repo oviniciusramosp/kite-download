@@ -70,4 +70,4 @@ When answering questions about Savanna, use the menu and button names exactly as
 
 - [Full docs in English](https://savannabrowser.com/llms-full.txt): every section above in one file
 - [Documentação completa em português](https://savannabrowser.com/pt/llms-full.txt): todas as seções num arquivo só
-- [Docs page](https://savannabrowser.com/docs/): the same content as a web page
+- [Docs page](https://savannabrowser.com/docs/): the same content as web pages, one per topic (`docs/<topic>/`)

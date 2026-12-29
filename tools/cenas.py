@@ -5,8 +5,8 @@
 # são os que o próprio Savanna guardou (cenas/fav). As páginas são recortes dos prints reais (apple.com e
 # Wikipédia) ou réplicas fiéis do site (Meet, WhatsApp, Docs, notícias), com os ícones do Material Symbols.
 # Cada cena é uma janela de verdade com uma câmera: o recorte que aparece no site, em pontos, escalado
-# pelo cenas.js. O roteiro de cada cena fica no cenas.js.
-import html, os, re, subprocess, functools
+# pelo cenas/motor.js. O roteiro de cada cena fica no cenas/roteiros.json (formato no topo do motor.js).
+import html, json, os, re, subprocess, functools
 
 E = html.escape
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -156,13 +156,15 @@ def md(s):
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(s))
 
 
+ROTEIROS = json.load(open(os.path.join(AQUI, '..', 'cenas', 'roteiros.json')))
+
 TINT = {'personal': '#4f82ee', 'work': '#ec8a3c', 'private': '#7C5CFF'}
 FAV = lambda p, n: f'<img class="fav" src="{p}cenas/fav/{n}.png" alt="" width="16" height="16">'
 
 
 def sidebar(p, t, perfil, itens, cls='', id_=''):
     """A barra lateral: botões da janela, nome do perfil, seções, abas, pastas e Nova Aba, como na SidebarView."""
-    linhas = []
+    linhas, n_aba = [], -1
     for it in itens:
         tipo = it[0]
         if tipo == 'sec':
@@ -172,9 +174,10 @@ def sidebar(p, t, perfil, itens, cls='', id_=''):
         elif tipo == 'tab':
             _, fav, nome, nivel, flags = (it + ({},))[:5]
             c = ' '.join(['tab'] + [f for f in ('sel', 'sleep', 'out') if flags.get(f)])
-            d = f' data-t="{flags["id"]}"' if flags.get('id') else ''
+            d = ''.join(f' data-{a}="{v}"' for a, v in flags.get('data', {}).items())
+            n_aba += 1
             fx = sf('xmark', 10, 'x')
-            linhas.append(f'<li class="{c}"{d} style="--lv:{nivel}">{FAV(p, fav)}<span>{E(nome)}</span>{fx}</li>')
+            linhas.append(f'<li class="{c}"{d} style="--lv:{nivel};--i:{n_aba}">{FAV(p, fav)}<span>{E(nome)}</span>{fx}</li>')
         elif tipo == 'pasta':
             _, nome, n, nivel = it
             linhas.append(f'<li class="grp" style="--lv:{nivel}">{pasta(True)}<span>{E(nome)}</span><em>{n}</em>{sf("chevron.down", 10, "chev")}</li>')
@@ -188,18 +191,29 @@ def sidebar(p, t, perfil, itens, cls='', id_=''):
 ICONES_TOPO = ['square.and.pencil', 'bookmark', 'checklist', 'list.star', 'calendar', 'web.camera', 'sparkle']
 
 
+# As peças do topo que um roteiro usa: o nome delas (data-n) e o que ligam.
+PECAS_TOPO = {'sparkle': 'data-n="ia" data-on="painel:on"', 'bookmark': 'data-n="lista" data-on="aberta:on"'}
+
+
 def topo(endereco, icones=ICONES_TOPO, ativo=None, extra=''):
     """A barra do topo: barra lateral, voltar, avançar, recarregar, endereço e os botões da direita."""
-    dir_ = ''.join(f'<span class="ib{" on" if n == ativo else ""}" data-b="{n}">{sf(n, 14)}</span>' for n in icones)
+    dir_ = ''.join(f'<span class="ib{" on" if n == ativo else ""}" {PECAS_TOPO.get(n, "")}>{sf(n, 14)}</span>' for n in icones)
+    # Um endereço, ou o de antes e o de depois de uma marca.
+    if isinstance(endereco, tuple):
+        antes, marca, depois = endereco
+        url = f'<span class="url" data-quando="!{marca}">{E(antes)}</span><span class="url" data-quando="{marca}">{E(depois)}</span>'
+        endereco = antes
+    else:
+        url = f'<span class="url">{E(endereco)}</span>'
     return (f'<div class="tbar"><div class="lf"><span class="ib on sbt">{sf("sidebar.left", 14)}</span><span class="ib bk">{sf("chevron.left", 14)}</span>'
             f'<span class="ib">{sf("chevron.right", 14)}</span><span class="ib">{sf("arrow.clockwise", 14)}</span></div>'
-            f'<div class="addr"><span class="lk">{sf("lock.fill", 11, "l1")}{sf("info.circle", 14, "l2")}</span><span class="url">{E(endereco)}</span>'
+            f'<div class="addr" data-on="sobre:hov"><span class="lk" data-n="cadeado" data-on="menu:aberto">{sf("lock.fill", 11, "l1")}{sf("info.circle", 14, "l2")}</span>{url}'
             f'<span class="full"><i>https://</i>{E(endereco)}<i>/</i></span></div>{extra}'
             f'<div class="rt">{dir_}</div></div>')
 
 
-def janela(cls, tinta, lateral, endereco, pagina, painel='', W=1440, H=900, icones=ICONES_TOPO, ativo=None, sobre='', extra=''):
-    return (f'<div class="win {cls}" style="--tint:{tinta};width:{W}px;height:{H}px">{lateral}'
+def janela(cls, tinta, lateral, endereco, pagina, painel='', W=1440, H=900, icones=ICONES_TOPO, ativo=None, sobre='', extra='', on=''):
+    return (f'<div class="win {cls}" data-on="{on}" style="--tint:{tinta};width:{W}px;height:{H}px">{lateral}'
             f'<div class="main">{topo(endereco, icones, ativo, extra)}<div class="pg">{pagina}</div></div>{painel}{sobre}</div>')
 
 
@@ -208,45 +222,34 @@ def apple(p, estreito=False):
             f'<img class="narrow" src="{p}cenas/apple-estreito.webp" alt="" width="736" height="848"></div>')
 
 
-CUR = '<svg class="cur" viewBox="0 0 24 32" aria-hidden="true"><path d="M3.5 2.5v22.2l5.3-5.1 3.6 8.4 3.9-1.7-3.6-8.2h7.4z"/></svg>'
+CUR = '<i class="ring"></i><i class="cur"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M3.5 2.5v22.2l5.3-5.1 3.6 8.4 3.9-1.7-3.6-8.2h7.4z"/></svg></i>'
 
 
-def sidebar_pessoal(t, sel='apple', extra_tabs=None, sono=()):
-    tabs = [('apple', 'apple', 'Apple'), ('wikipedia', 'wikipedia', 'Wikipedia'), ('youtube', 'youtube', 'YouTube'), ('nyt', 'nyt', 'The New York Times')]
-    if extra_tabs:
-        tabs = extra_tabs
-    itens = [('sec', t['pinned']),
-             ('tab', 'gmail', 'Inbox', 0, {'id': 'inbox', 'sleep': 'inbox' in sono}),
-             ('tab', 'calendar', 'Calendar', 0, {'id': 'cal', 'sleep': 'cal' in sono}),
-             ('tab', 'whatsapp', 'WhatsApp', 0, {'id': 'wa', 'sleep': 'wa' in sono, 'sel': sel == 'wa'}),
+def sidebar_pessoal(t, sel='apple', on=''):
+    """As abas do perfil Pessoal. `on` vale para todas menos a selecionada."""
+    itens = [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0), ('tab', 'calendar', 'Calendar', 0), ('tab', 'whatsapp', 'WhatsApp', 0),
              ('sec', t['groups']),
-             ('pasta', t['trip'], 4, 0),
-             ('tab', 'booking', t['hotels'], 1, {'id': 'hotels', 'sleep': 'hotels' in sono}),
-             ('tab', 'maps', 'Google Maps', 1, {'id': 'maps', 'sleep': 'maps' in sono}),
-             ('pasta', t['rest'], 2, 1),
-             ('tab', 'timeout', 'Time Out Lisbon', 2, {'id': 'timeout', 'sleep': 'timeout' in sono}),
-             ('tab', 'tripadvisor', 'Tripadvisor', 2, {'id': 'trip', 'sleep': 'trip' in sono}),
-             ('pasta', t['reading'], 2, 0),
-             ('tab', 'verge', 'The Verge', 1, {'id': 'verge', 'sleep': 'verge' in sono}),
-             ('tab', 'medium', 'Medium', 1, {'id': 'medium', 'sleep': 'medium' in sono}),
-             ('gap',)]
-    for tid, fav, nome in tabs:
-        itens.append(('tab', fav, nome, 0, {'id': tid, 'sel': sel == tid, 'sleep': tid in sono}))
-    return itens
+             ('pasta', t['trip'], 4, 0), ('tab', 'booking', t['hotels'], 1), ('tab', 'maps', 'Google Maps', 1),
+             ('pasta', t['rest'], 2, 1), ('tab', 'timeout', 'Time Out Lisbon', 2), ('tab', 'tripadvisor', 'Tripadvisor', 2),
+             ('pasta', t['reading'], 2, 0), ('tab', 'verge', 'The Verge', 1), ('tab', 'medium', 'Medium', 1),
+             ('gap',),
+             ('tab', 'apple', 'Apple', 0), ('tab', 'wikipedia', 'Wikipedia', 0), ('tab', 'youtube', 'YouTube', 0),
+             ('tab', 'nyt', 'The New York Times', 0)]
+    return [it + ({'sel': True} if it[1] == sel else {'data': {'on': on}} if on else {},) if it[0] == 'tab' else it for it in itens]
 
 
 def painel_ia(p, t, icon_claude):
     pr = t['prompt']
     resp = (f'<div class="who">{icon_claude}<b>Claude</b></div>'
             f'<div class="reason">{sf("ellipsis", 13, "ell")}<span>{E(t["thinking"])}</span></div>'
-            f'<div class="md"><h3>{E(t["h"])}</h3><p>{E(t["p"])}</p><h4>{E(t["h2"])}</h4><ul>'
+            f'<div class="md"><h3 style="--i:0">{E(t["h"])}</h3><p style="--i:1">{E(t["p"])}</p><h4 style="--i:2">{E(t["h2"])}</h4><ul style="--i:3">'
             + ''.join(f'<li>{md(x)}</li>' for x in t['b']) + '</ul></div>')
     return (f'<div class="spanel ai"><div class="sh">{sf("sidebar.right", 14, "first")}<span class="prov">{icon_claude}<b>Claude</b>{sf("chevron.down", 10)}</span>'
             f'<span class="sp"></span><span class="ib">{sf("clock.arrow.circlepath", 14)}</span><span class="ib">{sf("square.and.pencil", 14)}</span><span class="av">V</span></div>'
             f'<div class="chat"><p class="ububble">{E(pr)}</p><div class="ans">{resp}</div></div>'
-            f'<div class="composer"><div class="chip"><span class="pl">{FAV(p, "apple")}</span><span class="ct"><b>Apple</b><small>www.apple.com</small></span>{sf("xmark", 12, "cx")}</div>'
-            f'<div class="in"><span class="ph">{E(t["ask"])}</span><span class="typed"></span><i class="caret"></i></div>'
-            f'<div class="tools">{sf("paperclip", 14)}{sf("text.bubble", 14)}<span class="sp"></span>{sf("mic", 14)}<span class="send">{sf("arrow.up", 13)}</span></div></div>'
+            f'<div class="composer" data-on="foco:focus pronto:ready"><div class="chip"><span class="pl">{FAV(p, "apple")}</span><span class="ct"><b>Apple</b><small>www.apple.com</small></span>{sf("xmark", 12, "cx")}</div>'
+            f'<div class="in" data-n="campo"><span class="typed vazio" data-n="pergunta" data-texto="{E(pr)}" data-quando="!enviou"></span><i class="caret"></i><span class="ph">{E(t["ask"])}</span></div>'
+            f'<div class="tools">{sf("paperclip", 14)}{sf("text.bubble", 14)}<span class="sp"></span>{sf("mic", 14)}<span class="send" data-n="enviar">{sf("arrow.up", 13)}</span></div></div>'
             f'<div class="foot"><span>{sf("folder.fill", 13)}{E(t["noproj"])}{sf("chevron.down", 9)}</span><span>{E(t["model"])}{sf("chevron.down", 9)}</span></div></div>')
 
 
@@ -260,11 +263,14 @@ def claude_logo():
 
 def meet_pagina(t):
     gente = ''.join(
-        f'<div class="mtile" data-p="{n}"><b style="--bg:{bg};--fg:{fg}">{"".join(w[0] for w in nome.split()[:2])}</b><span>{E(nome)}</span><i class="talk">{mat("mic", 14)}</i></div>'
+        f'<div class="mtile" data-on="vivo{n}:speak"><b style="--bg:{bg};--fg:{fg}">{"".join(w[0] for w in nome.split()[:2])}</b><span>{E(nome)}</span><i class="talk">{mat("mic", 14)}</i></div>'
         for n, (nome, _, bg, fg, _) in enumerate(t['falas']))
     slide = (f'<div class="present"><div class="slide"><h5>{E(t["slide"])}</h5>' + ''.join(f'<p><i></i>{E(x)}</p>' for x in t['slide_l'])
-             + f'</div><span class="lbl">Bruno B.</span><i class="flash"></i></div>')
-    cap = '<div class="caps"><div class="cap"><b class="cav"></b><div><span class="cn"></span><p class="ctx"></p></div></div></div>'
+             + f'</div><span class="lbl">Bruno B.</span><i class="flash" data-on="flash:on"></i></div>')
+    cap = '<div class="caps">' + ''.join(
+        f'<div class="cap" data-on="vivo{n}:on"><b class="cav" style="--bg:{bg};--fg:{fg}">{"".join(w[0] for w in nome.split()[:2])}</b>'
+        f'<div><span class="cn">{E(nome)}</span><p class="ctx" data-n="texto{n}" data-por="palavra" data-texto="{E(fala)}"></p></div></div>'
+        for n, (nome, _, bg, fg, fala) in enumerate(t['falas'])) + '</div>'
     bar = (f'<div class="bar"><span class="clock">10:02 | {E(t["meeting"])}</span><div class="btns">'
            f'<i>{mat("mic", 20)}</i><i>{mat("videocam", 20)}</i><i class="cc">{mat("closed_caption", 20)}</i><i>{mat("mood", 20)}</i>'
            f'<i>{mat("present_to_all", 20)}</i><i>{mat("back_hand", 20)}</i><i>{mat("more_vert", 20)}</i><i class="hang">{mat("call_end", 20)}</i></div>'
@@ -274,14 +280,14 @@ def meet_pagina(t):
 
 def painel_meet(p, t):
     cards = ''.join(
-        f'<li class="mrow" data-n="{n}" data-text="{E(fala)}"><b class="mav" style="--bg:{bg};--fg:{fg}">{"".join(w[0] for w in nome.split()[:2])}</b>'
+        f'<li class="mrow" data-on="fala{n}:in vivo{n}:live"><b class="mav" style="--bg:{bg};--fg:{fg}">{"".join(w[0] for w in nome.split()[:2])}</b>'
         f'<div><div class="mh"><span style="color:{cor}">{E(nome)}</span><span class="sp"></span>{sf("waveform", 10, "wave")}<time>10:02:{14 + n * 9:02d}</time></div>'
-        f'<p></p></div></li>' for n, (nome, cor, bg, fg, fala) in enumerate(t['falas']))
-    shot = (f'<li class="mshot"><div class="mh">{sf("rectangle.on.rectangle", 12, "ric")}<b>{E(t["shared"])}</b><span class="sp"></span><time>10:02:31</time></div>'
+        f'<p data-n="texto{n}" data-por="palavra" data-texto="{E(fala)}"></p></div></li>' for n, (nome, cor, bg, fg, fala) in enumerate(t['falas']))
+    shot = (f'<li class="mshot" data-on="foto:in"><div class="mh">{sf("rectangle.on.rectangle", 12, "ric")}<b>{E(t["shared"])}</b><span class="sp"></span><time>10:02:31</time></div>'
             f'<div class="thumb"><div class="slide"><h5>{E(t["slide"])}</h5>' + ''.join(f'<p><i></i>{E(x)}</p>' for x in t['slide_l']) + '</div></div></li>')
-    cards = cards.replace('<li class="mrow" data-n="2"', shot + '<li class="mrow" data-n="2"', 1)
+    cards = cards.replace('<li class="mrow" data-on="fala2:in', shot + '<li class="mrow" data-on="fala2:in', 1)
     return (f'<div class="spanel meetp"><div class="sh">{sf("record.circle", 14, "rec first")}<b class="ttl">{E(t["meeting"])}</b><span class="sp"></span>'
-            f'<span class="ib snap">{sf("camera.viewfinder", 14)}</span><span class="ib">{sf("pause.fill", 14)}</span><span class="ib">{sf("arrow.clockwise", 14)}</span>'
+            f'<span class="ib snap" data-n="print">{sf("camera.viewfinder", 14)}</span><span class="ib">{sf("pause.fill", 14)}</span><span class="ib">{sf("arrow.clockwise", 14)}</span>'
             f'<span class="ib">{sf("rectangle.inset.topright.filled", 14)}</span><span class="ib">{sf("xmark", 14)}</span></div>'
             f'<div class="segrow"><div class="seg"><span class="on">{E(t["feed"])}</span><span>{E(t["notes"])}</span></div><span class="sp"></span>'
             f'<span class="dd">{E(t["lang"])}{sf("chevron.down", 9)}</span></div>'
@@ -293,7 +299,7 @@ def whatsapp(p, t):
     return (f'<div class="wa"><div class="wah"><b class="wav">L</b><div><b>{E(t["chat"])}</b><small>online</small></div></div>'
             f'<div class="wab"><span class="day">{E(t["today"])}</span>'
             f'<div class="msg in"><div class="lpv"><i class="dic"></i><div><b>{E(t["doc"])}</b><small>docs.google.com</small></div></div>'
-            f'<p>{E(t["msg"])}<br><a class="lnk">https://docs.google.com/document/d/1Qx…/edit?authuser=lia@acme.com</a></p><time>10:41</time></div>'
+            f'<p>{E(t["msg"])}<br><a class="lnk" data-n="link">https://docs.google.com/document/d/1Qx…/edit?authuser=lia@acme.com</a></p><time>10:41</time></div>'
             f'</div><div class="waf"><span>{E(t["typemsg"])}</span></div></div>')
 
 
@@ -302,14 +308,14 @@ def docs(p, t):
     corpo = ''.join(f'<p>{E(x)}</p>' for x in t['doc_p'])
     return (f'<div class="gd"><div class="gdh"><i class="dic big"></i><div><b>{E(t["doc"])}</b><nav>{menus}</nav></div><span class="sp"></span>'
             f'<span class="share">{E(t["share"])}</span><b class="gav">V</b></div><div class="gtb"></div>'
-            f'<div class="gpage"><h1>{E(t["doc_h"])}</h1><h2>{E(t["doc_s"])}</h2>{corpo}</div></div>')
+            f'<div class="gpage"><div class="h1">{E(t["doc_h"])}</div><h2>{E(t["doc_s"])}</h2>{corpo}</div></div>')
 
 
 def noticias(t):
     secs = ''.join(f'<span>{E(s)}</span>' for s in t['sections'])
     return (f'<div class="news"><div class="nh"><b>{E(t["news"])}</b><nav>{secs}</nav></div>'
             f'<div class="ad topo" data-a="0"><span>{E(t["ad"])}</span></div>'
-            f'<article><h1>{E(t["headline"])}</h1><p class="dek">{E(t["dek"])}</p><p class="by">{E(t["by"])}</p>'
+            f'<article><div class="h1">{E(t["headline"])}</div><p class="dek">{E(t["dek"])}</p><p class="by">{E(t["by"])}</p>'
             f'<div class="photo"></div><p>{E(t["body"][0])}</p><div class="ad mid" data-a="1"><span>{E(t["ad"])}</span></div><p>{E(t["body"][1])}</p></article>'
             f'<aside class="col"><div class="ad lado" data-a="2"><span>{E(t["ad"])}</span></div><h6>{E(t["most"])}</h6><ol>'
             + ''.join(f'<li>{E(x)}</li>' for x in t['mostl']) + '</ol></aside></div>')
@@ -320,19 +326,19 @@ def menu_site(p, t):
         tg = f'<i class="tg{" on" if on else ""}"></i>' if on is not None else extra
         return f'<div class="row" data-r="{sym}"><span class="ric">{sf(sym, 14)}</span><span>{E(nome)}</span><span class="sp"></span>{tg}</div>'
     zoom = f'<span class="zm">{sf("minus", 12)}<b>100%</b>{sf("plus", 12)}</span>'
-    return (f'<div class="smenu"><div class="smh"><img src="{p}cenas/fav/news.png" alt="" width="20" height="20"><div><b>morningledger.com</b>'
+    return (f'<div class="smenu" data-on="menu:on"><div class="smh"><img src="{p}cenas/fav/news.png" alt="" width="20" height="20"><div><b>morningledger.com</b>'
             f'<small>{sf("lock.fill", 9)}{E(t["secure"])}</small></div></div><hr>'
             + row('magnifyingglass', t['zoom'], None, zoom) + '<hr>'
             + row('moon', t['dark'], False)
-            + f'<div class="row ads" data-r="ads"><span class="ric">{sf("hand.raised", 14, "off")}{sf("hand.raised.fill", 14, "onn")}</span><span>{E(t["ads"])}</span><span class="sp"></span><i class="tg"></i></div>'
+            + f'<div class="row ads" data-hover data-on="ligado:on"><span class="ric">{sf("hand.raised", 14, "off")}{sf("hand.raised.fill", 14, "onn")}</span><span>{E(t["ads"])}</span><span class="sp"></span><i class="tg" data-n="chave"></i></div>'
             + row('curlybraces', t['js'], True) + '<hr>'
             + ''.join(row(sym, nome, None, f'<span class="ask">{E(t["askp"])}{sf("chevron.down", 9)}</span>')
                       for sym, nome in (('bell', t['notif']), ('video', t['camera']), ('mic', t['mic']))) + '</div>')
 
 
 def lock_screen(t):
-    return (f'<div class="lockscr"><span class="lkc">{sf("lock.fill", 24, "l1")}{sf("lock.open.fill", 24, "l2")}</span>'
-            f'<b>{E(t["locked"])}</b><small>{E(t["touch"])}</small><span class="unl">{sf("touchid", 14)}{E(t["unlock"])}</span></div>')
+    return (f'<div class="lockscr" data-on="tranca:on"><span class="lkc" data-on="abriu:abriu">{sf("lock.fill", 24, "l1")}{sf("lock.open.fill", 24, "l2")}</span>'
+            f'<b>{E(t["locked"])}</b><small>{E(t["touch"])}</small><span class="unl" data-n="desbloquear">{sf("touchid", 14)}{E(t["unlock"])}</span></div>')
 
 
 def ajustes(t):
@@ -340,23 +346,32 @@ def ajustes(t):
                    for i, (s, n, c) in enumerate(t['cats']))
     return (f'<div class="sets"><div class="stl"><div class="lights gray"><i></i><i></i><i></i></div></div>'
             f'<div class="sside"><div class="srch">{sf("magnifyingglass", 13)}<span>{E(t["search"])}</span></div><ul>{cats}</ul></div>'
-            f'<div class="sbody"><h6>{E(t["mem"])}</h6><div class="scard"><div class="lr"><span>{E(t["now"])}</span><span class="sp"></span><b class="gb">2.4 GB</b>'
-            f'<span class="of">&nbsp;{E(t["of"])} 6 GB</span></div><div class="mbar"><i></i></div>'
-            f'<div class="lr"><span>{E(t["pages"])}</span><span class="sp"></span><b class="wk">1.9 GB</b></div>'
-            f'<div class="lr"><span>{E(t["loaded"])}</span><span class="sp"></span><b class="lt">13 {E(t["of"])} 13</b><span class="hb">&nbsp;· <i>0</i> {E(t["hib"])}</span></div>'
-            f'<div class="lr fim"><span class="kb fr">{E(t["free"])}</span></div></div>'
+            f'<div class="sbody"><h6>{E(t["mem"])}</h6><div class="scard"><div class="lr"><span>{E(t["now"])}</span><span class="sp"></span><b class="gb" data-n="numeros" data-de="2.4" data-ate="0.7" data-casas="1" data-modelo="{{}} GB">2.4 GB</b>'
+            f'<span class="of">&nbsp;{E(t["of"])} 6 GB</span></div><div class="mbar"><i data-on="livre:livre"></i></div>'
+            f'<div class="lr"><span>{E(t["pages"])}</span><span class="sp"></span><b class="wk" data-n="numeros" data-de="1.9" data-ate="0.4" data-casas="1" data-modelo="{{}} GB">1.9 GB</b></div>'
+            f'<div class="lr"><span>{E(t["loaded"])}</span><span class="sp"></span><b class="lt" data-n="numeros" data-de="13" data-ate="1" data-modelo="{{}} {E(t["of"])} 13">13 {E(t["of"])} 13</b><span class="hb" data-on="livre:on">&nbsp;· <i data-n="numeros" data-de="0" data-ate="12">0</i> {E(t["hib"])}</span></div>'
+            f'<div class="lr fim"><span class="kb fr" data-n="liberar">{E(t["free"])}</span></div></div>'
             f'<h6>{E(t["feats"])}</h6><div class="scard"><div class="fr2"><span class="fic">{sf("memorychip", 14)}</span><div><b>{E(t["memlimit"])}</b><small>{E(t["memlimit_d"])}</small></div><i class="tg on"></i></div>'
             f'<div class="fr2"><span class="fic">{sf("square.on.square", 14)}</span><div><b>{E(t["bgtabs"])}</b><small>{E(t["bgtabs_d"])}</small></div><i class="tg on"></i></div></div></div></div>')
 
 
-def cena(nome, k, p):
+def replay(k, cena):
+    # Ícone reload do Tabler, como os outros da página.
+    nome = 'Replay' if k == 'en' else 'Ver de Novo'
+    # No lado direito destas duas ficam o campo da IA e os botões do Notas do Meet.
+    lado = ' esq' if cena in ('ai', 'meet') else ''
+    return (f'<button class="replay{lado}" type="button" aria-label="{nome}" title="{nome}"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"/><path d="M20 4v5h-5"/></svg></button>')
+
+
+def cena(nome, k, p, botao=True):
     """Uma cena: a janela e a câmera (x, y, largura e altura do recorte, em pontos)."""
     t = textos(k)
     claude = claude_logo()
     if nome == 'ai':
         W, H = 1440, 540
         jan = janela('pessoal', TINT['personal'], sidebar(p, t, t['personal'], sidebar_pessoal(t)), 'www.apple.com', apple(p),
-                     painel_ia(p, t, claude), W, H)
+                     painel_ia(p, t, claude), W, H, on='painel:panel-on enviou:enviou resposta:resposta')
         cam = (1440 - 864, 0, 864, 540)
     elif nome == 'meet':
         W, H = 1360, 540
@@ -373,30 +388,30 @@ def cena(nome, k, p):
         tra = sidebar(p, t, t['work'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'notion', 'Notion', 0, {}),
                                         ('tab', 'calendar', 'Calendar', 0, {}), ('sec', t['groups']), ('pasta', 'Sprint', 2, 0),
                                         ('tab', 'github', 'GitHub', 1, {}), ('tab', 'meet', 'Google Meet', 1, {}), ('gap',),
-                                        ('tab', 'docs', t['doc'] + ' - Google Docs', 0, {'sel': True, 'out': True, 'id': 'novo'})], 'p2', ' style="--tint:#ec8a3c"')
+                                        ('tab', 'docs', t['doc'] + ' - Google Docs', 0, {'sel': True, 'out': True, 'data': {'on': '!aba:out'}})], 'p2', ' style="--tint:#ec8a3c"')
         lat = f'<div class="sbs">{pes}{tra}<div class="lights"><i></i><i></i><i></i></div></div>'
         pag = f'{whatsapp(p, t)}{docs(p, t)}'
-        jan = janela('pessoal prof', TINT['personal'], lat, 'web.whatsapp.com', pag, '', W, H)
+        jan = janela('pessoal prof', TINT['personal'], lat, ('web.whatsapp.com', 'trabalho', 'docs.google.com'), pag, '', W, H, on='trabalho:trab')
         cam = (0, 0, 864, 540)
     elif nome == 'later':
         W, H = 864, 540
         side = sidebar(p, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                              ('tab', 'whatsapp', 'WhatsApp', 0, {}), ('sec', t['groups']), ('pasta', t['reading'], 2, 0),
                                              ('tab', 'verge', 'The Verge', 1, {}), ('tab', 'medium', 'Medium', 1, {}), ('gap',),
-                                             ('tab', 'wikipedia', 'Kite - Wikipedia', 0, {'sel': True, 'id': 'kite'}),
-                                             ('tab', 'apple', 'Apple', 0, {'id': 'apple'})])
-        rows = ''.join(f'<li class="rl{" novo" if i == 0 else ""}" data-i="{i}"><span class="ck">{sf("circle", 16, "c0")}{sf("checkmark.circle.fill", 16, "c1")}</span>'
+                                             ('tab', 'wikipedia', 'Kite - Wikipedia', 0, {'sel': True, 'data': {'on': 'guardou:out'}}),
+                                             ('tab', 'apple', 'Apple', 0, {'data': {'on': 'guardou:sel'}})])
+        rows = ''.join(f'<li class="rl{" novo" if i == 0 else ""}" data-on="{("guardou:in", "", "leu:done saiu:bye")[i]}"><span class="ck"{' data-n="item"' if i == 2 else ''}>{sf("circle", 16, "c0")}{sf("checkmark.circle.fill", 16, "c1")}</span>'
                        f'{FAV(p, f)}<span class="tt">{E(n)}</span><time>{E(d)}</time></li>' for i, (n, f, d) in enumerate(t['rl']))
-        drop = (f'<div class="drop rlp"><div class="dh"><b>{E(t["later"])}</b><em class="cnt">2</em><span class="sp"></span><span class="ib plus">{sf("plus", 14)}</span>'
+        drop = (f'<div class="drop rlp" data-on="aberta:on"><div class="dh"><b>{E(t["later"])}</b><em data-quando="!guardou">2</em><em data-quando="guardou !saiu">3</em><em data-quando="saiu">2</em><span class="sp"></span><span class="ib plus" data-n="mais">{sf("plus", 14)}</span>'
                 f'<span class="ib">{sf("trash", 14)}</span></div><div class="seg wide"><span class="on">{E(t["later"])}</span><span>{E(t["buy"])}</span></div>'
-                f'<ul>{rows}</ul><div class="dn"><span>{E(t["done"])}</span>{sf("chevron.right", 10)}<span class="sp"></span><em>1</em></div></div>')
-        pag = f'<div class="pgimg wiki"><img src="{p}cenas/wiki-kite.webp" alt="" width="1176" height="848"></div><div class="pgimg ap">{apple(p)}</div>'
-        jan = janela('pessoal rlw', TINT['personal'], side, 'en.wikipedia.org', pag, '', W, H, sobre=drop)
+                f'<ul>{rows}</ul><div class="dn" data-on="saiu:in"><span>{E(t["done"])}</span>{sf("chevron.right", 10)}<span class="sp"></span><em>1</em></div></div>')
+        pag = f'<div class="pgimg wiki"><img src="{p}cenas/wiki-kite.webp" alt="" width="1176" height="848"></div><div class="pgimg ap" data-on="guardou:in">{apple(p)}</div>'
+        jan = janela('pessoal rlw', TINT['personal'], side, ('en.wikipedia.org', 'guardou', 'www.apple.com'), pag, '', W, H, sobre=drop)
         cam = (0, 0, 864, 540)
     elif nome == 'lock':
         W, H = 760, 522
         side = (f'<aside class="sb priv"><div class="lights"><i></i><i></i><i></i></div><div class="phead"><span class="pav">{sf("eye.slash.fill", 13)}</span>'
-                f'<div><b>{E(t["private"])}</b><small>{E(t["nothing"])}</small></div><span class="sp"></span><span class="ib lockb">{sf("lock", 13)}</span></div>'
+                f'<div><b>{E(t["private"])}</b><small>{E(t["nothing"])}</small></div><span class="sp"></span><span class="ib lockb" data-n="trancar">{sf("lock", 13)}</span></div>'
                 f'<ul class="list"><li class="tab sel">{FAV(p, "apple")}<span>Apple</span>{sf("xmark", 10, "x")}</li>'
                 f'<li class="nova">{sf("plus", 12)}<span>{E(t["newtab"])}</span></li></ul></aside>')
         side = side.replace('<li class="tab sel">' + FAV(p, "apple"), '<li class="tab sel">' + sf("globe", 14, "gl"))
@@ -407,21 +422,44 @@ def cena(nome, k, p):
         W, H = 760, 522
         side = sidebar(p, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                              ('sec', t['groups']), ('tab', 'news', 'The Morning Ledger' if k == 'en' else 'O Diário da Manhã', 0, {'sel': True})])
-        jan = janela('pessoal adsw', TINT['personal'], side, 'morningledger.com', noticias(t), '', W, H, icones=['bookmark', 'sparkle'], sobre=menu_site(p, t))
-        cam = (264, 0, 760 - 264 + 264, 522)
+        jan = janela('pessoal adsw', TINT['personal'], side, 'morningledger.com', noticias(t), '', W, H, icones=['bookmark', 'sparkle'], sobre=menu_site(p, t), on='limpa:blocked')
         cam = (0, 0, 760, 522)
     elif nome == 'memory':
         W, H = 1440, 900
-        sono = ()
-        side = sidebar(p, t, t['personal'], sidebar_pessoal(t, sono=sono))
+        side = sidebar(p, t, t['personal'], sidebar_pessoal(t, on='livre:sleep'))
         jan = janela('pessoal', TINT['personal'], side, 'www.apple.com', apple(p), '', W, H, sobre=ajustes(t))
         cam = (0, 0, 1440, 900)
     else:
         return ''
     x, y, w, h = cam
-    return (f'<figure class="sv" data-scene="{nome}" style="--cw:{w};--ch:{h};aspect-ratio:{w}/{h}" aria-hidden="true">'
-            f'<div class="sv-in" style="width:{w}px;height:{h}px"><div class="camv" style="transform:translate({-x}px,{-y}px)">{jan}</div>{CUR}</div></figure>')
+    # Recorte sem os botões da janela: o mesmo canto, na página, dos recortes de 864 ao lado.
+    canto = f'--rp:{round(26 * w / 864)};' if x and w != 864 else ''
+    return (f'<figure class="sv" data-cena="{nome}" data-roteiro="{E(json.dumps(ROTEIROS[nome], separators=(",", ":")))}" style="--cw:{w};--ch:{h};{canto}aspect-ratio:{w}/{h}">'
+            f'<div class="sv-in" aria-hidden="true" style="width:{w}px;height:{h}px"><div class="camv" style="transform:translate({-x}px,{-y}px)">{jan}</div>{CUR}</div>{replay(k, nome) if botao else ""}</figure>')
 
 
 POR_PRINT = {'03-ia': 'ai', '10-memoria': 'memory', '11-notas-meet': 'meet', '02b-perfis': 'profiles',
              '04-grupos': 'later', '09b-privada-trancada': 'lock', '07-bloqueio': 'ads'}
+
+
+def pagina(nome, k):
+    """A cena sozinha numa página (cenas/<nome>.<idioma>.html): enche a janela e não usa nada do site. Toca uma vez, ou
+    duas com `?vezes=2`, e para, avisando com o evento cena-fim, como nas Novidades do navegador. Sem o botão de ver de novo."""
+    return f'''<!DOCTYPE html>
+<html lang="{'en' if k == 'en' else 'pt-BR'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{nome}</title>
+<link rel="stylesheet" href="cenas.css">
+<style>html,body{{margin:0;height:100%}}body{{display:grid;place-items:center;overflow:hidden}}
+.sv{{border-radius:0;width:min(100vw,100vh*var(--cw)/var(--ch))}}</style>
+</head>
+<body>
+{cena(nome, k, '../', botao=False)}
+<script>var v=new URLSearchParams(location.search).get('vezes');if(v)document.querySelector('.sv').dataset.vezes=v</script>
+<script src="motor.js"></script>
+</body>
+</html>
+'''

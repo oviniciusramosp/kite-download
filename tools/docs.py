@@ -1,4 +1,5 @@
 # Gera a Documentação do site (docs/ em inglês e pt/docs/ em português) e os arquivos para IAs (llms.txt e llms-full.txt).
+# Cada assunto é uma página: docs/<assunto>/index.html. O primeiro (Começar) fica na abertura, em docs/.
 #
 # Fontes:
 # - tools/docs/<idioma>/*.md: as seções escritas para o site (começar, IA, atalhos, ajustes, agentes, dados).
@@ -6,7 +7,7 @@
 # - Sources/Kite/Features/Features.swift e Resources/l10n/traducoes.tsv do kite-browser: a lista de Recursos.
 #
 # Uso: python3 tools/docs.py [/caminho/do/kite-browser]   (ou KITE_BROWSER=...)
-import os, re, sys, html, json
+import os, re, sys, html, json, shutil, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo
 
@@ -48,17 +49,32 @@ ICONS = {
 T = {
  'en': dict(lang='en', title='Savanna Browser Docs', h1='Docs', sub='Everything you need to set up your AI, use the tools and understand every setting.',
    desc='Savanna Browser documentation: set up Claude Code, Codex, Apple Intelligence or your own API keys, use the AI panel and the MCP server, and every setting explained.',
-   home='Home', docs='Docs', other=('../pt/docs/', 'pt-BR', 'Português'), dl='Download', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../',
-   filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', llms='llms.txt', toc='On This Page',
-   theme='Light or Dark Theme', top='Back to Top', forai='For AIs',
+   home='Home', docs='Docs', dl='Download', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../',
+   filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', toc='All Topics', prev='Previous', next='Next',
+   theme='Light or Dark Theme', top='Back to Top', forai='Prefer to ask your AI? Copy all the docs and paste them into Claude or ChatGPT.',
    ogalt='Savanna Browser icon with the title Savanna Browser Docs', edit='These docs follow the app. The Help Center inside Savanna has the same articles, offline.'),
  'pt': dict(lang='pt-BR', title='Documentação do Savanna Browser', h1='Documentação', sub='Tudo para configurar a sua IA, usar as ferramentas e entender cada ajuste.',
    desc='Documentação do Savanna Browser: configure o Claude Code, o Codex, a Apple Intelligence ou as suas chaves de API, use o painel de IA e o servidor MCP, e cada ajuste explicado.',
-   home='Início', docs='Documentação', other=('../../docs/', 'en', 'English'), dl='Baixar', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../../',
-   filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', llms='llms.txt', toc='Nesta Página',
-   theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Para IAs',
+   home='Início', docs='Documentação', dl='Baixar', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../../',
+   filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', toc='Todos os Assuntos', prev='Anterior', next='Próximo',
+   theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Prefere perguntar à sua IA? Copie a documentação inteira e cole no Claude ou no ChatGPT.',
    ogalt='Ícone do Savanna Browser com o título Documentação do Savanna Browser', edit='Esta documentação acompanha o app. A Central de Ajuda dentro do Savanna tem os mesmos artigos, sem internet.'),
 }
+INICIO = NAV[0][1][0]
+
+# O endereço em inglês de cada assunto. Em português, é o próprio id.
+SLUG = {
+ 'comecar': 'get-started', 'essencial': 'essentials', 'atalhos': 'shortcuts', 'escolher-ia': 'choose-your-ai', 'contas-da-ia': 'ai-accounts',
+ 'painel-de-ia': 'ai-panel', 'telegram': 'telegram', 'opcoes-do-site': 'site-options', 'ler-depois': 'read-later',
+ 'janelas-privadas': 'private-windows', 'cofre': 'vault', 'extensoes': 'extensions', 'cursos': 'courses', 'notas-do-meet': 'meet-notes',
+ 'notas-presenciais': 'in-person-notes', 'agenda': 'calendar', 'tarefas': 'tasks', 'lembretes': 'reminders',
+ 'painel-pessoal': 'personal-dashboard', 'servidor-mcp': 'mcp-server', 'ferramentas-dos-agentes': 'agent-tools',
+ 'siri-e-atalhos': 'siri-and-shortcuts', 'para-llms': 'docs-for-ais', 'central-de-ajuda': 'help-center', 'ajustes': 'settings',
+ 'recursos': 'features', 'dados': 'data',
+}
+def pasta(k, sid):
+    return '' if sid == INICIO else (SLUG.get(sid, sid) if k == 'en' else sid) + '/'
+
 DOCS_URL = {'en': BASE + 'docs/', 'pt': BASE + 'pt/docs/'}
 
 # ---------- Leitura ----------
@@ -160,7 +176,12 @@ def slug(s):
         for ch in a: s = s.replace(ch, b)
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
-def inline(s):
+def endereco(k, sid, de):
+    """O endereço da página de um assunto, a partir da página de outro."""
+    alvo = pasta(k, sid)
+    return (alvo if de == INICIO else '../' + alvo) or './'
+
+def inline(s, k='en', de=INICIO):
     codes = []
     def keep(m):
         codes.append('<code>' + html.escape(m.group(1), quote=False) + '</code>')
@@ -170,13 +191,18 @@ def inline(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     def link(m):
         text, url = m.group(1), m.group(2)
-        url = re.sub(r'^(?:doc|kite-ajuda):([\w-]+)(#.*)?$', r'#\1', url)
+        d = re.match(r'^(?:doc|kite-ajuda):([\w-]+)', url)
+        if d: url = endereco(k, d.group(1), de)
+        elif de != INICIO and not re.match(r'^([a-z]+:|[/#])', url): url = '../' + url
         ext = url.startswith('http')
         return f'<a href="{html.escape(url)}"' + (' rel="noopener"' if ext else '') + f'>{text}</a>'
     s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)
     return re.sub('\x00(\\d+)\x00', lambda m: codes[int(m.group(1))], s)
 
-def md_html(body, sid):
+def md_html(k, body, sid):
+    # Na abertura o h1 é o da Documentação, então os títulos do texto descem um nível. A classe diz o tamanho.
+    desce = 1 if sid == INICIO else 0
+    texto = lambda s: inline(s, k, sid)
     out, lines, i, heads = [], body.split('\n'), 0, []
     def cells(l):
         return [c.strip() for c in l.strip().strip('|').split('|')]
@@ -191,18 +217,18 @@ def md_html(body, sid):
             i = j + 1; continue
         m = re.match(r'(#{2,4}) (.+)', l)
         if m:
-            lvl = len(m.group(1)) + 1
+            n = len(m.group(1)); lvl = n + desce
             hid = f'{sid}-{slug(m.group(2))}'
-            if lvl == 3: heads.append((hid, m.group(2)))
-            out.append(f'<h{lvl} id="{hid}">{inline(m.group(2))}</h{lvl}>')
+            if n == 2: heads.append((hid, m.group(2)))
+            out.append(f'<h{lvl} class="t{n}" id="{hid}">{texto(m.group(2))}</h{lvl}>')
             i += 1; continue
         if l.startswith('|') and i + 1 < len(lines) and re.match(r'^\|[\s:|-]+\|$', lines[i + 1].strip()):
             head = cells(l); rows = []
             i += 2
             while i < len(lines) and lines[i].startswith('|'):
                 rows.append(cells(lines[i])); i += 1
-            t = '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) + '</tr></thead><tbody>'
-            t += ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows)
+            t = '<div class="tbl"><table><thead><tr>' + ''.join(f'<th>{texto(c)}</th>' for c in head) + '</tr></thead><tbody>'
+            t += ''.join('<tr>' + ''.join(f'<td>{texto(c)}</td>' for c in r) + '</tr>' for r in rows)
             out.append(t + '</tbody></table></div>'); continue
         lm = re.match(r'(\d+\.|-) ', l)
         if lm:
@@ -212,12 +238,12 @@ def md_html(body, sid):
                 item = re.sub(r'^(\d+\.|-) ', '', lines[i]); i += 1
                 while i < len(lines) and lines[i].startswith('   ') and lines[i].strip():
                     item += ' ' + lines[i].strip(); i += 1
-                items.append(f'<li>{inline(item)}</li>')
+                items.append(f'<li>{texto(item)}</li>')
             out.append(f'<{tag}>' + ''.join(items) + f'</{tag}>'); continue
         para = [l]; i += 1
         while i < len(lines) and lines[i].strip() and not re.match(r'(#{2,4} |```|\||(\d+\.|-) )', lines[i]):
             para.append(lines[i]); i += 1
-        out.append('<p>' + inline(' '.join(para)) + '</p>')
+        out.append('<p>' + texto(' '.join(para)) + '</p>')
     return '\n'.join(out), heads
 
 def md_export(k, sid, meta, body):
@@ -239,61 +265,95 @@ def md_export(k, sid, meta, body):
 from topo import topo
 VERSION = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')).read().split('<small>Beta ')[1].split('<')[0]
 
+# Muda junto com o estilo e o comportamento, para ninguém ficar com a versão guardada pelo navegador.
+V = hashlib.md5(b''.join(open(os.path.join(SITE, f), 'rb').read() for f in ('docs.css', 'docs.js'))).hexdigest()[:8]
+
 THEME = "(function(){var r=document.documentElement,m;try{m=localStorage.getItem('kite-theme')}catch(e){}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')})()"
 
-def page(k, secs):
-    t = T[k]; i = 0 if k == 'en' else 1; r = t['root']
-    side, body = [], []
-    for (gname, ids) in NAV:
+# Os endereços antigos (docs/#assunto e docs/#assunto-titulo) abrem na página do assunto.
+def antigos(k, ids):
+    ids = [(s, pasta(k, s)) for s in sorted((s for s in ids if s != INICIO), key=len, reverse=True)]
+    return ("(function(){var h=location.hash.slice(1),l=" + json.dumps(ids, separators=(',', ':')) +
+            ";for(var i=0;i<l.length;i++)if(h===l[i][0]||h.indexOf(l[i][0]+'-')===0){location.replace(l[i][1]+(h===l[i][0]?'':'#'+h));break}})()")
+
+def menu(k, secs, sid):
+    """A barra lateral, igual em todas as páginas, com o assunto atual aberto."""
+    i, out = LANGS.index(k), []
+    for gname, ids in NAV:
         links = []
-        for sid in ids:
-            meta, md = secs[sid]
-            content, heads = md_html(md, sid)
-            ic = icon(ICONS.get(sid) or meta.get('icone', 'file'))
+        for s in ids:
+            meta, md = secs[s]
+            heads = md_html(k, md, s)[1]
+            href = endereco(k, s, sid)
             words = ' '.join([meta['titulo'], meta.get('resumo', ''), meta.get('palavras', '')] + [h for _, h in heads]).lower()
-            sub = ''.join(f'<li><a href="#{hid}">{inline(h)}</a></li>' for hid, h in heads)
-            links.append(f'<li data-words="{html.escape(words)}"><a class="nl" href="#{sid}">{ic}<span>{html.escape(meta["titulo"])}</span></a>'
-                         + (f'<div class="subw"><ul class="sub">{sub}</ul></div>' if sub else '') + '</li>')
-            body.append(f'<section class="doc" id="{sid}" aria-labelledby="{sid}-t">'
-                        f'<div class="dh"><span class="di">{ic}</span><div><h2 id="{sid}-t">{html.escape(meta["titulo"])}</h2>'
-                        f'<p class="lead">{html.escape(meta.get("resumo", ""))}</p></div>'
-                        f'<button class="btn quiet copy" type="button" data-md="{sid}.md">{icon("copy")}<span>{t["copy"]}</span></button></div>'
-                        f'{content}</section>')
-        side.append(f'<div class="ng"><h3>{gname[i]}</h3><ul>{"".join(links)}</ul></div>')
-    other = t['other']
+            subs = ''.join(f'<li><a href="{"" if s == sid else href}#{hid}">{inline(h)}</a></li>' for hid, h in heads)
+            on, atual = (' class="on"', ' aria-current="page"') if s == sid else ('', '')
+            links.append(f'<li{on} data-words="{html.escape(words)}"><a class="nl" href="{href}"{atual}>{icone(s, meta)}<span>{html.escape(meta["titulo"])}</span></a>'
+                         + (f'<div class="subw"><ul class="sub">{subs}</ul></div>' if subs else '') + '</li>')
+        out.append(f'<div class="ng"><h3>{gname[i]}</h3><ul>{"".join(links)}</ul></div>')
+    return ''.join(out)
+
+def icone(sid, meta):
+    return icon(ICONS.get(sid) or meta.get('icone', 'file'))
+
+def page(k, secs, sid):
+    t = T[k]; ini = sid == INICIO
+    r = t['root'] + ('' if ini else '../')          # até a raiz do site
+    d = '' if ini else '../'                        # até docs/
+    ids = [s for _, g in NAV for s in g]
+    meta, md = secs[sid]
+    content, _ = md_html(k, md, sid)
+    resumo = meta.get('resumo', '')
+    if ini:
+        title, desc = t['title'], t['desc']
+    else:
+        title = f'{meta["titulo"]} · {t["title"]}'
+        desc = f'{resumo}. {t["title"]}.'
+    path = {'en': 'docs/' + pasta('en', sid), 'pt': 'pt/docs/' + pasta('pt', sid)}
+    other = d + ('../' if k == 'en' else '../../') + path['pt' if k == 'en' else 'en']
+    abre = f"""<div class="hero">
+<h1>{t['h1']}</h1>
+<p>{t['sub']}</p>
+<div class="ai"><p>{icon('sparkles')}{t['forai']}</p><button class="btn quiet" type="button" data-all="../llms-full.txt">{icon('copy')}<span>{t['all']}</span></button></div>
+</div>
+""" if ini else ''
+    h = 'h2' if ini else 'h1'
+    n = ids.index(sid)
+    def vizinho(s, cls, rot, seta):
+        return (f'<a class="{cls}" href="{endereco(k, s, sid)}">{icon(seta)}<span><small>{rot}</small>{html.escape(secs[s][0]["titulo"])}</span></a>')
+    pager = ((vizinho(ids[n - 1], 'prev', t['prev'], 'arrow-left') if n else '')
+             + (vizinho(ids[n + 1], 'next', t['next'], 'arrow-right') if n + 1 < len(ids) else ''))
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{seo.head(k, {'en': 'docs/', 'pt': 'pt/docs/'}, t['title'], t['desc'], r, f'og-docs-{k}.png', t['ogalt'], seo.docs(k, t['title'], t['desc'], [(sid, secs[sid][0]['titulo']) for _, ids in NAV for sid in ids]))}
+{seo.head(k, path, title, desc, r, f'og-docs-{k}.png', t['ogalt'], seo.docs(k, title, desc, path[k], t['title'], [(pasta(k, s), secs[s][0]['titulo']) for s in ids if s != INICIO] if ini else None, meta['titulo']))}
+<link rel="alternate" type="text/markdown" href="{d}{sid}.md">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="{r}llms.txt">
 <script>{THEME}</script>
+{f"<script>{antigos(k, ids)}</script>" if ini else ''}
 <link rel="stylesheet" href="{r}topo.css">
-<link rel="stylesheet" href="{r}docs.css">
+<link rel="stylesheet" href="{r}docs.css?v={V}">
 <script src="{r}topo.js" defer></script>
-<script src="{r}docs.js" defer></script>
+<script src="{r}docs.js?v={V}" defer></script>
 </head>
-<body id="top" data-copied="{t['copied']}">
-{topo(k, r, '../', other[0], 'docs', VERSION, icon, icon('download'))}
-<div class="hero">
-<h1>{t['h1']}<b>.</b></h1>
-<p>{t['sub']}</p>
-<div class="ai"><span>{icon('sparkles')}{t['forai']}</span><button class="btn quiet" type="button" data-all="{'../llms-full.txt' if k == 'pt' else '../llms-full.txt'}">{icon('copy')}<span>{t['all']}</span></button><a class="btn quiet" href="{r}llms.txt">{icon('file-text')}llms.txt</a><a class="btn quiet" href="{'../llms-full.txt' if k == 'pt' else '../llms-full.txt'}">{icon('file-text')}llms-full.txt</a></div>
-</div>
+<body id="top" data-copied="{t['copied']}" data-docs="{d or './'}">
+{topo(k, r, '../' + d, other, 'docs', VERSION, icon, icon('download'))}
 <div class="layout">
 <aside>
 <details class="toc" open>
 <summary>{icon('list')}{t['toc']}{icon('chevron-down')}</summary>
 <label class="filter">{icon('search')}<input type="search" placeholder="{t['filter']}" aria-label="{t['filter']}" autocomplete="off"></label>
 <nav aria-label="{t['toc']}">
-{''.join(side)}
+{menu(k, secs, sid)}
 <p class="none" hidden>{t['none']}</p>
 </nav>
 </details>
 </aside>
 <main>
-{''.join(body)}
+{abre}<article class="doc" id="{sid}" aria-labelledby="{sid}-t"><div class="dh"><span class="di">{icone(sid, meta)}</span><div><{h} class="t1" id="{sid}-t">{html.escape(meta['titulo'])}</{h}><p class="lead">{html.escape(resumo)}</p></div><button class="btn quiet copy" type="button" data-md="{d}{sid}.md">{icon('copy')}<span>{t['copy']}</span></button></div>{content}</article>
+<nav class="pager">{pager}</nav>
 <p class="note">{icon('info-circle')}{t['edit']}</p>
 </main>
 </div>
@@ -320,7 +380,7 @@ def llms_txt(all_secs):
     out += ['## Optional', '',
             f'- [Full docs in English]({BASE}llms-full.txt): every section above in one file',
             f'- [Documentação completa em português]({BASE}pt/llms-full.txt): todas as seções num arquivo só',
-            f'- [Docs page]({BASE}docs/): the same content as a web page', '']
+            f'- [Docs page]({BASE}docs/): the same content as web pages, one per topic (`docs/<topic>/`)', '']
     return '\n'.join(out)
 
 def full(k, secs):
@@ -344,7 +404,13 @@ def main():
             if f.endswith('.md'): os.remove(os.path.join(out, f))
         for sid, (meta, body) in all_secs[k].items():
             open(os.path.join(out, sid + '.md'), 'w', encoding='utf-8').write(md_export(k, sid, meta, body))
-        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(k, all_secs[k]))
+        paginas = {sid: page(k, all_secs[k], sid) for sid in all_secs[k]}
+        for f in os.listdir(out):
+            if os.path.isdir(os.path.join(out, f)) and f + '/' not in [pasta(k, s) for s in paginas]: shutil.rmtree(os.path.join(out, f))
+        for sid, h in paginas.items():
+            dest = os.path.join(out, pasta(k, sid))
+            os.makedirs(dest, exist_ok=True)
+            open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(h)
         open(os.path.join(SITE, 'llms-full.txt' if k == 'en' else 'pt/llms-full.txt'), 'w', encoding='utf-8').write(full(k, all_secs[k]))
     open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8').write(llms_txt(all_secs))
     print('ok', ', '.join(f'{k}: {len(all_secs[k])} seções' for k in LANGS))

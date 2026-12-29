@@ -1,11 +1,11 @@
-# As janelas do Savanna que aparecem no filme, com as peças do site (tools/cenas.py), um para um com o app.
+# As janelas do Savanna que aparecem no filme, com as peças de pecas.py, um para um com o app.
 # As páginas de dentro (o restaurante e o site em construção) são inventadas para o filme.
 # Uso: python3 janelas.py <en|pt>   (escreve o JSON na saída)
 import json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..'))
-import cenas
-from cenas import E, sf
+import pecas as cenas
+from pecas import E, sf
 k = sys.argv[1]; pt = k == 'pt'; P = '../../'
 L = lambda en, p: p if pt else en
 t = cenas.textos(k); claude = cenas.claude_logo()

@@ -4,7 +4,7 @@
 import re, os, sys, html, json
 from seo import head, app
 from topo import topo
-from cenas import cena, POR_PRINT
+from cenas import cena, pagina as pagina_cena, POR_PRINT, ROTEIROS
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DMG = 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg'
@@ -50,12 +50,12 @@ CHAPTERS = [
 
 # O melhor dos dois lados: o que a pessoa gosta no Chrome e no Dia, e o que só o motor do Safari dá.
 MIX = [
- ('layout-grid', ('From Chrome and Dia', 'Do Chrome e do Dia'), [
+ (('chrome', 'dia'), ('From Chrome and Dia', 'Do Chrome e do Dia'), [
   ('Profiles that keep every login apart', 'Perfis que separam cada login'),
   ('Chrome extensions from the Web Store', 'Extensões do Chrome, da Chrome Web Store'),
   ('Tab groups, folders and pinned sites', 'Grupos de abas, pastas e sites fixos'),
   ('AI right next to the page', 'IA bem ao lado da página')]),
- ('compass', ('From Safari', 'Do Safari'), [
+ (('safari',), ('From Safari', 'Do Safari'), [
   ('WebKit, the engine Apple tunes for the Mac', 'WebKit, o motor que a Apple afina para o Mac'),
   ('Native Swift, with no Chromium or Electron inside', 'Swift nativo, sem Chromium nem Electron por dentro'),
   ('Light on memory, made for Apple silicon', 'Leve na memória, feito para Apple silicon'),
@@ -201,8 +201,8 @@ def page(k):
     works = ''.join(f'<li><span class="ic">{app_icon(f, ic)}<i class="ok">{icon("check")}</i></span>{tr(n)}</li>' for f, ic, n in WORKS)
     privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i], k=k)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
     cells = lambda rows: '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in rows)
-    mix = '\n'.join(f'<div class="side" data-p>{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
-                    for ic, h, pts in MIX)
+    mix = '\n'.join(f'<div class="side" data-p><div class="from">{"".join(app_icon(a, None) for a in apps)}</div><h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
+                    for apps, h, pts in MIX)
     asks = ''.join(f'<p class="bubble">{x[i]}</p>' for x in ASKS) + f'<p class="bubble reply">{t["done"]}</p>'
     steps = '\n'.join(f'<li class="reveal"><span class="n">{n + 1:02d}</span><h3>{h[i]}</h3><p>{d[i]}</p></li>' for n, (h, d) in enumerate(STEPS))
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
@@ -217,10 +217,10 @@ def page(k):
 <script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
 <link rel="stylesheet" href="{p}topo.css">
 <link rel="stylesheet" href="{p}style.css">
-<link rel="stylesheet" href="{p}cenas.css">
+<link rel="stylesheet" href="{p}cenas/cenas.css">
 <script src="{p}topo.js" defer></script>
 <script src="{p}site.js" defer></script>
-<script src="{p}cenas.js" defer></script>
+<script src="{p}cenas/motor.js" defer></script>
 </head>
 <body>
 {topo(k, p, '', t['other'][0], 'home', VERSION, icon, DL)}
@@ -305,6 +305,40 @@ def page(k):
 </html>
 '''
 
-open(SITE + '/index.html', 'w').write(page('en'))
-open(SITE + '/pt/index.html', 'w').write(page('pt'))
+def pagina404():
+    """404.html: o GitHub Pages mostra em qualquer endereço que não existe, então os caminhos saem todos da raiz."""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page Not Found | Savanna Browser</title>
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
+<link rel="stylesheet" href="/topo.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/topo.js" defer></script>
+</head>
+<body>
+{topo('en', '/', '/', '/pt/', '404', VERSION, icon, DL)}
+<main class="lost">
+<h1 id="t">This Page Doesn’t Exist</h1>
+<p class="sub" id="s">The address may have changed.</p>
+<a class="btn" id="b" href="/">Go to the Home Page</a>
+</main>
+<script>if(location.pathname.startsWith('/pt/')){{document.documentElement.lang='pt-BR';document.title='Página Não Encontrada | Savanna Browser';t.textContent='Esta Página Não Existe';s.textContent='O endereço pode ter mudado.';b.textContent='Ir para a Página Inicial';b.href='/pt/'}}</script>
+</body>
+</html>
+'''
+
+# Tudo é montado antes de gravar: um erro no meio não pode deixar um arquivo vazio.
+saida = {'404.html': pagina404(), 'index.html': page('en'), 'pt/index.html': page('pt')}
+for nome in ROTEIROS:
+    for k in ('en', 'pt'):
+        saida[f'cenas/{nome}.{k}.html'] = pagina_cena(nome, k)
+for caminho, texto in saida.items():
+    open(os.path.join(SITE, caminho), 'w').write(texto)
 print('ok', VERSION)

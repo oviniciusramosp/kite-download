@@ -5,6 +5,30 @@
     <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
     <language>pt-BR</language>
     <item>
+      <title>Kite 0.1277</title>
+      <pubDate>Tue, 29 Dec 2026 04:20:33 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1277</sparkle:version>
+      <sparkle:shortVersionString>0.1277</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Avisos Junto da Ferramenta</b> Ao apagar uma tarefa, um favorito ou um item do Ler Depois, o aviso com Desfazer desce logo abaixo do painel aberto, e não mais na barra lateral</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>Notices Next to the Tool</b> When you delete a task, a bookmark or a Read Later item, the notice with Undo drops right below the open panel instead of in the sidebar</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Avisos Junto a la Herramienta</b> Al borrar una tarea, un favorito o un elemento de Leer Después, el aviso con Deshacer baja justo debajo del panel abierto, y ya no en la barra lateral</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1277/Savanna-0.1277.zip" length="16573522" type="application/octet-stream" sparkle:edSignature="7FXFNBMiYcH5byB55WFTASRaNSoSgbNZIfZUQqCPGQQPfo+YWlbDeMl1UfbgZfOzAwcXMvFewVTS3k096GUcBg=="/>
+    </item>
+    <item>
+      <title>Kite 0.1272</title>
+      <pubDate>Tue, 29 Dec 2026 02:15:04 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1272</sparkle:version>
+      <sparkle:shortVersionString>0.1272</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Senhas e Cartões no Savanna</b> Depois de entrar num site ou pagar com um cartão, o Savanna oferece guardar no Keychain do Mac. Na próxima vez, clique no campo e escolha a conta, sem o app Senhas</li><li><b>Usuário e Senha de uma Vez</b> As Senhas do Mac agora preenchem os dois campos com a conta que você escolheu. Se a senha vem na tela seguinte, a mesma conta já aparece lá</li><li><b>IAs nas Suas Contas</b> Escolha em Ajustes › Senhas quais IAs entram nos sites com as suas senhas guardadas. Elas pedem o seu OK, entram e fazem o que você pediu, sem ver a senha</li><li><b>Barra Lateral Mais Limpa</b> A versão saiu do pé da barra lateral e os perfis ficam alinhados por baixo, crescendo para cima. A versão continua em Savanna › Sobre o Savanna</li><li><b>Relatórios de Crash</b> Se um erro fechar o Savanna, na abertura seguinte você pode mandar o relatório por email, sem o nome da sua conta nem os endereços das páginas. Nada vai sem você enviar</li><li><b>Entre no Beta</b> Ligue Receber Versões Beta em Ajustes › Geral para usar as novidades antes de todo mundo. Desligue quando quiser</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>Passwords and Cards in Savanna</b> After you sign in to a site or pay with a card, Savanna offers to save it in the Mac&#x27;s Keychain. Next time, click the field and choose the account, without the Passwords app</li><li><b>Username and Password at Once</b> Mac Passwords now fills in both fields with the account you chose. If the password comes on the next screen, the same account is already there</li><li><b>AIs in Your Accounts</b> Choose in Settings › Passwords which AIs sign in to sites with your saved passwords. They ask for your OK, sign in and do what you asked, without seeing the password</li><li><b>Cleaner Sidebar</b> The version is gone from the bottom of the sidebar, and profiles line up at the bottom and grow upward. The version is still in Savanna › About Savanna</li><li><b>Crash Reports</b> If an error closes Savanna, the next time it opens you can email the report, without your account name or page addresses. Nothing goes without you sending it</li><li><b>Join the Beta</b> Turn on Receive Beta Versions in Settings › General to use new features before everyone else. Turn it off whenever you want</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Contraseñas y Tarjetas en Savanna</b> Después de entrar en un sitio o pagar con una tarjeta, Savanna ofrece guardarla en el Llavero del Mac. La próxima vez, haz clic en el campo y elige la cuenta, sin la app Contraseñas</li><li><b>Usuario y Contraseña de una Vez</b> Contraseñas del Mac ahora rellena los dos campos con la cuenta que elegiste. Si la contraseña viene en la pantalla siguiente, la misma cuenta ya aparece ahí</li><li><b>IA en Tus Cuentas</b> Elige en Ajustes › Contraseñas qué IA entran en los sitios con tus contraseñas guardadas. Piden tu OK, entran y hacen lo que pediste, sin ver la contraseña</li><li><b>Barra Lateral Más Limpia</b> La versión ya no está al pie de la barra lateral y los perfiles se alinean por abajo y crecen hacia arriba. La versión sigue en Savanna › Acerca de Savanna</li><li><b>Informes de Cierres Inesperados</b> Si un error cierra Savanna, al abrirlo de nuevo puedes mandar el informe por correo, sin el nombre de tu cuenta ni las direcciones de las páginas. Nada sale sin que lo envíes</li><li><b>Entra en la Beta</b> Activa Recibir Versiones Beta en Ajustes › General para usar las novedades antes que nadie. Desactívalo cuando quieras</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1272/Savanna-0.1272.zip" length="16547276" type="application/octet-stream" sparkle:edSignature="lzA1/7xMwnCPnVNwe91n2SNcj/+zp+rdv7JD+BkeSkSWMzfFoSq9Xd4LHlfUXmY+LrLfseK5kDQZ8NRniLyECw=="/>
+    </item>
+    <item>
       <title>Kite 0.937</title>
       <pubDate>Sun, 20 Dec 2026 04:03:11 GMT</pubDate>
       <sparkle:version>937</sparkle:version>

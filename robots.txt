@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /tools/
+
+Sitemap: https://savannabrowser.com/sitemap.xml
