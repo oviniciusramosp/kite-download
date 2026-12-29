@@ -364,23 +364,24 @@ def replay(k, cena):
             '<path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"/><path d="M20 4v5h-5"/></svg></button>')
 
 
-def cena(nome, k, p, botao=True):
-    """Uma cena: a janela e a câmera (x, y, largura e altura do recorte, em pontos)."""
+def cena(nome, k, p, botao=True, tam=None):
+    """Uma cena: a janela e a câmera (x, y, largura e altura do recorte, em pontos). Com `tam`, a janela inteira nesse
+    tamanho, sem recorte: é o que o filme usa (tools/filme), que tem a própria câmera."""
     t = textos(k)
     claude = claude_logo()
     if nome == 'ai':
-        W, H = 1440, 540
+        W, H = tam or (1440, 540)
         jan = janela('pessoal', TINT['personal'], sidebar(p, t, t['personal'], sidebar_pessoal(t)), 'www.apple.com', apple(p),
                      painel_ia(p, t, claude), W, H, on='painel:panel-on enviou:enviou resposta:resposta')
         cam = (1440 - 864, 0, 864, 540)
     elif nome == 'meet':
-        W, H = 1360, 540
+        W, H = tam or (1360, 540)
         side = sidebar(p, t, t['work'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                           ('sec', t['groups']), ('tab', 'meet', 'Meet - ' + t['meeting'], 0, {'sel': True})])
         jan = janela('pessoal panel-on', TINT['personal'], side, 'meet.google.com', meet_pagina(t), painel_meet(p, t), W, H)
         cam = (264, 0, 1096, 540)
     elif nome == 'profiles':
-        W, H = 864, 540
+        W, H = tam or (864, 540)
         pes = sidebar(p, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                              ('tab', 'whatsapp', 'WhatsApp', 0, {'sel': True}), ('sec', t['groups']), ('pasta', t['trip'], 2, 0),
                                              ('tab', 'booking', t['hotels'], 1, {}), ('tab', 'maps', 'Google Maps', 1, {}), ('gap',),
@@ -394,7 +395,7 @@ def cena(nome, k, p, botao=True):
         jan = janela('pessoal prof', TINT['personal'], lat, ('web.whatsapp.com', 'trabalho', 'docs.google.com'), pag, '', W, H, on='trabalho:trab')
         cam = (0, 0, 864, 540)
     elif nome == 'later':
-        W, H = 864, 540
+        W, H = tam or (864, 540)
         side = sidebar(p, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                              ('tab', 'whatsapp', 'WhatsApp', 0, {}), ('sec', t['groups']), ('pasta', t['reading'], 2, 0),
                                              ('tab', 'verge', 'The Verge', 1, {}), ('tab', 'medium', 'Medium', 1, {}), ('gap',),
@@ -409,7 +410,7 @@ def cena(nome, k, p, botao=True):
         jan = janela('pessoal rlw', TINT['personal'], side, ('en.wikipedia.org', 'guardou', 'www.apple.com'), pag, '', W, H, sobre=drop)
         cam = (0, 0, 864, 540)
     elif nome == 'lock':
-        W, H = 760, 522
+        W, H = tam or (760, 522)
         side = (f'<aside class="sb priv"><div class="lights"><i></i><i></i><i></i></div><div class="phead"><span class="pav">{sf("eye.slash.fill", 13)}</span>'
                 f'<div><b>{E(t["private"])}</b><small>{E(t["nothing"])}</small></div><span class="sp"></span><span class="ib lockb" data-n="trancar">{sf("lock", 13)}</span></div>'
                 f'<ul class="list"><li class="tab sel">{FAV(p, "apple")}<span>Apple</span>{sf("xmark", 10, "x")}</li>'
@@ -419,19 +420,19 @@ def cena(nome, k, p, botao=True):
         jan = janela('privada', TINT['private'], side, 'www.apple.com', pag, '', W, H, icones=[], sobre=lock_screen(t))
         cam = (0, 0, 760, 522)
     elif nome == 'ads':
-        W, H = 760, 522
+        W, H = tam or (760, 522)
         side = sidebar(p, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
                                              ('sec', t['groups']), ('tab', 'news', 'The Morning Ledger' if k == 'en' else 'O Diário da Manhã', 0, {'sel': True})])
         jan = janela('pessoal adsw', TINT['personal'], side, 'morningledger.com', noticias(t), '', W, H, icones=['bookmark', 'sparkle'], sobre=menu_site(p, t), on='limpa:blocked')
         cam = (0, 0, 760, 522)
     elif nome == 'memory':
-        W, H = 1440, 900
+        W, H = tam or (1440, 900)
         side = sidebar(p, t, t['personal'], sidebar_pessoal(t, on='livre:sleep'))
         jan = janela('pessoal', TINT['personal'], side, 'www.apple.com', apple(p), '', W, H, sobre=ajustes(t))
         cam = (0, 0, 1440, 900)
     else:
         return ''
-    x, y, w, h = cam
+    x, y, w, h = (0, 0, W, H) if tam else cam
     # Recorte sem os botões da janela: o mesmo canto, na página, dos recortes de 864 ao lado.
     canto = f'--rp:{round(26 * w / 864)};' if x and w != 864 else ''
     return (f'<figure class="sv" data-cena="{nome}" data-roteiro="{E(json.dumps(ROTEIROS[nome], separators=(",", ":")))}" style="--cw:{w};--ch:{h};{canto}aspect-ratio:{w}/{h}">'

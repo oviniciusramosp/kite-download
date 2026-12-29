@@ -42,29 +42,26 @@ Cena nova: um desenho no `cena()`, um roteiro no `roteiros.json` e `python3 tool
 
 ## Filme
 
-O filme é em 3D e fica em `filme3d/`. A história é um dia na savana: cada argumento do Savanna é uma cena, com a cor e a luz dela. O texto, a ordem e a duração estão no `roteiro.json`.
+O filme usa as mesmas janelas dos argumentos do site: o HTML do `cenas.py`, o `cenas/cenas.css` e o `cenas/motor.js`, num palco claro de 1920 x 1080 com câmera e títulos. Nada da interface é refeito à parte, então uma correção numa cena vale para o site e para o filme. Fica em `filme/`:
 
-1. `cenas3d.py` desenha e renderiza cada cena no Blender (Cycles, só com o processador). As janelas saem com um buraco no lugar da tela, então um render só serve para os dois idiomas.
-2. `telas.js` grava os módulos das cenas do site (`cenas/`), em inglês e português, para entrarem nesses buracos.
-3. `trilha.py` sintetiza a música e os efeitos no tempo do roteiro, sem amostras de terceiros.
-4. `montar.sh` junta tudo com os títulos e gera o vídeo do site.
+1. `filme.py` escreve a página, com a ordem dos atos e os textos nos dois idiomas.
+2. `filme.js` é o roteiro: um ato por função, com a câmera, os títulos, a faixa dos perfis e os tempos (`ATOS`).
+3. `relogio.js` troca o relógio do navegador por um que só anda quando a gravação manda, para todo quadro sair igual.
+4. `gravar.js` fotografa cada quadro (60 por segundo, no dobro do tamanho) e também tira fotos soltas ou lista os cliques.
+5. `trilha.py` sintetiza a música e os efeitos, com os sons no tempo do que acontece na tela, sem amostras de terceiros.
+6. `montar.sh` faz tudo isso e gera o vídeo e a capa.
 
 ```
-cd tools/filme3d && npm install
-pip install bpy==5.3.1 numpy
-node telas.js /tmp/filme-ui
-for c in firula savanna motor ia memoria dia meet bolinhas perfis depois pedir fim; do python3 cenas3d.py $c /tmp/quadros - 1280 8; done
-python3 trilha.py /tmp/trilha.wav
-for l in en pt; do ./montar.sh $l /tmp/quadros /tmp/filme-ui /tmp/trilha.wav /tmp/filme; done
-cp /tmp/filme/film-*.mp4 ../..
-for l in en pt; do ffmpeg -y -ss 8.4 -i /tmp/filme/film-$l.mp4 -frames:v 1 -q:v 3 ../../film-$l.jpg; done   # a imagem de capa
+cd tools/filme
+python3 filme.py pt /tmp/filme && node gravar.js /tmp/filme/filme.pt.html /tmp/filme/fotos fotos 3,9.5,28   # ver alguns quadros
+for l in en pt; do ./montar.sh $l /tmp/filme; done && cp /tmp/filme/film-*.{mp4,jpg} ../..
 ```
 
-O render leva umas 3 horas num computador de 4 núcleos e continua de onde parou. Para mudar um texto, basta rodar o `montar.sh`. Para ver só alguns quadros, passe os números no lugar do `-` e use `compor.js` com `--foto`. A duração de cada cena está no `roteiro.json` e no `cenas3d.py`, e as duas precisam bater.
+Cada idioma leva uns 10 minutos num computador de 4 núcleos. Precisa de Playwright, ffmpeg, pdftocairo, numpy e da fonte Inter. Os atos se cruzam por uma fração de segundo, e as chegadas caem na batida (4,2 s mais múltiplos de 0,5).
 
-A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` também.
+A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` do `filme.js` também.
 
-A pasta `filme/` ficou só com os ícones do Tabler que o `site.py` e o `docs.py` usam.
+O `package.json` da pasta é dos ícones do Tabler que o `site.py` e o `docs.py` usam.
 
 ## Documentação
 
