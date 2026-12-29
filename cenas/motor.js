@@ -19,6 +19,9 @@
 //   data-de, data-ate, data-casas, data-modelo="{} GB"   o número que o "count" conta
 //   data-hover           quem recebe o hover no lugar da peça (o ancestral mais perto)
 //
+// A cena toca uma vez e fica parada no fim, com a classe "acabou" (que mostra o botão .replay, se houver um) e o evento
+// cena-fim. data-vezes="2" no figure toca mais vezes antes de parar.
+//
 // Tudo que muda é marca, texto ou número, então voltar ao começo é só apagar isso, sem recriar nada.
 (function () {
   'use strict';
@@ -37,7 +40,7 @@
     this.passos = r.passos;
     this.parado = r.parado || r.passos;
     this.pausa = r.pausa == null ? 2.8 : r.pausa;
-    this.vezes = +fig.dataset.vezes || Infinity;
+    this.vezes = +fig.dataset.vezes || 1;
     this.run = 0;
     this.flags = new Set();
     this.hot = null;
@@ -213,17 +216,20 @@
     },
 
     play: async function () {
-      var c = this;
+      var c = this, denovo = c.acabou;
+      c.acabou = false;
+      c.fig.classList.remove('acabou');
       if (calm.matches) return c.still();
       c.stop();
       try {
+        if (denovo) { c.fig.classList.add('fade'); await c.rest(450); }
         c.reset();
         c.fig.classList.remove('fade', 'parada');
         for (var volta = 1; ; volta++) {
           for (var i = 0; i < c.passos.length; i++) await c.step(c.passos[i]);
           if (volta >= c.vezes) {
-            if (c.parado !== c.passos) { c.fig.classList.add('fade'); await c.rest(450); c.still(); }
-            c.fig.classList.add('parada');
+            c.acabou = true; c.tocando = false;
+            c.fig.classList.add('parada', 'acabou');
             c.fig.dispatchEvent(new CustomEvent('cena-fim', { bubbles: true }));
             return;
           }
@@ -240,26 +246,39 @@
     stop: function () { this.run++; this.fig.classList.add('parada'); }
   };
 
-  // Liga as cenas de um pedaço da página. Cada uma toca só à vista: começa com 40% dela na tela e só para quando quase
-  // sumiu, então parar a rolagem na beirada não a faz recomeçar. Com a aba escondida, tudo para.
+  // Liga as cenas de um pedaço da página. Cada uma toca uma vez só, quando o quadro está inteiro na tela (ou enche a
+  // tela, se for maior que ela). Se quase sumir antes do fim, para e começa de novo na próxima vez que estiver inteira.
+  // O que as barras fixas da página cobrem, declarado no scroll-padding-top, não conta como tela.
   function ligar(raiz) {
     var cenas = Array.prototype.map.call((raiz || document).querySelectorAll('.sv[data-roteiro]'), function (f) {
       return f._cena || (f._cena = new Cena(f));
     });
-    var vistas = new Set();
-    var toca = function (c) { if (!c.tocando && vistas.has(c) && !document.hidden) { c.tocando = true; c.play(); } };
+    var inteiras = new Set();
+    var comeca = function (c) { c.tocando = true; c.play(); };
+    var toca = function (c) { if (!calm.matches && !c.tocando && !c.acabou && inteiras.has(c) && !document.hidden) comeca(c); };
     var para = function (c) { if (c.tocando) { c.tocando = false; c.stop(); } };
     var size = new ResizeObserver(function (es) { es.forEach(function (e) { e.target._cena.size(); }); });
+    var topo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var c = e.target._cena;
-        if (e.intersectionRatio >= .4) { vistas.add(c); toca(c); }
-        else if (e.intersectionRatio <= .05) { vistas.delete(c); para(c); }
+        var c = e.target._cena, tela = e.rootBounds ? e.rootBounds.height : innerHeight - topo;
+        if (e.intersectionRatio >= .98 || e.intersectionRect.height >= Math.min(tela, e.boundingClientRect.height) * .95 && e.boundingClientRect.height > tela * .95) { inteiras.add(c); toca(c); }
+        else {
+          inteiras.delete(c);
+          if (e.intersectionRatio <= .05) para(c);
+        }
       });
-    }, { threshold: [0, .05, .4] });
-    cenas.forEach(function (c) { size.observe(c.fig); seen.observe(c.fig); });
+    }, { rootMargin: -topo + 'px 0px 0px 0px', threshold: Array.from({ length: 101 }, function (_, i) { return i / 100; }) });
+    cenas.forEach(function (c) {
+      var b = c.fig.querySelector('.replay');
+      if (b) b.addEventListener('click', function () { if (c.acabou) comeca(c); });
+      if (calm.matches) c.still();
+      size.observe(c.fig); seen.observe(c.fig);
+    });
     document.addEventListener('visibilitychange', function () { cenas.forEach(document.hidden ? para : toca); });
-    calm.addEventListener && calm.addEventListener('change', function () { cenas.forEach(function (c) { para(c); toca(c); }); });
+    calm.addEventListener && calm.addEventListener('change', function () {
+      cenas.forEach(function (c) { para(c); if (calm.matches) { c.acabou = false; c.fig.classList.remove('acabou'); c.still(); } else toca(c); });
+    });
     return cenas;
   }
 

@@ -355,7 +355,16 @@ def ajustes(t):
             f'<div class="fr2"><span class="fic">{sf("square.on.square", 14)}</span><div><b>{E(t["bgtabs"])}</b><small>{E(t["bgtabs_d"])}</small></div><i class="tg on"></i></div></div></div></div>')
 
 
-def cena(nome, k, p):
+def replay(k, cena):
+    # Ícone reload do Tabler, como os outros da página.
+    nome = 'Replay' if k == 'en' else 'Ver de Novo'
+    # No lado direito destas duas ficam o campo da IA e os botões do Notas do Meet.
+    lado = ' esq' if cena in ('ai', 'meet') else ''
+    return (f'<button class="replay{lado}" type="button" aria-label="{nome}" title="{nome}"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747"/><path d="M20 4v5h-5"/></svg></button>')
+
+
+def cena(nome, k, p, botao=True):
     """Uma cena: a janela e a câmera (x, y, largura e altura do recorte, em pontos)."""
     t = textos(k)
     claude = claude_logo()
@@ -423,8 +432,10 @@ def cena(nome, k, p):
     else:
         return ''
     x, y, w, h = cam
-    return (f'<figure class="sv" data-cena="{nome}" data-roteiro="{E(json.dumps(ROTEIROS[nome], separators=(",", ":")))}" style="--cw:{w};--ch:{h};aspect-ratio:{w}/{h}" aria-hidden="true">'
-            f'<div class="sv-in" style="width:{w}px;height:{h}px"><div class="camv" style="transform:translate({-x}px,{-y}px)">{jan}</div>{CUR}</div></figure>')
+    # Recorte sem os botões da janela: o mesmo canto, na página, dos recortes de 864 ao lado.
+    canto = f'--rp:{round(26 * w / 864)};' if x and w != 864 else ''
+    return (f'<figure class="sv" data-cena="{nome}" data-roteiro="{E(json.dumps(ROTEIROS[nome], separators=(",", ":")))}" style="--cw:{w};--ch:{h};{canto}aspect-ratio:{w}/{h}">'
+            f'<div class="sv-in" aria-hidden="true" style="width:{w}px;height:{h}px"><div class="camv" style="transform:translate({-x}px,{-y}px)">{jan}</div>{CUR}</div>{replay(k, nome) if botao else ""}</figure>')
 
 
 POR_PRINT = {'03-ia': 'ai', '10-memoria': 'memory', '11-notas-meet': 'meet', '02b-perfis': 'profiles',
@@ -432,8 +443,8 @@ POR_PRINT = {'03-ia': 'ai', '10-memoria': 'memory', '11-notas-meet': 'meet', '02
 
 
 def pagina(nome, k):
-    """A cena sozinha numa página (cenas/<nome>.<idioma>.html): enche a janela e não usa nada do site. `?vezes=2` toca
-    duas vezes e para, avisando com o evento cena-fim, como nas Novidades do navegador."""
+    """A cena sozinha numa página (cenas/<nome>.<idioma>.html): enche a janela e não usa nada do site. Toca uma vez, ou
+    duas com `?vezes=2`, e para, avisando com o evento cena-fim, como nas Novidades do navegador. Sem o botão de ver de novo."""
     return f'''<!DOCTYPE html>
 <html lang="{'en' if k == 'en' else 'pt-BR'}">
 <head>
@@ -443,10 +454,10 @@ def pagina(nome, k):
 <title>{nome}</title>
 <link rel="stylesheet" href="cenas.css">
 <style>html,body{{margin:0;height:100%}}body{{display:grid;place-items:center;overflow:hidden}}
-.sv{{--r:0px;width:min(100vw,100vh*var(--cw)/var(--ch))}}</style>
+.sv{{border-radius:0;width:min(100vw,100vh*var(--cw)/var(--ch))}}</style>
 </head>
 <body>
-{cena(nome, k, '../')}
+{cena(nome, k, '../', botao=False)}
 <script>var v=new URLSearchParams(location.search).get('vezes');if(v)document.querySelector('.sv').dataset.vezes=v</script>
 <script src="motor.js"></script>
 </body>

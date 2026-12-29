@@ -50,12 +50,12 @@ CHAPTERS = [
 
 # O melhor dos dois lados: o que a pessoa gosta no Chrome e no Dia, e o que só o motor do Safari dá.
 MIX = [
- ('layout-grid', ('From Chrome and Dia', 'Do Chrome e do Dia'), [
+ (('chrome', 'dia'), ('From Chrome and Dia', 'Do Chrome e do Dia'), [
   ('Profiles that keep every login apart', 'Perfis que separam cada login'),
   ('Chrome extensions from the Web Store', 'Extensões do Chrome, da Chrome Web Store'),
   ('Tab groups, folders and pinned sites', 'Grupos de abas, pastas e sites fixos'),
   ('AI right next to the page', 'IA bem ao lado da página')]),
- ('compass', ('From Safari', 'Do Safari'), [
+ (('safari',), ('From Safari', 'Do Safari'), [
   ('WebKit, the engine Apple tunes for the Mac', 'WebKit, o motor que a Apple afina para o Mac'),
   ('Native Swift, with no Chromium or Electron inside', 'Swift nativo, sem Chromium nem Electron por dentro'),
   ('Light on memory, made for Apple silicon', 'Leve na memória, feito para Apple silicon'),
@@ -201,8 +201,8 @@ def page(k):
     works = ''.join(f'<li><span class="ic">{app_icon(f, ic)}<i class="ok">{icon("check")}</i></span>{tr(n)}</li>' for f, ic, n in WORKS)
     privacy = '\n'.join(f'<div class="card reveal">{shot(p, s, h[i], k=k)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for s, h, d in PRIVACY)
     cells = lambda rows: '\n'.join(f'<div class="cell reveal">{icon(ic)}<h3>{h[i]}</h3><p>{d[i]}</p></div>' for ic, h, d in rows)
-    mix = '\n'.join(f'<div class="side" data-p>{icon(ic)}<h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
-                    for ic, h, pts in MIX)
+    mix = '\n'.join(f'<div class="side" data-p><div class="from">{"".join(app_icon(a, None) for a in apps)}</div><h3>{h[i]}</h3><ul>' + ''.join(f'<li>{icon("check")}{x[i]}</li>' for x in pts) + '</ul></div>'
+                    for apps, h, pts in MIX)
     asks = ''.join(f'<p class="bubble">{x[i]}</p>' for x in ASKS) + f'<p class="bubble reply">{t["done"]}</p>'
     steps = '\n'.join(f'<li class="reveal"><span class="n">{n + 1:02d}</span><h3>{h[i]}</h3><p>{d[i]}</p></li>' for n, (h, d) in enumerate(STEPS))
     faq = '\n'.join(f'<details><summary>{q[i]}{icon("plus")}</summary><p>{a[i]}</p></details>' for q, a in FAQ)
