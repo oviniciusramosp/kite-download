@@ -60,6 +60,7 @@
 .tp-ic:hover { background: color-mix(in srgb, var(--tp-fg) 10%, transparent); }
 .tp-ic:active { background: color-mix(in srgb, var(--tp-fg) 16%, transparent); }
 .tp-theme svg { grid-area: 1 / 1; transition: transform .4s var(--tp-spring), opacity .25s; }
+/* O ícone é o tema para onde o clique leva: lua no claro, sol no escuro. */
 .tp-theme svg:last-child, :root[data-theme=dark] .tp-theme svg:first-child { opacity: 0; transform: rotate(-90deg) scale(.6); }
 :root[data-theme=dark] .tp-theme svg:last-child { opacity: 1; transform: none; }
 @media (prefers-color-scheme: dark) {
