@@ -66,17 +66,17 @@ main { margin-top: -64px; }
 .cta small { color: var(--fg2); font-size: 14px; }
 .film {
   position: relative; max-width: var(--max); margin: 44px auto 0; border-radius: var(--r); overflow: hidden;
-  background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
+  background: #fbfbfd; box-shadow: 0 30px 80px rgba(0, 0, 0, .25), 0 0 0 1px var(--line);
   transform: scale(var(--s, .94)); transform-origin: 50% 0; transition: transform .1s linear;
 }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .sound {
   position: absolute; left: 20px; bottom: 20px; height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 inherit; font-family: inherit; color: #fff;
-  background: rgba(255, 255, 255, .16); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); transition: transform .25s var(--spring), opacity .3s, background-color .15s;
+  display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 inherit; font-family: inherit; color: #1d1d1f;
+  background: rgba(255, 255, 255, .72); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); transition: transform .25s var(--spring), opacity .3s, background-color .15s;
 }
-.sound:hover { background: rgba(255, 255, 255, .26); }
+.sound:hover { background: rgba(255, 255, 255, .92); }
 .sound:active { transform: scale(.96); }
 .film.playing .sound { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
