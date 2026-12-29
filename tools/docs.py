@@ -7,7 +7,7 @@
 # - Sources/Kite/Features/Features.swift e Resources/l10n/traducoes.tsv do kite-browser: a lista de Recursos.
 #
 # Uso: python3 tools/docs.py [/caminho/do/kite-browser]   (ou KITE_BROWSER=...)
-import os, re, sys, html, json, shutil
+import os, re, sys, html, json, shutil, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo
 
@@ -265,6 +265,9 @@ def md_export(k, sid, meta, body):
 from topo import topo
 VERSION = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')).read().split('<small>Beta ')[1].split('<')[0]
 
+# Muda junto com o estilo e o comportamento, para ninguém ficar com a versão guardada pelo navegador.
+V = hashlib.md5(b''.join(open(os.path.join(SITE, f), 'rb').read() for f in ('docs.css', 'docs.js'))).hexdigest()[:8]
+
 THEME = "(function(){var r=document.documentElement,m;try{m=localStorage.getItem('kite-theme')}catch(e){}if(m)r.dataset.theme=m;if(m?m=='dark':matchMedia('(prefers-color-scheme: dark)').matches)r.classList.add('dark-on')})()"
 
 # Os endereços antigos (docs/#assunto e docs/#assunto-titulo) abrem na página do assunto.
@@ -331,9 +334,9 @@ def page(k, secs, sid):
 <script>{THEME}</script>
 {f"<script>{antigos(k, ids)}</script>" if ini else ''}
 <link rel="stylesheet" href="{r}topo.css">
-<link rel="stylesheet" href="{r}docs.css">
+<link rel="stylesheet" href="{r}docs.css?v={V}">
 <script src="{r}topo.js" defer></script>
-<script src="{r}docs.js" defer></script>
+<script src="{r}docs.js?v={V}" defer></script>
 </head>
 <body id="top" data-copied="{t['copied']}" data-docs="{d or './'}">
 {topo(k, r, '../' + d, other, 'docs', VERSION, icon, icon('download'))}
