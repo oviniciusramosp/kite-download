@@ -1,0 +1,33 @@
+{
+  "fps": 24, "passagem": 0.5,
+  "cenas": [
+    {"id": "firula", "dur": 6, "textos": [
+      {"de": 0.7, "ate": 4.0, "en": "Your browser turned into a toy box.", "pt": "Seu navegador virou uma caixa de brinquedos."},
+      {"de": 4.35, "ate": 9, "grande": 1, "en": "Enough gimmicks.", "pt": "Chega de firula."}]},
+    {"id": "savanna", "dur": 4, "escuro": 1, "textos": [
+      {"de": 0.75, "ate": 9, "grande": 1, "en": "Meet Savanna.", "pt": "Este é o Savanna.", "sub": {"en": "Everything that matters. No gimmicks.", "pt": "Tudo o que importa. Nada de firula."}}]},
+    {"id": "motor", "dur": 5, "textos": [
+      {"de": 0.6, "ate": 9, "en": "Safari’s engine. Chrome’s extensions.", "pt": "Motor do Safari. Extensões do Chrome.", "sub": {"en": "Light on your Mac, with no Chromium inside.", "pt": "Leve no Mac, sem Chromium por dentro."}}]},
+    {"id": "ia", "dur": 7, "ui": {"ai": {"filme": "ai", "de": 0.75, "vel": 1.5}}, "textos": [
+      {"de": 0.6, "ate": 9, "en": "Claude and Codex next to every page.", "pt": "Claude e Codex ao lado de cada página.", "sub": {"en": "On the plan you already pay for. No extension.", "pt": "Na assinatura que você já paga. Sem extensão."}}]},
+    {"id": "memoria", "dur": 6, "textos": [
+      {"de": 0.6, "ate": 3.0, "en": "Idle tabs freeze.", "pt": "Abas paradas congelam."},
+      {"de": 3.2, "ate": 9, "en": "Their memory goes to your AI.", "pt": "A memória vai para a sua IA."}]},
+    {"id": "dia", "dur": 5, "textos": [
+      {"de": 0.6, "ate": 9, "en": "Calendar, tasks and notes, always at hand.", "pt": "Agenda, tarefas e notas sempre à mão.", "sub": {"en": "With your Mac’s own Calendar, Reminders and Notes.", "pt": "Com o Calendário, os Lembretes e o Notas do seu Mac."}}]},
+    {"id": "meet", "dur": 7, "ui": {"meet": {"filme": "meet", "de": 0.4, "vel": 1.45}}, "textos": [
+      {"de": 0.6, "ate": 9, "en": "Meet notes that write themselves.", "pt": "Notas do Meet que se escrevem sozinhas.", "sub": {"en": "Who said what, with screenshots. For free.", "pt": "Quem disse o quê, com prints da tela. De graça."}}]},
+    {"id": "bolinhas", "dur": 5, "textos": [
+      {"de": 0.5, "ate": 9, "en": "All your profiles, one swipe away.", "pt": "Seus perfis a um passar de mouse.", "sub": {"en": "Each one with its own logins, tabs and color.", "pt": "Cada um com os próprios logins, abas e cor."}}]},
+    {"id": "perfis", "dur": 6, "textos": [
+      {"de": 0.6, "ate": 9, "en": "Every link opens in the right profile.", "pt": "Cada link abre no perfil certo.", "sub": {"en": "Work links go to work. Family links stay home.", "pt": "O do trabalho vai para o trabalho. O da família fica em casa."}}]},
+    {"id": "depois", "dur": 4, "escuro": 1, "textos": [
+      {"de": 0.55, "ate": 9, "x": 0.27, "en": "Bookmarks,\nfor every day.", "pt": "Favoritos,\npara todo dia."},
+      {"de": 1.05, "ate": 9, "x": 0.73, "en": "Read Later,\nfor just once.", "pt": "Ler Depois,\npara uma vez só."}]},
+    {"id": "pedir", "dur": 6, "ui": {"pedido": {"digita": {"de": 0.8, "ate": 2.3, "en": "I have 8 GB, save as much memory as you can", "pt": "Tenho 8 GB, economize o máximo de memória"}}}, "textos": [
+      {"de": 0.55, "ate": 9, "en": "Just ask. Savanna sets itself up.", "pt": "É só pedir. O Savanna se configura."}]},
+    {"id": "fim", "dur": 6.5, "textos": [
+      {"de": 0.9, "ate": 99, "y": 0.585, "marca": 1, "en": "Savanna", "pt": "Savanna", "sub": {"en": "The Mac browser for people who live with AI.", "pt": "O navegador de Mac para quem vive com IA."}},
+      {"de": 1.9, "ate": 99, "y": 0.855, "rodape": 1, "en": "Free in beta · savannabrowser.com", "pt": "Grátis no beta · savannabrowser.com"}]}
+  ]
+}

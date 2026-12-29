@@ -42,19 +42,28 @@ Cena nova: um desenho no `cena()`, um roteiro no `roteiros.json` e `python3 tool
 
 ## Filme
 
-A animação está em `filme/reveal.html` e é desenhada quadro a quadro pelo Playwright, que manda as imagens para o ffmpeg. A trilha é sintetizada por `filme/music.py`, sem amostras de terceiros.
+O filme é em 3D e fica em `filme3d/`. A história é um dia na savana: cada argumento do Savanna é uma cena, com a cor e a luz dela. O texto, a ordem e a duração estão no `roteiro.json`.
+
+1. `cenas3d.py` desenha e renderiza cada cena no Blender (Cycles, só com o processador). As janelas saem com um buraco no lugar da tela, então um render só serve para os dois idiomas.
+2. `telas.js` grava os módulos das cenas do site (`cenas/`), em inglês e português, para entrarem nesses buracos.
+3. `trilha.py` sintetiza a música e os efeitos no tempo do roteiro, sem amostras de terceiros.
+4. `montar.sh` junta tudo com os títulos e gera o vídeo do site.
 
 ```
-cd tools/filme && npm install
-cp ../../app-en.jpg ../../app-pt.jpg .
-python3 music.py trilha.wav 66
-KITE_NOVIDADES=/caminho/do/kite-browser/Resources/Novidades.md node render.js pt mudo-pt.mp4 30
-ffmpeg -i mudo-pt.mp4 -i trilha.wav -c:v copy -c:a aac -shortest -movflags +faststart filme-pt.mp4
-ffmpeg -i filme-pt.mp4 -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +faststart ../../film-pt.mp4
+cd tools/filme3d && npm install
+pip install bpy==5.3.1 numpy
+node telas.js /tmp/filme-ui
+for c in firula savanna motor ia memoria dia meet bolinhas perfis depois pedir fim; do python3 cenas3d.py $c /tmp/quadros - 1280 8; done
+python3 trilha.py /tmp/trilha.wav
+for l in en pt; do ./montar.sh $l /tmp/quadros /tmp/filme-ui /tmp/trilha.wav /tmp/filme; done
+cp /tmp/filme/film-*.mp4 ../..
 ```
 
-`node render.js en saida.mp4 1 0 66 /tmp/quadros` grava um PNG por segundo para conferir sem gerar o vídeo.
-A lista do "e muito mais" vem dos títulos do `Novidades.md` do Kite.
+O render leva umas 3 horas num computador de 4 núcleos e continua de onde parou. Para mudar um texto, basta rodar o `montar.sh`. Para ver só alguns quadros, passe os números no lugar do `-` e use `compor.js` com `--foto`. A duração de cada cena está no `roteiro.json` e no `cenas3d.py`, e as duas precisam bater.
+
+A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` também.
+
+A pasta `filme/` ficou só com os ícones do Tabler que o `site.py` e o `docs.py` usam.
 
 ## Documentação
 
