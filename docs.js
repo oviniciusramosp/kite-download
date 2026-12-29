@@ -1,4 +1,4 @@
-// Documentação: tema, item atual da barra lateral, filtro, copiar Markdown e voltar ao topo.
+// Documentação: troca de assunto sem recarregar, item atual da barra lateral, filtro, copiar Markdown e voltar ao topo.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -9,7 +9,7 @@
   headerHeight();
   addEventListener('resize', headerHeight);
 
-  // No celular, o índice começa fechado e fecha depois de escolher uma seção.
+  // No celular, o índice começa fechado e fecha depois de escolher um assunto.
   var toc = document.querySelector('.toc');
   var narrow = matchMedia('(max-width: 760px)');
   function fitToc() { toc.open = !narrow.matches; }
@@ -21,53 +21,15 @@
   // No computador, o índice fica sempre aberto.
   toc.querySelector('summary').addEventListener('click', function (e) { if (!narrow.matches) e.preventDefault(); });
 
-  // Seções entram ao chegar na tela.
-  var sections = [].slice.call(document.querySelectorAll('.doc'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var shown = new IntersectionObserver(function (list) {
-      list.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('in'); shown.unobserve(it.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    sections.forEach(function (s) { shown.observe(s); });
-  } else sections.forEach(function (s) { s.classList.add('in'); });
-  // Quem chega por um link de seção já vê o conteúdo.
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    var sec = target && target.closest('.doc');
-    if (sec) sec.classList.add('in');
-  }
-
-  // Item atual: a última seção e o último título que passaram do topo.
-  var items = {};
-  document.querySelectorAll('aside li[data-words]').forEach(function (li) {
-    items[li.querySelector('.nl').getAttribute('href').slice(1)] = li;
-  });
-  var heads = [].slice.call(document.querySelectorAll('.doc h3[id]'));
-  var current, currentSub, ticking = false;
-  var side = document.querySelector('aside');
+  // O título em que a leitura está, na barra lateral.
+  var main = document.querySelector('main'), side = document.querySelector('aside'), totop = document.querySelector('.totop');
+  var currentSub, ticking = false;
   function spy() {
     ticking = false;
-    var line = header.offsetHeight + 40, sec = sections[0], sub = null;
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top - line <= 0) sec = sections[i]; else break;
-    }
-    for (var j = 0; j < heads.length; j++) {
-      var top = heads[j].getBoundingClientRect().top - line;
-      if (top <= 0 && sec.contains(heads[j])) sub = heads[j];
-      if (top > 0) break;
-    }
-    if (sec !== current) {
-      if (current && items[current.id]) items[current.id].classList.remove('on');
-      current = sec;
-      var li = items[sec.id];
-      if (li) {
-        li.classList.add('on');
-        if (!narrow.matches) {
-          var r = li.getBoundingClientRect(), s = side.getBoundingClientRect();
-          if (r.top < s.top + 40 || r.bottom > s.bottom - 40) side.scrollTo({ top: side.scrollTop + r.top - s.top - 80, behavior: reduce ? 'auto' : 'smooth' });
-        }
-      }
-    }
-    var link = sub && document.querySelector('.sub a[href="#' + sub.id + '"]');
+    var line = header.offsetHeight + 40, sub = null;
+    main.querySelectorAll('.t2[id]').forEach(function (h) { if (h.getBoundingClientRect().top <= line) sub = h; });
+    var link = null;
+    if (sub) side.querySelectorAll('li.on .sub a').forEach(function (a) { if (a.hash === '#' + sub.id) link = a; });
     if (link !== currentSub) {
       if (currentSub) currentSub.classList.remove('on');
       currentSub = link;
@@ -75,11 +37,96 @@
     }
     totop.classList.toggle('show', scrollY > innerHeight);
   }
-  var totop = document.querySelector('.totop');
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+
+  // Deixa o assunto atual à vista na barra lateral.
+  function mostraItem(suave) {
+    var li = side.querySelector('li.on');
+    if (!li || narrow.matches) return;
+    var r = li.getBoundingClientRect(), s = side.getBoundingClientRect();
+    if (r.top < s.top + 40 || r.bottom > s.bottom - 40) side.scrollTo({ top: side.scrollTop + r.top - s.top - 80, behavior: suave && !reduce ? 'smooth' : 'auto' });
+  }
+  mostraItem(false);
   spy();
 
-  // Filtro: deixa só as seções com todas as palavras digitadas.
+  // Trocar de assunto sem recarregar: busca a página do assunto e troca só o conteúdo, o título e o endereço. A barra
+  // lateral e a do topo ficam no lugar. Se algo falhar, o navegador abre a página do jeito normal.
+  var base = new URL(document.body.dataset.docs, location.href).pathname, paginas = {}, vez = 0;
+  // O endereço muda sem a página recarregar, então os links que ficam precisam ser absolutos.
+  document.querySelectorAll('header a, aside a').forEach(function (a) { if (a.getAttribute('href') !== '#') a.href = a.href; });
+  document.querySelectorAll('header img').forEach(function (i) { i.src = i.src; });
+  function assunto(url) {
+    return url.origin === location.origin && url.pathname.indexOf(base) === 0 && /\/$/.test(url.pathname);
+  }
+  function busca(path) {
+    return paginas[path] || (paginas[path] = fetch(path).then(function (r) { if (!r.ok) throw r; return r.text(); })
+      .catch(function (e) { delete paginas[path]; throw e; }));
+  }
+  function vaiPara(hash) {
+    var el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - header.offsetHeight - 16 : 0, behavior: 'instant' });
+  }
+  function abre(url, voltando, y) {
+    var minha = ++vez;
+    return busca(url.pathname).then(function (texto) {
+      if (minha !== vez) return;
+      var nova = new DOMParser().parseFromString(texto, 'text/html');
+      if (!voltando) {
+        history.scrollRestoration = 'manual';
+        history.replaceState({ y: scrollY }, '');
+        history.pushState({}, '', url.href);
+      }
+      atual = url.pathname;
+      document.title = nova.title;
+      ['link[rel=canonical]', 'meta[name=description]', 'link[rel=alternate][hreflang=en]', 'link[rel=alternate][hreflang=pt-BR]', 'link[rel=alternate][hreflang=x-default]']
+        .forEach(function (q) { var a = document.head.querySelector(q), b = nova.head.querySelector(q); if (a && b) a.replaceWith(document.importNode(b, true)); });
+      var lingua = nova.querySelector('.tp-menu a[hreflang]'), aqui = document.querySelector('.tp-menu a[hreflang]');
+      if (lingua && aqui) aqui.href = new URL(lingua.getAttribute('href'), url.href).href;
+
+      side.querySelectorAll('li[data-words]').forEach(function (li) {
+        var a = li.querySelector('.nl'), on = a.pathname === url.pathname;
+        li.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      main.replaceChildren.apply(main, [].slice.call(document.importNode(nova.querySelector('main'), true).childNodes));
+      main.classList.remove('entra'); void main.offsetWidth; main.classList.add('entra');
+      if (y != null) scrollTo({ top: y, behavior: 'instant' }); else vaiPara(url.hash);
+      var titulo = main.querySelector('.t1');
+      titulo.tabIndex = -1; titulo.focus({ preventScroll: true });
+      mostraItem(true);
+      spy();
+    });
+  }
+  main.addEventListener('animationend', function (e) { if (e.target === main) main.classList.remove('entra'); });
+  var atual = location.pathname;
+  function linkDe(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download') || a.hreflang) return null;
+    var url = new URL(a.href);
+    return assunto(url) ? url : null;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var url = linkDe(e);
+    if (!url || (url.pathname === location.pathname && url.hash)) return;
+    e.preventDefault();
+    if (url.pathname === location.pathname) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    abre(url).catch(function () { location.href = url.href; });
+  });
+  // Com o mouse em cima, a página já vem, e o clique troca na hora.
+  document.addEventListener('pointerover', function (e) {
+    var url = linkDe(e);
+    if (url && url.pathname !== location.pathname) busca(url.pathname).catch(function () {});
+  });
+  // Ao sair do site ou recarregar, a posição volta a ser do navegador.
+  addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; });
+  addEventListener('popstate', function (e) {
+    if (location.pathname === atual) { if (history.scrollRestoration === 'manual') vaiPara(location.hash); return; }
+    var url = new URL(location.href);
+    abre(url, true, e.state && e.state.y).catch(function () { location.reload(); });
+  });
+
+  // Filtro: deixa só os assuntos com todas as palavras digitadas.
   var input = document.querySelector('.filter input');
   var none = document.querySelector('.none');
   function fold(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -104,7 +151,7 @@
     if (first) { first.click(); input.blur(); }
   });
 
-  // Copiar o Markdown de uma seção, ou da documentação inteira.
+  // Copiar o Markdown de um assunto, ou da documentação inteira.
   var copied = document.body.dataset.copied;
   function copy(btn, url) {
     var label = btn.querySelector('span'), before = label.textContent;
@@ -117,6 +164,8 @@
       })
       .catch(function () { location.href = url; });
   }
-  document.querySelectorAll('[data-md]').forEach(function (b) { b.addEventListener('click', function () { copy(b, b.dataset.md); }); });
-  document.querySelectorAll('[data-all]').forEach(function (b) { b.addEventListener('click', function () { copy(b, b.dataset.all); }); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-md], [data-all]');
+    if (b) copy(b, b.dataset.md || b.dataset.all);
+  });
 })();

@@ -32,7 +32,7 @@ The highlights of each version show up in **What's New**, which opens by itself 
 
 ## Where to Get Help
 
-- **Help › Help Center** has the same articles as this page, inside the app and offline.
+- **Help › Help Center** has the same articles as these docs, inside the app and offline.
 - **⌘?** shows every keyboard shortcut.
 - **Help › Report a Bug…** builds a report with the app details.
 - The AI panel answers questions about Savanna by reading the Help Center. See [About the Help Center](https://savannabrowser.com/docs/central-de-ajuda.md).
