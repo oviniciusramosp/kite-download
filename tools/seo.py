@@ -92,6 +92,11 @@ def docs(k, title, desc, secoes):
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]},
     ]
 
+def robots():
+    """robots.txt: tudo liberado para os buscadores e as IAs, menos os arquivos que geram o site."""
+    regra = 'Disallow: /tools/' if INDEXAR else 'Disallow: /'
+    return f'User-agent: *\n{regra}\n\nSitemap: {BASE}sitemap.xml\n'
+
 PAGINAS = [{'en': '', 'pt': 'pt/'}, {'en': 'docs/', 'pt': 'pt/docs/'}]
 
 def sitemap(data):
@@ -116,4 +121,5 @@ if __name__ == '__main__':
     site = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     open(os.path.join(site, 'sitemap.xml'), 'w').write(sitemap(datetime.date.today().isoformat()))
     open(os.path.join(site, 'site.webmanifest'), 'w').write(manifest())
-    print('ok sitemap.xml, site.webmanifest')
+    open(os.path.join(site, 'robots.txt'), 'w').write(robots())
+    print('ok sitemap.xml, site.webmanifest, robots.txt')

@@ -22,7 +22,7 @@ Os prints saem do Savanna compilado como o `scripts/test-app.sh` faz, numa pasta
 
 As cores seguem a paleta da Apple (#fbfbfd, #1d1d1f, #0071e3 e as do escuro), com o brilho âmbar do ícone atrás do título. O botão do topo troca entre claro e escuro e guarda a escolha; sem escolha, segue o Mac.
 
-A versão do selo "Beta" vem do `index.html` atual. Ao publicar uma versão nova, mude o número ali e rode de novo.
+A versão do selo "Beta" vem do `index.html` atual. Ao publicar uma versão nova para todos, mude o número ali e rode de novo. O `404.html` sai do mesmo comando.
 
 Os botões de baixar apontam para `releases/latest/download/Savanna.dmg`, o DMG da release mais nova deste repositório, que o `scripts/publicar-versao.sh` do kite-browser cria. O `Kite.zip` da raiz fica só para os links antigos e não é mais atualizado.
 
@@ -64,7 +64,7 @@ A ordem da barra lateral fica em `NAV`, no `docs.py`. Um artigo novo da Ajuda qu
 O cabeçalho de todas as páginas (título, descrição, endereço canônico, hreflang, Open Graph, cartão do X, ícones e dados estruturados JSON-LD) sai do `tools/seo.py`, que o `site.py` e o `docs.py` usam. `INDEXAR = False` ali põe o noindex de volta em tudo.
 
 ```
-python3 tools/seo.py                          # sitemap.xml e site.webmanifest
+python3 tools/seo.py                          # sitemap.xml, site.webmanifest e robots.txt
 python3 tools/marca.py /caminho/do/kite-browser   # ícones e imagens de OG
 ```
 

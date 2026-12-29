@@ -302,14 +302,14 @@ def docs(p, t):
     corpo = ''.join(f'<p>{E(x)}</p>' for x in t['doc_p'])
     return (f'<div class="gd"><div class="gdh"><i class="dic big"></i><div><b>{E(t["doc"])}</b><nav>{menus}</nav></div><span class="sp"></span>'
             f'<span class="share">{E(t["share"])}</span><b class="gav">V</b></div><div class="gtb"></div>'
-            f'<div class="gpage"><h1>{E(t["doc_h"])}</h1><h2>{E(t["doc_s"])}</h2>{corpo}</div></div>')
+            f'<div class="gpage"><div class="h1">{E(t["doc_h"])}</div><h2>{E(t["doc_s"])}</h2>{corpo}</div></div>')
 
 
 def noticias(t):
     secs = ''.join(f'<span>{E(s)}</span>' for s in t['sections'])
     return (f'<div class="news"><div class="nh"><b>{E(t["news"])}</b><nav>{secs}</nav></div>'
             f'<div class="ad topo" data-a="0"><span>{E(t["ad"])}</span></div>'
-            f'<article><h1>{E(t["headline"])}</h1><p class="dek">{E(t["dek"])}</p><p class="by">{E(t["by"])}</p>'
+            f'<article><div class="h1">{E(t["headline"])}</div><p class="dek">{E(t["dek"])}</p><p class="by">{E(t["by"])}</p>'
             f'<div class="photo"></div><p>{E(t["body"][0])}</p><div class="ad mid" data-a="1"><span>{E(t["ad"])}</span></div><p>{E(t["body"][1])}</p></article>'
             f'<aside class="col"><div class="ad lado" data-a="2"><span>{E(t["ad"])}</span></div><h6>{E(t["most"])}</h6><ol>'
             + ''.join(f'<li>{E(x)}</li>' for x in t['mostl']) + '</ol></aside></div>')
