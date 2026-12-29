@@ -90,7 +90,7 @@
 .sv .sb .nova .r2 { margin-left: 18px; color: var(--t2); }
 .sv .dots { position: absolute; left: 0; right: 0; bottom: 52px; display: flex; justify-content: center; gap: 8px; }
 .sv .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--d); opacity: .45; transition: opacity .24s, transform .24s; }
-.sv .dots i:first-child { opacity: 1; }
+.sv .dots i:first-child { opacity: 1; scale: 1.33; }
 
 /* Barra do topo: 52 de altura, botões de 28, endereço de 36. */
 /* Sempre com .win na frente: o botão de baixar da página é .btn.main, e um .main solto o levava para cima da barra do topo. */
@@ -124,19 +124,28 @@
 .sv .panel-on .apple .narrow { opacity: 1; }
 
 /* Painéis laterais: 440 de largura, cabeçalho de 52. */
-.sv .spanel { position: absolute; top: 0; right: 0; bottom: 0; width: 440px; background: #f5f5f5; border-left: 1px solid #e3e3e3; display: flex; flex-direction: column;
+.sv .spanel { position: absolute; top: 0; right: 0; bottom: 0; width: 440px; background: #e9e9e9; border-left: 1px solid #dcdcdc; display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform .5s cubic-bezier(.3, .9, .3, 1); }
 .sv .panel-on .spanel, .sv .spanel.on { transform: none; }
 .sv .panel-on .main { right: 440px; }
-.sv .sh { height: 52px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 16px; border-bottom: 1px solid #e3e3e3; }
+.sv .sh { height: 52px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 0 16px; border-bottom: 1px solid #dcdcdc; }
+.sv .ai .sh { padding-left: 12px; }
 .sv .sh .first { margin-right: 8px; }
 
 /* IA */
-.sv .ai .prov { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.sv .ai .prov { display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 14px; }
 .sv .ai .prov .sf { color: var(--t3); }
 .sv .claude { fill: #D97757; flex: none; display: block; }
-.sv .ai .av { width: 32px; height: 32px; margin-left: 4px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--tint) 18%, #f5f5f5); font-weight: 600; font-size: 14px; }
-.sv .ai .chat { flex: 1; min-height: 0; overflow: hidden; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 24px; }
+/* Nova Conversa só vale depois da primeira pergunta. */
+.sv .ai .nc { opacity: .4; transition: opacity .24s; } .sv .enviou .ai .nc { opacity: 1; }
+/* As sugestões da conversa vazia, no pé da lista, e a página que vai junto com a pergunta. */
+.sv .win .sug { position: absolute; left: 12px; right: 12px; bottom: 0; display: flex; flex-direction: column; gap: 4px; transition: opacity .2s, transform .4s cubic-bezier(.3, .9, .3, 1); }
+.sv .sug li { height: 36px; display: flex; align-items: center; gap: 12px; padding: 0 12px; font-weight: 500; }
+.sv .sug .sf { width: 20px !important; color: var(--tint); } .sv .sug .mu, .sv .sug .mu .sf { color: var(--t2); }
+.sv .enviou .sug { opacity: 0; transform: translateY(-8px); }
+.sv .chat .env { align-self: flex-end; margin: 0 0 -16px 48px; padding-right: 12px; opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 100% 100%; transition: opacity .24s, transform .5s cubic-bezier(.3, .9, .3, 1.1); }
+.sv .enviou .chat .env { opacity: 1; transform: none; }
+.sv .ai .chat { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 24px; }
 .sv .ububble { align-self: flex-end; margin-left: 48px; padding: 12px 16px; border-radius: 20px; background: rgba(0, 0, 0, .08); line-height: 18px;
   opacity: 0; transform: translateY(8px) scale(.96); transform-origin: 100% 100%; transition: opacity .24s, transform .5s cubic-bezier(.3, .9, .3, 1.1); }
 .sv .enviou .ububble { opacity: 1; transform: none; }
@@ -161,16 +170,17 @@
 .sv .md li::before { content: ""; position: absolute; left: 10px; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: var(--t3); }
 .sv .md > * { opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .4s cubic-bezier(.3, .9, .3, 1); }
 .sv .resposta .md > * { opacity: 1; transform: none; transition-delay: calc(.15s + var(--i, 0) * .2s); }
-.sv .composer { margin: 0 12px; padding: 8px; border-radius: 24px; background: rgba(0, 0, 0, .045); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .24s; }
-.sv .composer.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 80%, transparent); }
-.sv .composer .chip { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 6px; border-radius: 12px; background: rgba(0, 0, 0, .05); transition: opacity .24s, height .3s, margin .3s; }
-.sv .composer .pl { width: 32px; height: 32px; border-radius: 8px; background: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
-.sv .composer .ct { display: flex; flex-direction: column; flex: 1; }
-.sv .composer .ct b { font-weight: 500; }
-.sv .composer .ct small { font-size: 12px; color: var(--t3); }
+.sv .composer { margin: 0 12px; padding: 8px; display: flex; flex-direction: column; gap: 8px; border-radius: 24px; background: rgba(0, 0, 0, .05); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .24s; }
+.sv .composer.focus { box-shadow: inset 0 0 0 1px var(--tint); }
+.sv .ai .chip { flex: none; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 4px; overflow: hidden; border-radius: 12px; background: rgba(0, 0, 0, .05); transition: opacity .24s, height .3s, margin .3s; }
+.sv .enviou .composer .chip { height: 0; margin-bottom: -8px; opacity: 0; }
+.sv .ai .pl { width: 32px; height: 32px; border-radius: 8px; background: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.sv .ai .ct { display: flex; flex-direction: column; flex: 1; line-height: 16px; }
+.sv .ai .ct b { font-size: 13px; font-weight: 500; }
+.sv .ai .ct small { font-size: 12px; color: var(--t2); }
 .sv .composer .cx { color: var(--t1); }
-.sv .composer .in { position: relative; height: 40px; display: flex; align-items: center; padding: 0 8px; }
-.sv .composer .ph { position: absolute; left: 8px; color: var(--t3); transition: opacity .1s; }
+.sv .composer .in { position: relative; height: 26px; padding-top: 8px !important; display: flex; align-items: center; padding: 0 8px; }
+.sv .composer .ph { position: absolute; left: 8px; color: var(--t3); }
 .sv .composer .typed { white-space: pre; }
 .sv .composer .typed .falta { display: none; }
 .sv .composer .typed:not(.vazio):not([hidden]) ~ .ph { opacity: 0; }
@@ -178,11 +188,14 @@
 .sv .composer .caret { width: 2px; height: 17px; margin-left: 1px; border-radius: 1px; background: var(--tint); opacity: 0; }
 .sv .composer.focus .caret { animation: sv-caret 1s steps(1) infinite; }
 @keyframes sv-caret { 50% { opacity: 1; } }
-.sv .composer .tools { height: 32px; display: flex; align-items: center; gap: 20px; padding: 0 4px 0 8px; color: var(--t2); }
-.sv .composer .send { width: 32px; height: 32px; margin-left: -6px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .08); color: #fff; transition: background-color .24s; }
-.sv .composer.ready .send { background: var(--tint); }
-.sv .foot { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 4px; font-size: 13px; font-weight: 500; color: var(--t2); }
-.sv .foot span { display: flex; align-items: center; gap: 6px; }
+.sv .composer .tools { height: 32px; display: flex; align-items: center; gap: 20px; padding: 0 0 0 8px; color: var(--t2); }
+/* Enviada, a página pode voltar por este botão (Usar Página). */
+.sv .composer .volta { margin-right: -37px; opacity: 0; transform: scale(.6); transition: opacity .24s, transform .4s cubic-bezier(.3, .9, .3, 1.3); } .sv .enviou .composer .volta { opacity: 1; transform: none; }
+.sv .composer .send { width: 32px; height: 32px; margin-left: -8px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: #fff; opacity: .4; transition: opacity .24s; }
+.sv .composer.ready .send { opacity: 1; }
+.sv .foot { height: 48px; flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 12px 12px; font-size: 12px; font-weight: 500; color: var(--t2); }
+.sv .foot span:not(.sp) { display: flex; align-items: center; gap: 6px; padding: 0 8px; } .sv .foot .sf:last-child { color: var(--t3); }
+.sv .foot .anel { width: 16px; height: 16px; margin: 0 6px; border-radius: 50%; background: conic-gradient(var(--tint) 34%, var(--line) 0); -webkit-mask: radial-gradient(closest-side, transparent 5.5px, #000 6px); mask: radial-gradient(closest-side, transparent 5.5px, #000 6px); }
 .sv .ai .composer { margin-top: 12px; }
 
 /* Notas do Meet (MeetNotesPanel) */
@@ -190,19 +203,21 @@
 .sv .meetp .ttl { font-size: 14px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sv .meetp .ib { width: 28px; height: 28px; border-radius: 8px; }
 .sv .meetp .snap.hot { background: rgba(0, 0, 0, .08); }
-.sv .segrow { display: flex; align-items: center; padding: 8px 16px; border-bottom: 1px solid #e3e3e3; }
+.sv .segrow { display: flex; align-items: center; padding: 8px 16px; border-bottom: 1px solid #dcdcdc; }
 .sv .seg { display: inline-flex; padding: 4px; gap: 0; border-radius: 12px; background: rgba(0, 0, 0, .05); font-size: 13px; font-weight: 500; }
 .sv .seg span { height: 28px; padding: 0 12px; display: grid; place-items: center; border-radius: 8px; color: var(--t2); }
 .sv .seg span.on { background: rgba(0, 0, 0, .10); color: var(--t1); }
 .sv .seg.wide { display: flex; } .sv .seg.wide span { flex: 1; }
 .sv .dd { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 12px; background: rgba(0, 0, 0, .05); font-weight: 500; }
 .sv .dd .sf { color: var(--t2); }
-.sv .win .mfeed { flex: 1; min-height: 0; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+.sv .win .mfeed { flex: 1; min-height: 0; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+/* Cheia, a lista rola sozinha até o fim, como no app: a sobra fica embaixo enquanto cabe tudo. */
+.sv .win .mfeed::after { content: ""; flex: 1 1 0; margin-top: -8px; }
 .sv .mrow, .sv .mshot { display: flex; gap: 8px; padding: 0 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); flex: none;
   max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -8px; opacity: 0; overflow: hidden;
   transition: max-height .5s cubic-bezier(.3, .9, .3, 1), padding .5s cubic-bezier(.3, .9, .3, 1), margin .5s cubic-bezier(.3, .9, .3, 1), opacity .3s; }
 .sv .mrow.in, .sv .mshot.in { max-height: 160px; padding-top: 12px; padding-bottom: 12px; margin-top: 0; opacity: 1; }
-.sv .mshot.in { max-height: 132px; }
+.sv .mshot.in { max-height: 290px; }
 .sv .mav { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--bg); color: var(--fg); }
 .sv .mrow > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .sv .mh { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; }
@@ -212,10 +227,12 @@
 .sv .mrow p { font-size: 14px; line-height: 18px; color: var(--t1); transition: color .24s; }
 .sv .mrow.live p { color: var(--t2); }
 .sv .mshot { flex-direction: column; }
-.sv .mshot .ric { width: 24px; height: 24px; padding: 6px; border-radius: 50%; color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, transparent); box-sizing: border-box; }
-.sv .mshot .thumb { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--fill); }
-.sv .mshot .thumb .slide { width: 400%; transform: scale(.25); transform-origin: 0 0; }
-.sv .mact { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #e3e3e3; }
+.sv .mshot .ric { width: 24px !important; height: 24px !important; padding: 6px; border-radius: 50%; color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, transparent); box-sizing: border-box; }
+/* O print inteiro, com uma borda: o slide é branco como o cartão, e sem ela a imagem sumiria. */
+.sv .mshot .thumb { position: relative; flex: none; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #fff; }
+.sv .mshot .thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.sv .mshot .thumb .slide { width: 150%; transform: scale(.6667); transform-origin: 0 0; }
+.sv .mact { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #dcdcdc; }
 .sv .kb { height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 12px; background: rgba(0, 0, 0, .06);
   font-weight: 600; transition: background-color .16s, transform .16s; }
 .sv .mact .kb { flex: 1; }
@@ -266,7 +283,7 @@
 .sv .sbs .p2 { transform: translateX(100%); }
 .sv .trab .sbs .p1 { transform: translateX(-100%); }
 .sv .trab .sbs .p2 { transform: none; }
-.sv .sbs .p2 .dots i:first-child { opacity: .45; } .sv .sbs .p2 .dots i:nth-child(2) { opacity: 1; }
+.sv .sbs .p2 .dots i:first-child { opacity: .45; scale: 1; } .sv .sbs .p2 .dots i:nth-child(2) { opacity: 1; scale: 1.33; }
 .sv .sbs .sb .lights { display: none; }
 .sv .sbs > .lights { z-index: 2; }
 .sv .sbs .pname { transition: opacity .2s; }
@@ -367,6 +384,23 @@
 .sv .lockscr small { font-size: 14px; color: rgba(255, 255, 255, .6); margin-top: -12px; }
 .sv .unl { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 18px; background: #7C5CFF; color: #fff; font-weight: 600; transition: filter .16s; }
 .sv .unl.hot { filter: brightness(1.12); }
+
+/* O pedido da digital do macOS: a janela do sistema, clara, com a digital acendendo linha a linha enquanto é lida. */
+.sv .sis { position: absolute; z-index: 8; left: 50%; top: 50%; width: 268px; margin: -166px 0 0 -134px; padding: 24px 16px 16px; border-radius: 26px; display: flex; flex-direction: column; align-items: center;
+  text-align: center; color: rgba(0, 0, 0, .86); background: rgba(246, 246, 246, .94); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .3), inset 0 0 0 .5px rgba(255, 255, 255, .7), 0 24px 70px rgba(0, 0, 0, .45); opacity: 0; transform: scale(.9); transition: opacity .2s, transform .4s cubic-bezier(.3, .9, .3, 1.2); pointer-events: none; }
+.sv .sis.on { opacity: 1; transform: none; }
+.sv .sdg { position: relative; width: 84px; height: 80px; margin-bottom: 16px; }
+.sv .dig { width: 84px; height: 80px; display: block; } .sv .dig .d0 { fill: rgba(0, 0, 0, .16); } .sv .dig .d1 { fill: #ff3b5c; }
+.sv .dig .d1 path { opacity: 0; transition: opacity .3s calc(var(--i) * .1s); } .sv .lendo .dig .d1 path { opacity: 1; }
+.sv .dig .d1 { transition: fill .24s; } .sv .leu .dig .d1 { fill: #ff3b5c; }
+/* A luz da leitura sobe pela digital. */
+.sv .slz { position: absolute; left: -14px; right: -14px; top: 0; height: 30px; opacity: 0; background: radial-gradient(closest-side, rgba(255, 59, 92, .38), rgba(255, 59, 92, 0)); }
+.sv .lendo .slz { animation: sv-ler 1.3s cubic-bezier(.4, 0, .5, 1) both; } @keyframes sv-ler { 0% { opacity: 0; transform: translateY(66px); } 15%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(0); } }
+.sv .leu .dig { animation: sv-leu .5s cubic-bezier(.3, .9, .3, 1); } @keyframes sv-leu { 35% { transform: scale(1.1); } }
+.sv .sdg img { position: absolute; right: -12px; bottom: -8px; width: 36px; height: 36px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
+.sv .sis b { font-size: 13px; line-height: 17px; font-weight: 700; text-wrap: balance; } .sv .sis small { margin: 6px 0 16px; font-size: 11px; line-height: 14px; text-wrap: balance; }
+.sv .sbt2 { width: 100%; height: 30px; display: grid; place-items: center; border-radius: 15px; background: rgba(0, 0, 0, .08); font-size: 13px; font-weight: 500; } .sv .sbt2 + .sbt2 { margin-top: 8px; }
 
 /* Site com anúncios e o menu do site (SiteMenu, 320 de largura, raio 20). */
 .sv .news { position: absolute; inset: 0; overflow: hidden; background: #fff; color: #121212; font-family: Georgia, "Times New Roman", serif; letter-spacing: 0;

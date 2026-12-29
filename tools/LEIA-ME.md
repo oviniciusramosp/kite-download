@@ -59,7 +59,7 @@ for l in en pt; do ./montar.sh $l /tmp/filme; done && cp /tmp/filme/film-*.{mp4,
 
 Cada idioma leva uns 10 minutos num computador de 4 núcleos. Precisa de Playwright, ffmpeg, pdftocairo, numpy e da fonte Inter. Os atos se cruzam por uma fração de segundo, e as chegadas caem na batida (4,2 s mais múltiplos de 0,5).
 
-A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` do `filme.js` também.
+No filme, cada bolinha dos perfis só abre quando o mouse chega perto dela (`abre`, em `filme.js`), e o som sai no quadro em que a ponta do mouse passa pelo meio dela. A faixa das bolinhas dos perfis usa as contas do `ProfileDock.swift` do kite-browser. Se o efeito mudar no app, mude a função `faixa` do `filme.js` também.
 
 O `package.json` da pasta é dos ícones do Tabler que o `site.py` e o `docs.py` usam.
 

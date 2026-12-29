@@ -1,7 +1,7 @@
 {
   "ai": {
     "passos": [["wait", 0.7], ["click", "ia"], ["on", ["painel"]], ["wait", 0.5],
-      ["click", "campo"], ["on", ["foco"]], ["wait", 0.2], ["type", "pergunta", 0.045], ["on", ["pronto"]], ["wait", 0.3],
+      ["click", "campo"], ["on", ["foco"]], ["wait", 0.2], ["type", "pergunta", 0.09], ["on", ["pronto"]], ["wait", 0.3],
       ["click", "enviar"], ["on", ["enviou"]], ["off", ["pronto"]], ["wait", 0.3], ["hideCursor"], ["wait", 1.5],
       ["on", ["resposta"]], ["wait", 1.6]]
   },
@@ -9,12 +9,12 @@
     "passos": [["wait", 0.6],
       ["on", ["fala0", "vivo0"]], ["wait", 0.35], ["type", "texto0", 0.15], ["wait", 0.5], ["off", ["vivo0"]], ["wait", 0.35],
       ["on", ["fala1", "vivo1"]], ["wait", 0.35], ["type", "texto1", 0.15], ["wait", 0.4],
-      ["click", "print"], ["on", ["flash", "foto"]], ["wait", 0.7], ["hideCursor"], ["off", ["flash", "vivo1"]], ["wait", 0.5],
+      ["click", "print"], ["on", ["flash", "foto"]], ["wait", 1.3], ["hideCursor"], ["off", ["flash", "vivo1"]], ["wait", 0.5],
       ["on", ["fala2", "vivo2"]], ["wait", 0.35], ["type", "texto2", 0.15], ["wait", 0.5], ["off", ["vivo2"]], ["wait", 0.4]]
   },
   "profiles": {
-    "passos": [["wait", 0.8], ["move", "link"], ["wait", 0.35], ["click", "link"], ["on", ["trabalho"]], ["hideCursor"],
-      ["wait", 0.55], ["on", ["aba"]], ["wait", 0.6]]
+    "passos": [["wait", 0.8], ["move", "link"], ["wait", 0.35], ["click", "link"], ["on", ["trabalho"]], ["wait", 0.3], ["hideCursor"],
+      ["wait", 0.6], ["on", ["aba"]], ["wait", 0.9]]
   },
   "later": {
     "passos": [["wait", 0.8], ["click", "lista"], ["on", ["aberta"]], ["wait", 0.5],
@@ -22,8 +22,9 @@
       ["click", "item"], ["on", ["leu"]], ["wait", 0.8], ["on", ["saiu"]], ["wait", 0.2], ["hideCursor"], ["wait", 0.5]]
   },
   "lock": {
-    "passos": [["wait", 0.9], ["click", "trancar"], ["on", ["tranca"]], ["hideCursor"], ["wait", 1.5],
-      ["click", "desbloquear"], ["on", ["abriu"]], ["wait", 0.7], ["hideCursor"], ["off", ["tranca"]], ["wait", 0.5]],
+    "passos": [["wait", 0.9], ["click", "trancar"], ["on", ["tranca"]], ["wait", 0.9],
+      ["click", "desbloquear"], ["on", ["pede"]], ["wait", 0.2], ["hideCursor"], ["wait", 0.8], ["on", ["lendo"]], ["wait", 1.35],
+      ["on", ["leu"]], ["wait", 0.55], ["off", ["pede"]], ["wait", 0.15], ["on", ["abriu"]], ["wait", 0.6], ["off", ["tranca"]], ["wait", 0.5]],
     "parado": [["on", ["tranca"]]]
   },
   "ads": {

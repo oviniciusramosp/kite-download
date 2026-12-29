@@ -28,7 +28,7 @@ faixa = '<div class="faixa">' + ''.join(
 velho = C.sidebar
 def sidebar(p, t_, perfil, itens, cls='', id_=''):
     import re
-    at = 1 if perfil == t['work'] else 0
+    at = 1 if perfil == t['work'] else 0  # a janela da abertura tem a faixa de verdade no lugar
     d = ''.join(f'<i class="{"a" if n == at else ""}" style="--d:{c}"></i>' for n, c in enumerate([c for _, c, _ in PERFIS] + ['rgba(0,0,0,.16)']))
     return re.sub(r'<div class="dots">.*?</div>', f'<div class="dots">{d}</div>', velho(p, t_, perfil, itens, cls, id_))
 C.sidebar = sidebar
@@ -44,17 +44,26 @@ def cena(nome, w, h):
 
 
 def abertura():
-    """A janela da abertura: os dois perfis lado a lado, como no ProfileSwipe, e a faixa de verdade por cima."""
-    pes = C.sidebar(P, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}), ('tab', 'whatsapp', 'WhatsApp', 0, {}),
-        ('sec', t['groups']), ('pasta', t['trip'], 4, 0), ('tab', 'booking', t['hotels'], 1, {}), ('tab', 'maps', 'Google Maps', 1, {}),
-        ('pasta', t['reading'], 2, 0), ('tab', 'verge', 'The Verge', 1, {}), ('tab', 'medium', 'Medium', 1, {}), ('gap',),
-        ('tab', 'apple', 'Apple', 0, {'sel': True}), ('tab', 'wikipedia', 'Wikipedia', 0, {}), ('tab', 'youtube', 'YouTube', 0, {})], 'p1', ' style="--tint:#4f82ee"')
+    """A janela da abertura, num plano só: do perfil Estudos para o Pessoal, pela faixa, e do Pessoal para o Trabalho, pelo
+    link da mensagem. Os três perfis ficam lado a lado, como no ProfileSwipe."""
+    est = C.sidebar(P, t, L('Studies', 'Estudos'), [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}), ('tab', 'notion', 'Notion', 0, {}),
+        ('sec', t['groups']), ('pasta', L('Product Design', 'Design de Produto'), 2, 0), ('tab', 'apple', 'Apple', 1, {'sel': True}), ('tab', 'medium', 'Medium', 1, {}),
+        ('pasta', t['reading'], 2, 0), ('tab', 'verge', 'The Verge', 1, {}), ('tab', 'wikipedia', 'Wikipedia', 1, {}), ('gap',),
+        ('tab', 'youtube', 'YouTube', 0, {})], 'p3', ' style="--tint:#8a5cd0"')
+    pes = C.sidebar(P, t, t['personal'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}), ('tab', 'whatsapp', 'WhatsApp', 0, {'sel': True}),
+        ('sec', t['groups']), ('pasta', t['trip'], 2, 0), ('tab', 'booking', t['hotels'], 1, {}), ('tab', 'maps', 'Google Maps', 1, {}),
+        ('pasta', t['rest'], 2, 0), ('tab', 'timeout', 'Time Out Lisbon', 1, {}), ('tab', 'tripadvisor', 'Tripadvisor', 1, {}), ('gap',),
+        ('tab', 'nyt', 'The New York Times', 0, {})], 'p1', ' style="--tint:#4f82ee"')
     tra = C.sidebar(P, t, t['work'], [('sec', t['pinned']), ('tab', 'gmail', 'Inbox', 0, {}), ('tab', 'notion', 'Notion', 0, {}), ('tab', 'calendar', 'Calendar', 0, {}),
         ('sec', t['groups']), ('pasta', 'Sprint', 2, 0), ('tab', 'github', 'GitHub', 1, {}), ('tab', 'meet', 'Google Meet', 1, {}), ('gap',),
-        ('tab', 'docs', t['doc'], 0, {'sel': True})], 'p2', ' style="--tint:#ec8a3c"')
-    lat = f'<div class="sbs">{pes}{tra}<div class="lights"><i></i><i></i><i></i></div>{faixa}</div>'
-    return figura('abertura', C.janela('pessoal prof', C.TINT['personal'], lat, ('www.apple.com', 'trabalho', 'docs.google.com'),
-                  C.apple(P) + C.docs(P, t), '', 1440, 900, on='trabalho:trab'), 1440, 900)
+        ('tab', 'docs', t['doc'] + ' - Google Docs', 0, {'sel': True, 'out': True, 'data': {'on': '!aba:out'}})], 'p2', ' style="--tint:#ec8a3c"')
+    lat = f'<div class="sbs">{est}{pes}{tra}<div class="lights"><i></i><i></i><i></i></div>{faixa}</div>'
+    jan = C.janela('pessoal prof', '#8a5cd0', lat, ('www.apple.com', 'pessoal', 'web.whatsapp.com'),
+                   C.whatsapp(P, t) + C.apple(P) + C.docs(P, t), '', 1440, 900, on='pessoal:pes trabalho:trab')
+    velha = '<span class="url" data-quando="pessoal">web.whatsapp.com</span>'
+    assert velha in jan
+    jan = jan.replace(velha, velha.replace('"pessoal"', '"pessoal !trabalho"') + '<span class="url" data-quando="trabalho">docs.google.com</span>')
+    return figura('abertura', jan, 1440, 900)
 
 
 def tit(id_, *linhas, cls=''):
@@ -68,8 +77,7 @@ baloes = ''.join(f'<p class="bubble">{E(L(*a))}</p>' for a in ASKS) + f'<p class
 
 ATOS = {
     'marca': f'<img class="icone" src="{P}tools/icone/macos-claro.png">' + tit('t-marca', *L(('The Mac Browser', 'for People Who Live With AI'), ('O Navegador de Mac', 'para Quem Vive com IA')), cls='g'),
-    'abertura': abertura(),
-    'links': tit('t-links', L('Links Open Where They Belong', 'Links Abrem Onde Devem'), cls='topo') + cena('profiles', 864, 540),
+    'abertura': tit('t-links', L('Links Open Where They Belong', 'Links Abrem Onde Devem'), cls='topo') + abertura(),
     'ia': tit('t-ia', *L(('An AI That Sees', 'the Page You’re On'), ('Uma IA que Vê a Página', 'em que Você Está')), cls='g') + cena('ai', 1440, 900),
     'pedido': tit('t-pedido', *L(('Set Up', 'by Asking'), ('Configurado', 'com um Pedido')), cls='lado') + f'<div class="conversa">{baloes}</div>',
     'memoria': tit('t-memoria', *L(('Idle Tabs Hand', 'Their Memory to Your AI'), ('Aba Parada Devolve', 'a Memória para a Sua IA')), cls='g') + cena('memory', 1440, 900),

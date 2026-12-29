@@ -36,9 +36,18 @@ def _svg(nome):
     return None
 
 
+# Ainda não exportados do Mac: desenhados no traço do peso medium, na mesma caixa de 14 pontos.
+_T = 'fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"'
+DESENHADOS = {
+    'text.alignleft': (17, 14, f'<path {_T} d="M1.5 1.9h14M1.5 5.3h9M1.5 8.7h14M1.5 12.1h9"/>'),
+    'text.magnifyingglass': (18, 15, f'<path {_T} d="M1.5 1.9h12.5M1.5 5.3h5M1.5 8.7h4M1.5 12.1h5"/><circle {_T} cx="11.6" cy="8.6" r="3.5"/><path {_T} d="m14.2 11.2 2.5 2.5"/>'),
+    'doc.badge.plus': (17, 18, f'<path {_T} d="M8.2 16H4.1c-1.3 0-2-.7-2-2V3.6c0-1.3.7-2 2-2h3.8l5 5v2.2M7.9 1.9v3.4c0 .9.4 1.3 1.3 1.3h3.4M12.8 11.2v5.2M10.2 13.8h5.2"/>'),
+}
+
+
 def sf(nome, tam=14, cls=''):
     """Um SF Symbol no tamanho de fonte `tam` (o app usa 14 medium quase sempre)."""
-    s = _svg(nome)
+    s = _svg(nome) or (DESENHADOS[nome] + (True,) if nome in DESENHADOS else None)
     if not s:
         print('  falta o símbolo', nome)
         return f'<i class="sf {cls}" data-sf="{nome}"></i>'
@@ -91,6 +100,9 @@ def textos(k):
         trip=L('Trip to Lisbon', 'Viagem a Lisboa'), hotels=L('Hotels in Lisbon', 'Hotéis em Lisboa'), rest=L('Restaurants', 'Restaurantes'),
         reading=L('Reading', 'Leitura'),
         ask=L('Ask anything', 'Pergunte algo'), noproj=L('No Project', 'Sem Projeto'), model=L('Opus · Medium', 'Opus · Médio'),
+        sugere=[('text.alignleft', L('Summarize Page', 'Resumir Página')), ('checklist', L('Key Points and Next Steps', 'Pontos Principais e Próximos Passos')),
+                ('text.magnifyingglass', L('Explain Selected Text', 'Explicar Texto Selecionado')), ('translate', L('Translate to English', 'Traduzir para Português'))],
+        criar=L('Create Your Own…', 'Criar a Sua…'),
         prompt=L('Summarize this page', 'Resuma esta página'), thinking=L('Thinking…', 'Pensando…'),
         h=L('Apple Homepage Summary', 'Resumo da Página da Apple'),
         p=L('The Apple homepage is highlighting holiday shopping and its latest product lineup.',
@@ -126,6 +138,10 @@ def textos(k):
         private=L('Private Window', 'Janela Privada'), nothing=L('Nothing is saved', 'Nada fica salvo'),
         locked=L('Private Windows Locked', 'Janelas Privadas Bloqueadas'), touch=L('They show with Touch ID', 'Aparecem com o Touch ID'),
         unlock=L('Unlock', 'Desbloquear'),
+        # A janela do macOS que pede a digital (LAContext), com o motivo que o PrivateLock manda.
+        sis=L('“Savanna” is trying to show private windows.', '“Savanna” está tentando mostrar as janelas privadas.'),
+        sis_d=L('Touch ID or enter your password to allow this.', 'Use o Touch ID ou digite a senha para permitir.'),
+        sis_b=[L('Use Password…', 'Usar Senha…'), L('Cancel', 'Cancelar')],
         # Anúncios
         secure=L('Secure Connection', 'Conexão Segura'), zoom='Zoom', dark=L('Dark Mode', 'Modo Escuro'), ads=L('Block Ads', 'Bloquear Anúncios'),
         js='JavaScript', notif=L('Notifications', 'Notificações'), camera=L('Camera', 'Câmera'), mic=L('Microphone', 'Microfone'), askp=L('Ask', 'Perguntar'),
@@ -239,18 +255,22 @@ def sidebar_pessoal(t, sel='apple', on=''):
 
 
 def painel_ia(p, t, icon_claude):
+    """O painel de IA como na AIPanelView: cabeçalho sem avatar, sugestões da página, a página como anexo da pergunta e,
+    embaixo do campo, a pasta, o modelo e o anel de uso."""
     pr = t['prompt']
     resp = (f'<div class="who">{icon_claude}<b>Claude</b></div>'
             f'<div class="reason">{sf("ellipsis", 13, "ell")}<span>{E(t["thinking"])}</span></div>'
             f'<div class="md"><h3 style="--i:0">{E(t["h"])}</h3><p style="--i:1">{E(t["p"])}</p><h4 style="--i:2">{E(t["h2"])}</h4><ul style="--i:3">'
             + ''.join(f'<li>{md(x)}</li>' for x in t['b']) + '</ul></div>')
-    return (f'<div class="spanel ai"><div class="sh">{sf("sidebar.right", 14, "first")}<span class="prov">{icon_claude}<b>Claude</b>{sf("chevron.down", 10)}</span>'
-            f'<span class="sp"></span><span class="ib">{sf("clock.arrow.circlepath", 14)}</span><span class="ib">{sf("square.and.pencil", 14)}</span><span class="av">V</span></div>'
-            f'<div class="chat"><p class="ububble">{E(pr)}</p><div class="ans">{resp}</div></div>'
-            f'<div class="composer" data-on="foco:focus pronto:ready"><div class="chip"><span class="pl">{FAV(p, "apple")}</span><span class="ct"><b>Apple</b><small>www.apple.com</small></span>{sf("xmark", 12, "cx")}</div>'
+    pagina = f'<span class="pl">{FAV(p, "apple")}</span><span class="ct"><b>Apple</b><small>www.apple.com</small></span>'
+    sugere = ''.join(f'<li>{sf(s, 14)}<span>{E(n)}</span></li>' for s, n in t['sugere']) + f'<li class="mu">{sf("plus", 14)}<span>{E(t["criar"])}</span></li>'
+    return (f'<div class="spanel ai"><div class="sh"><span class="ib">{sf("sidebar.right", 14)}</span><span class="prov">{icon_claude.replace("16px", "18px")}<b>Claude</b>{sf("chevron.down", 10)}</span>'
+            f'<span class="sp"></span><span class="ib">{sf("clock.arrow.circlepath", 14)}</span><span class="ib nc">{sf("square.and.pencil", 14)}</span></div>'
+            f'<div class="chat"><ul class="sug">{sugere}</ul><div class="chip env">{pagina}</div><p class="ububble">{E(pr)}</p><div class="ans">{resp}</div></div>'
+            f'<div class="composer" data-on="foco:focus pronto:ready"><div class="chip">{pagina}{sf("xmark", 14, "cx")}</div>'
             f'<div class="in" data-n="campo"><span class="typed vazio" data-n="pergunta" data-texto="{E(pr)}" data-quando="!enviou"></span><i class="caret"></i><span class="ph">{E(t["ask"])}</span></div>'
-            f'<div class="tools">{sf("paperclip", 14)}{sf("text.bubble", 14)}<span class="sp"></span>{sf("mic", 14)}<span class="send" data-n="enviar">{sf("arrow.up", 13)}</span></div></div>'
-            f'<div class="foot"><span>{sf("folder.fill", 13)}{E(t["noproj"])}{sf("chevron.down", 9)}</span><span>{E(t["model"])}{sf("chevron.down", 9)}</span></div></div>')
+            f'<div class="tools">{sf("paperclip", 14)}{sf("text.bubble", 14)}{sf("doc.badge.plus", 14, "volta")}<span class="sp"></span>{sf("mic", 14)}<span class="send" data-n="enviar">{sf("arrow.up", 14)}</span></div></div>'
+            f'<div class="foot"><span>{sf("folder.fill", 12)}{E(t["noproj"])}{sf("chevron.down", 10)}</span><span class="sp"></span><span>{E(t["model"])}{sf("chevron.down", 10)}</span><i class="anel"></i></div></div>')
 
 
 def claude_logo():
@@ -336,9 +356,25 @@ def menu_site(p, t):
                       for sym, nome in (('bell', t['notif']), ('video', t['camera']), ('mic', t['mic']))) + '</div>')
 
 
-def lock_screen(t):
+def digital():
+    """A digital do Touch ID com cada linha num caminho, para a leitura acender uma de cada vez, de baixo para cima."""
+    w, h, corpo, _ = _svg('touchid')
+    linhas = ['M' + x.strip() for x in re.search(r' d="([^"]+)"', corpo).group(1).split('M') if x.strip()]
+    ys = [max(float(y) for y in re.findall(r'[\d.]+ ([\d.]+)', d)) for d in linhas]
+    ordem = sorted(range(len(linhas)), key=lambda i: -ys[i])
+    cam = lambda c: ''.join(f'<path style="--i:{ordem.index(i)}" d="{d}"/>' for i, d in enumerate(linhas)) if c else ''.join(f'<path d="{d}"/>' for d in linhas)
+    return f'<svg class="dig" viewBox="0 0 {w} {h}" aria-hidden="true"><g class="d0">{cam(0)}</g><g class="d1">{cam(1)}</g></svg>'
+
+
+def janela_sistema(p, t):
+    """O pedido da digital do macOS, por cima da janela."""
+    return (f'<div class="sis" data-on="pede:on lendo:lendo leu:leu"><div class="sdg">{digital()}<i class="slz"></i><img src="{p}icon-192.png" alt=""></div>'
+            f'<b>{E(t["sis"])}</b><small>{E(t["sis_d"])}</small>' + ''.join(f'<span class="sbt2">{E(x)}</span>' for x in t['sis_b']) + '</div>')
+
+
+def lock_screen(p, t):
     return (f'<div class="lockscr" data-on="tranca:on"><span class="lkc" data-on="abriu:abriu">{sf("lock.fill", 24, "l1")}{sf("lock.open.fill", 24, "l2")}</span>'
-            f'<b>{E(t["locked"])}</b><small>{E(t["touch"])}</small><span class="unl" data-n="desbloquear">{sf("touchid", 14)}{E(t["unlock"])}</span></div>')
+            f'<b>{E(t["locked"])}</b><small>{E(t["touch"])}</small><span class="unl" data-n="desbloquear">{sf("touchid", 14)}{E(t["unlock"])}</span></div>{janela_sistema(p, t)}')
 
 
 def ajustes(t):
@@ -417,7 +453,7 @@ def cena(nome, k, p, botao=True, tam=None):
                 f'<li class="nova">{sf("plus", 12)}<span>{E(t["newtab"])}</span></li></ul></aside>')
         side = side.replace('<li class="tab sel">' + FAV(p, "apple"), '<li class="tab sel">' + sf("globe", 14, "gl"))
         pag = f'<div class="pgimg priv"><img src="{p}cenas/apple-privada.webp" alt="" width="1200" height="848"></div>'
-        jan = janela('privada', TINT['private'], side, 'www.apple.com', pag, '', W, H, icones=[], sobre=lock_screen(t))
+        jan = janela('privada', TINT['private'], side, 'www.apple.com', pag, '', W, H, icones=[], sobre=lock_screen(p, t))
         cam = (0, 0, 760, 522)
     elif nome == 'ads':
         W, H = tam or (760, 522)
