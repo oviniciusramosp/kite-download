@@ -89,7 +89,8 @@
         if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
       main.replaceChildren.apply(main, [].slice.call(document.importNode(nova.querySelector('main'), true).childNodes));
-      main.classList.remove('entra'); void main.offsetWidth; main.classList.add('entra');
+      main.classList.remove('entra'); void main.offsetWidth;
+      if (!document.hidden) main.classList.add('entra'); // Numa aba de fundo a animação não anda, e o texto ficaria escondido.
       if (y != null) scrollTo({ top: y, behavior: 'instant' }); else vaiPara(url.hash);
       var titulo = main.querySelector('.t1');
       titulo.tabIndex = -1; titulo.focus({ preventScroll: true });
