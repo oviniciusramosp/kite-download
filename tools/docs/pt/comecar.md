@@ -33,7 +33,7 @@ Os destaques de cada versão aparecem nas **Novidades**, que abrem sozinhas na p
 
 ## Onde Pedir Ajuda
 
-- **Ajuda › Central de Ajuda** tem os mesmos artigos desta página, dentro do app e sem internet.
+- **Ajuda › Central de Ajuda** tem os mesmos artigos desta documentação, dentro do app e sem internet.
 - **⌘?** mostra todos os atalhos de teclado.
 - **Ajuda › Reportar Bug…** monta um relato com os detalhes do app.
 - O painel de IA responde perguntas sobre o Savanna lendo a Central de Ajuda. Veja [Sobre a Central de Ajuda](doc:central-de-ajuda).

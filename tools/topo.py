@@ -28,5 +28,5 @@ def topo(k, r, hp, other_href, atual, version, icon, dl_icon):
     return f'''<header class="top">
 <a class="tp-brand" href="{hp or './'}">{marca}Savanna <small>Beta {version}</small></a>
 <nav class="tp-links">{pill(hp + '#features', t['features'], 'features')}{pill(hp + '#faq', t['faq'], 'faq')}{pill(hp + 'docs/', t['docs'], 'docs')}</nav>
-<div class="tp-actions">{lingua}<button class="tp-ic tp-theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('sun')}{icon('moon')}</button><a class="tp-dl" href="{DMG}">{dl_icon}<span>{t['dl']}</span></a></div>
+<div class="tp-actions">{lingua}<button class="tp-ic tp-theme" type="button" aria-label="{t['theme']}" title="{t['theme']}">{icon('moon')}{icon('sun')}</button><a class="tp-dl" href="{DMG}">{dl_icon}<span>{t['dl']}</span></a></div>
 </header>'''

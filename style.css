@@ -4,6 +4,8 @@
   --fg: #1d1d1f; --fg2: #6e6e73; --accent: #0071e3; --warm: #f5a524;
   --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 40px rgba(0, 0, 0, .08);
   --r: 20px; --max: 1180px;
+  /* A margem dos lados, a mesma na barra do topo (topo.css) e na Docs (docs.css): 20 no celular, 40 no computador. */
+  --pad: clamp(20px, 4vw, 40px);
   --spring: cubic-bezier(.2, .9, .25, 1.05);
   color-scheme: light;
 }
@@ -44,7 +46,8 @@ svg.fill { fill: currentColor; stroke: none; }
 }
 .btn:hover { transform: translateY(-1px) scale(1.02); }
 .btn:active { transform: scale(.97); }
-main > section { padding: 0 24px; }
+/* Toda seção tem a margem dos lados, também as que ficam dentro do .story. */
+main section { padding: 0 var(--pad); }
 
 /* Hero: título, botão e o filme logo embaixo */
 main { margin-top: -64px; }
@@ -103,7 +106,7 @@ main { margin-top: -64px; }
 .ok svg { width: 12px; height: 12px; stroke-width: 3.5; }
 
 /* Por que o Savanna: o melhor do Chrome e do Safari, e as abas dos capítulos */
-.mix { max-width: calc(var(--max) + 48px); margin: 0 auto; padding-top: 140px !important; }
+.mix { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding-top: 140px !important; }
 .lead { color: var(--fg2); font-size: clamp(18px, 1.8vw, 21px); max-width: 44ch; margin: 18px auto 0; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .side { background: var(--bg2); border-radius: var(--r); padding: 36px; }
@@ -149,7 +152,7 @@ main { margin-top: -64px; }
 .block + .grid { margin-top: 72px; }
 
 .tabs {
-  position: sticky; top: 76px; z-index: 5; display: flex; gap: 4px; width: max-content; max-width: calc(100% - 48px); overflow-x: auto;
+  position: sticky; top: 76px; z-index: 5; display: flex; gap: 4px; width: max-content; max-width: calc(100% - 2 * var(--pad)); overflow-x: auto;
   margin: 40px auto 0; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow), 0 0 0 1px var(--line); scrollbar-width: none;
 }
@@ -162,7 +165,7 @@ main { margin-top: -64px; }
 .tabs .tab.on { color: var(--bg); background: var(--fg); }
 
 /* Capítulos */
-.chapter { max-width: calc(var(--max) + 48px); margin: 0 auto; padding-top: 140px !important; }
+.chapter { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding-top: 140px !important; }
 .chead { text-align: center; margin-bottom: 64px; }
 .kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
 .kicker svg { width: 18px; height: 18px; }
@@ -211,7 +214,7 @@ main { margin-top: -64px; }
 .steps p { color: var(--fg2); margin-top: 8px; }
 
 /* Perguntas */
-.faq { max-width: 820px; margin: 0 auto; padding-top: 140px !important; }
+.faq { max-width: calc(772px + 2 * var(--pad)); margin: 0 auto; padding-top: 140px !important; }
 .faq h2 { font-size: clamp(32px, 4.4vw, 52px); text-align: center; margin-bottom: 40px; }
 details { border-bottom: 1px solid var(--line); }
 summary {
@@ -226,7 +229,7 @@ details[open] p { animation: open .35s var(--spring); }
 @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Fim */
-.end { position: relative; text-align: center; padding: 160px 24px 120px !important; overflow: hidden; isolation: isolate; }
+.end { position: relative; text-align: center; padding: 160px var(--pad) 120px !important; overflow: hidden; isolation: isolate; }
 /* O mesmo brilho do topo, atrás do ícone, iluminando ele por trás */
 .end-glow { inset: auto -20% auto; top: 40px; height: 620px; opacity: .6;
   background:
@@ -237,12 +240,12 @@ details[open] p { animation: open .35s var(--spring); }
 .end h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.03em; margin-top: 28px; }
 
 footer {
-  max-width: calc(var(--max) + 48px); margin: 0 auto; padding: 40px 24px 56px; border-top: 1px solid var(--line);
+  max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 40px var(--pad) 56px; border-top: 1px solid var(--line);
   display: grid; grid-template-columns: 1fr auto; gap: 24px; color: var(--fg2); font-size: 14px;
 }
 .fbrand { display: flex; align-items: center; gap: 10px; }
 .fbrand b { color: var(--fg); font-size: 16px; }
-footer nav { display: flex; gap: 24px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 footer nav a:hover { color: var(--fg); }
 .credit { grid-column: 1 / -1; font-size: 12px; }
 
@@ -257,11 +260,14 @@ footer nav a:hover { color: var(--fg); }
   .grid { grid-template-columns: 1fr 1fr; }
   .wide .shot { aspect-ratio: 16 / 10; }
   .chapter, .mix, .faq { padding-top: 96px !important; }
-  footer { grid-template-columns: 1fr; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+}
+/* As abas com nome não cabem mais: ficam só os ícones. */
+@media (max-width: 720px) {
+  .tabs .tab span { display: none; }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
-  .tabs .tab span { display: none; }
   .track { gap: 32px; }
   .track li { font-size: 15px; }
   .film { border-radius: 18px; }
@@ -284,6 +290,6 @@ footer nav a:hover { color: var(--fg); }
 main { overflow-x: clip; }
 
 /* Página não encontrada (404.html) */
-.lost { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: grid; place-content: center; justify-items: center; text-align: center; padding: 104px 24px 40px !important; }
+.lost { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: grid; place-content: center; justify-items: center; text-align: center; padding: 104px var(--pad) 40px !important; }
 .lost h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -.03em; }
 .lost .btn { margin-top: 28px; }

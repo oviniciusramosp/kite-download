@@ -115,6 +115,15 @@
       void c.inn.offsetWidth;
       c.inn.classList.remove('corte');
     },
+    // Do fim para o começo: uma cópia parada do último quadro some por cima da cena já no começo, então o fundo do figure
+    // nunca aparece.
+    volta: function () {
+      var c = this, foto = c.inn.cloneNode(true);
+      foto.classList.add('corte');
+      c.inn.after(foto);
+      c.reset();
+      foto.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }).onfinish = function () { foto.remove(); };
+    },
     // O resultado, sem animação nem cursor: Reduzir Movimento e fotos.
     still: function () {
       var c = this;
@@ -127,7 +136,6 @@
       });
       void c.inn.offsetWidth;
       c.inn.classList.remove('corte');
-      c.fig.classList.remove('fade');
     },
 
     // Tempo. Cada volta tem um número: quando ele muda, tudo que estava esperando para.
@@ -222,9 +230,8 @@
       if (calm.matches) return c.still();
       c.stop();
       try {
-        if (denovo) { c.fig.classList.add('fade'); await c.rest(450); }
-        c.reset();
-        c.fig.classList.remove('fade', 'parada');
+        if (denovo) c.volta(); else c.reset();
+        c.fig.classList.remove('parada');
         for (var volta = 1; ; volta++) {
           for (var i = 0; i < c.passos.length; i++) await c.step(c.passos[i]);
           if (volta >= c.vezes) {
@@ -234,10 +241,7 @@
             return;
           }
           await c.rest(c.pausa * 1000);
-          c.fig.classList.add('fade');
-          await c.rest(450);
-          c.reset();
-          c.fig.classList.remove('fade');
+          c.volta();
           await c.rest(300);
         }
       } catch (e) { if (e !== STOP) console.error(e); }
