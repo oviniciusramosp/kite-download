@@ -57,6 +57,7 @@ for c in firula savanna motor ia memoria dia meet bolinhas perfis depois pedir f
 python3 trilha.py /tmp/trilha.wav
 for l in en pt; do ./montar.sh $l /tmp/quadros /tmp/filme-ui /tmp/trilha.wav /tmp/filme; done
 cp /tmp/filme/film-*.mp4 ../..
+for l in en pt; do ffmpeg -y -ss 8.4 -i /tmp/filme/film-$l.mp4 -frames:v 1 -q:v 3 ../../film-$l.jpg; done   # a imagem de capa
 ```
 
 O render leva umas 3 horas num computador de 4 núcleos e continua de onde parou. Para mudar um texto, basta rodar o `montar.sh`. Para ver só alguns quadros, passe os números no lugar do `-` e use `compor.js` com `--foto`. A duração de cada cena está no `roteiro.json` e no `cenas3d.py`, e as duas precisam bater.
