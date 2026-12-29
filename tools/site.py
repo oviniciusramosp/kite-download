@@ -305,6 +305,36 @@ def page(k):
 </html>
 '''
 
+def pagina404():
+    """404.html: o GitHub Pages mostra em qualquer endereço que não existe, então os caminhos saem todos da raiz."""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page Not Found | Savanna Browser</title>
+<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="/icon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
+<link rel="stylesheet" href="/topo.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/topo.js" defer></script>
+</head>
+<body>
+{topo('en', '/', '/', '/pt/', '404', VERSION, icon, DL)}
+<main class="lost">
+<h1 id="t">This Page Doesn’t Exist</h1>
+<p class="sub" id="s">The address may have changed.</p>
+<a class="btn" id="b" href="/">Go to the Home Page</a>
+</main>
+<script>if(location.pathname.startsWith('/pt/')){{document.documentElement.lang='pt-BR';document.title='Página Não Encontrada | Savanna Browser';t.textContent='Esta Página Não Existe';s.textContent='O endereço pode ter mudado.';b.textContent='Ir para a Página Inicial';b.href='/pt/'}}</script>
+</body>
+</html>
+'''
+
+open(SITE + '/404.html', 'w').write(pagina404())
 open(SITE + '/index.html', 'w').write(page('en'))
 open(SITE + '/pt/index.html', 'w').write(page('pt'))
 print('ok', VERSION)
