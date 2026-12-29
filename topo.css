@@ -4,7 +4,7 @@
 :root[data-theme=dark] { --tp-bg: #000; --tp-fg: #f5f5f7; --tp-fg2: #a1a1a6; --tp-line: rgba(255, 255, 255, .1); }
 
 .top {
-  position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 24px; box-sizing: border-box;
+  position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 max(var(--pad, 24px), (100% - 1180px) / 2); box-sizing: border-box;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
   font: 15px/1.2 system-ui, -apple-system, "SF Pro Text", sans-serif; color: var(--tp-fg);
   background: transparent; border-bottom: 1px solid transparent;
@@ -90,13 +90,20 @@
 ::view-transition-new(root) { z-index: 2; }
 
 @media (max-width: 900px) {
-  .top { grid-template-columns: 1fr auto; padding: 0 16px; }
+  .top { grid-template-columns: 1fr auto; }
   .tp-links { display: none; }
 }
 @media (max-width: 560px) {
   .tp-brand small { display: none; }
   .tp-dl span { display: none; }
   .tp-dl { width: 36px; padding: 0; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .top { gap: 8px; }
+  .tp-brand { gap: 8px; font-size: 17px; }
+  .tp-actions { gap: 2px; }
+  .tp-langbtn { gap: 4px; padding: 0 6px; }
+  .tp-langbtn svg:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tp-theme svg { transform: none !important; }

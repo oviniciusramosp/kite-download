@@ -1,5 +1,5 @@
 /* Documentação (docs/ e pt/docs/). Mesma paleta do site: a da Apple, clara e escura, com o botão do topo. */
-:root{color-scheme:light dark;--bg:#f5f5f7;--text:#1d1d1f;--text2:#424245;--soft:#6e6e73;--tint:rgb(0 0 0/.05);--line:#d2d2d7;--glass:rgb(245 245 247/.8);--accent:#0071e3;--card:#fff;--r:16px;--spring:cubic-bezier(.34,1.32,.64,1);--ease:cubic-bezier(.22,1,.36,1);--hh:76px}
+:root{color-scheme:light dark;--bg:#f5f5f7;--text:#1d1d1f;--text2:#424245;--soft:#6e6e73;--tint:rgb(0 0 0/.05);--line:#d2d2d7;--glass:rgb(245 245 247/.8);--accent:#0071e3;--card:#fff;--r:16px;--spring:cubic-bezier(.34,1.32,.64,1);--ease:cubic-bezier(.22,1,.36,1);--hh:76px;--pad:clamp(20px,4vw,40px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--text:#f5f5f7;--text2:#d2d2d7;--soft:#86868b;--tint:rgb(255 255 255/.08);--line:#424245;--glass:rgb(0 0 0/.72);--accent:#2997ff;--card:#161617}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#000;--text:#f5f5f7;--text2:#d2d2d7;--soft:#86868b;--tint:rgb(255 255 255/.08);--line:#424245;--glass:rgb(0 0 0/.72);--accent:#2997ff;--card:#161617}
 :root[data-theme=light]{color-scheme:light}
@@ -29,7 +29,7 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fle
 .ai .btn svg{width:18px;height:18px}
 
 /* Barra lateral e conteúdo */
-.layout{max-width:1136px;margin:0 auto;padding:0 24px 96px;display:grid;grid-template-columns:264px minmax(0,1fr);gap:56px;min-height:100vh}
+.layout{max-width:calc(1180px + 2*var(--pad));margin:0 auto;padding:0 var(--pad) 96px;display:grid;grid-template-columns:264px minmax(0,1fr);gap:56px;min-height:100vh}
 aside{position:sticky;top:var(--hh);align-self:start;max-height:calc(100vh - var(--hh));max-height:calc(100svh - var(--hh));overflow:auto;padding:24px 4px 24px 0;scrollbar-width:thin;overscroll-behavior:contain}
 .toc>summary{display:none}
 .filter{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;margin:0 0 16px;border-radius:12px;background:var(--tint);color:var(--soft);transition:box-shadow 150ms ease-out}
@@ -95,7 +95,7 @@ td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
 .note svg{width:20px;height:20px;stroke-width:2;margin-top:1px}
 
 /* Volta ao topo */
-.totop{position:fixed;right:24px;bottom:24px;z-index:5;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 1px var(--line);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity 250ms ease-out,transform 450ms var(--spring)}
+.totop{position:fixed;right:max(16px,var(--pad) - 16px);bottom:24px;z-index:5;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 1px var(--line);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity 250ms ease-out,transform 450ms var(--spring)}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop svg{width:20px;height:20px;stroke-width:2}
 
@@ -114,6 +114,7 @@ main.entra{animation:entra 420ms var(--ease)}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
 h1:focus,h2:focus{outline:none}
 
+@media (max-width:1000px){.layout{grid-template-columns:232px minmax(0,1fr);gap:32px}}
 @media (max-width:760px){
  :root{--hh:68px}
  .hide-s{display:none}
@@ -121,7 +122,7 @@ h1:focus,h2:focus{outline:none}
  .hero{padding:0 0 32px;margin:0 0 32px}
  .pager{grid-template-columns:1fr}
  .pager .next{grid-column:1}
- .layout{grid-template-columns:1fr;gap:0;padding:0 16px 80px}
+ .layout{grid-template-columns:1fr;gap:0;padding:0 var(--pad) 80px}
  aside{position:static;max-height:none;overflow:visible;padding:16px 0 0}
  .toc{border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
  .toc>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 16px;font-weight:600;list-style:none;cursor:pointer}
