@@ -26,6 +26,18 @@ A versão do selo "Beta" vem do `index.html` atual. Ao publicar uma versão nova
 
 Os botões de baixar apontam para `releases/latest/download/Savanna.dmg`, o DMG da release mais nova deste repositório, que o `scripts/publicar-versao.sh` do kite-browser cria. O `Kite.zip` da raiz fica só para os links antigos e não é mais atualizado.
 
+## Cenas animadas
+
+As janelas animadas do Savanna são um módulo à parte, na pasta `cenas/`, sem nada do site:
+
+- `cenas/roteiros.json`: o que acontece em cada cena, em dados. Os passos são os mesmos do `SceneStep` das Novidades do navegador (`wait`, `move`, `click`, `on`, `off`, `type` e `hideCursor`, mais o `count` para números).
+- `cenas/motor.js`: toca qualquer roteiro. Cuida do cursor, do hover, do clique, do texto e das voltas, e não conhece nenhuma cena. O formato está explicado no topo do arquivo.
+- `cenas/cenas.css`: o desenho, todo dentro de `.sv`, para nenhuma classe alcançar a página em volta.
+- `tools/cenas.py`: monta o HTML de cada janela e diz o que cada peça faz quando uma marca liga (`data-n`, `data-on`, `data-quando`).
+- `cenas/<nome>.<en|pt>.html`: cada cena sozinha, enchendo a janela. Com `?vezes=2`, toca duas vezes, para sem gastar mais nada e avisa com o evento `cena-fim`. É o jeito de usar uma delas no navegador, num `WKWebView`. Para uma versão nativa, o roteiro vira uma lista de `SceneStep`.
+
+Cena nova: um desenho no `cena()`, um roteiro no `roteiros.json` e `python3 tools/site.py`. O estado é só marca, texto e número, então nunca mude nada de uma cena por fora do roteiro. Nunca use `scale`, `rotate` ou `translate` soltos no `.cur`: eles mudam a posição do cursor.
+
 ## Filme
 
 A animação está em `filme/reveal.html` e é desenhada quadro a quadro pelo Playwright, que manda as imagens para o ffmpeg. A trilha é sintetizada por `filme/music.py`, sem amostras de terceiros.
