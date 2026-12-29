@@ -49,14 +49,14 @@ T = {
  'en': dict(lang='en', title='Savanna Browser Docs', h1='Docs', sub='Everything you need to set up your AI, use the tools and understand every setting.',
    desc='Savanna Browser documentation: set up Claude Code, Codex, Apple Intelligence or your own API keys, use the AI panel and the MCP server, and every setting explained.',
    home='Home', docs='Docs', other=('../pt/docs/', 'pt-BR', 'Português'), dl='Download', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../',
-   filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', llms='llms.txt', toc='On This Page',
-   theme='Light or Dark Theme', top='Back to Top', forai='For AIs',
+   filter='Filter', none='Nothing found', copy='Copy Markdown', copied='Copied', all='Copy All', toc='On This Page',
+   theme='Light or Dark Theme', top='Back to Top', forai='Prefer to ask your AI? Copy all the docs and paste them into Claude or ChatGPT.',
    ogalt='Savanna Browser icon with the title Savanna Browser Docs', edit='These docs follow the app. The Help Center inside Savanna has the same articles, offline.'),
  'pt': dict(lang='pt-BR', title='Documentação do Savanna Browser', h1='Documentação', sub='Tudo para configurar a sua IA, usar as ferramentas e entender cada ajuste.',
    desc='Documentação do Savanna Browser: configure o Claude Code, o Codex, a Apple Intelligence ou as suas chaves de API, use o painel de IA e o servidor MCP, e cada ajuste explicado.',
    home='Início', docs='Documentação', other=('../../docs/', 'en', 'English'), dl='Baixar', zip='https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg', root='../../',
-   filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', llms='llms.txt', toc='Nesta Página',
-   theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Para IAs',
+   filter='Filtrar', none='Nada encontrado', copy='Copiar Markdown', copied='Copiado', all='Copiar Tudo', toc='Nesta Página',
+   theme='Tema Claro ou Escuro', top='Voltar ao Topo', forai='Prefere perguntar à sua IA? Copie a documentação inteira e cole no Claude ou no ChatGPT.',
    ogalt='Ícone do Savanna Browser com o título Documentação do Savanna Browser', edit='Esta documentação acompanha o app. A Central de Ajuda dentro do Savanna tem os mesmos artigos, sem internet.'),
 }
 DOCS_URL = {'en': BASE + 'docs/', 'pt': BASE + 'pt/docs/'}
@@ -277,9 +277,9 @@ def page(k, secs):
 <body id="top" data-copied="{t['copied']}">
 {topo(k, r, '../', other[0], 'docs', VERSION, icon, icon('download'))}
 <div class="hero">
-<h1>{t['h1']}<b>.</b></h1>
+<h1>{t['h1']}</h1>
 <p>{t['sub']}</p>
-<div class="ai"><span>{icon('sparkles')}{t['forai']}</span><button class="btn quiet" type="button" data-all="{'../llms-full.txt' if k == 'pt' else '../llms-full.txt'}">{icon('copy')}<span>{t['all']}</span></button><a class="btn quiet" href="{r}llms.txt">{icon('file-text')}llms.txt</a><a class="btn quiet" href="{'../llms-full.txt' if k == 'pt' else '../llms-full.txt'}">{icon('file-text')}llms-full.txt</a></div>
+<div class="ai"><p>{icon('sparkles')}{t['forai']}</p><button class="btn quiet" type="button" data-all="../llms-full.txt">{icon('copy')}<span>{t['all']}</span></button></div>
 </div>
 <div class="layout">
 <aside>
