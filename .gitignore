@@ -5,3 +5,4 @@ tools/filme/*.mp4
 tools/filme/package-lock.json
 tools/sf/
 __pycache__/
+tools/filme3d/package-lock.json

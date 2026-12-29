@@ -1,6 +1,6 @@
 {
-  "name": "kite-filme",
+  "name": "savanna-icones",
   "private": true,
-  "description": "Filme de apresentação do Kite: animação HTML renderizada quadro a quadro",
+  "description": "Ícones do Tabler usados pelo site.py e pelo docs.py",
   "dependencies": { "@tabler/icons": "^3" }
 }
