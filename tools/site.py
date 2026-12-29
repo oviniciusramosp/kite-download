@@ -4,7 +4,7 @@
 import re, os, sys, html, json
 from seo import head, app
 from topo import topo
-from cenas import cena, POR_PRINT
+from cenas import cena, pagina as pagina_cena, POR_PRINT, ROTEIROS
 ICD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filme/node_modules/@tabler/icons/icons/')
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DMG = 'https://github.com/oviniciusramosp/kite-download/releases/latest/download/Savanna.dmg'
@@ -217,10 +217,10 @@ def page(k):
 <script>(function(){{var r=document.documentElement,m;try{{m=localStorage.getItem('kite-theme')}}catch(e){{}}if(m)r.dataset.theme=m}})()</script>
 <link rel="stylesheet" href="{p}topo.css">
 <link rel="stylesheet" href="{p}style.css">
-<link rel="stylesheet" href="{p}cenas.css">
+<link rel="stylesheet" href="{p}cenas/cenas.css">
 <script src="{p}topo.js" defer></script>
 <script src="{p}site.js" defer></script>
-<script src="{p}cenas.js" defer></script>
+<script src="{p}cenas/motor.js" defer></script>
 </head>
 <body>
 {topo(k, p, '', t['other'][0], 'home', VERSION, icon, DL)}
@@ -334,7 +334,11 @@ def pagina404():
 </html>
 '''
 
-open(SITE + '/404.html', 'w').write(pagina404())
-open(SITE + '/index.html', 'w').write(page('en'))
-open(SITE + '/pt/index.html', 'w').write(page('pt'))
+# Tudo é montado antes de gravar: um erro no meio não pode deixar um arquivo vazio.
+saida = {'404.html': pagina404(), 'index.html': page('en'), 'pt/index.html': page('pt')}
+for nome in ROTEIROS:
+    for k in ('en', 'pt'):
+        saida[f'cenas/{nome}.{k}.html'] = pagina_cena(nome, k)
+for caminho, texto in saida.items():
+    open(os.path.join(SITE, caminho), 'w').write(texto)
 print('ok', VERSION)
