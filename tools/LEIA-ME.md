@@ -58,7 +58,7 @@ A lista do "e muito mais" vem dos títulos do `Novidades.md` do Kite.
 
 ## Documentação
 
-`docs/index.html` (inglês), `pt/docs/index.html` e os arquivos para IAs (`llms.txt`, `llms-full.txt`, `pt/llms-full.txt` e o `.md` de cada seção) saem do `tools/docs.py`:
+Uma página por assunto, em `docs/<assunto>/` (inglês) e `pt/docs/<assunto>/`, com o Começar na abertura (`docs/`). Elas e os arquivos para IAs (`llms.txt`, `llms-full.txt`, `pt/llms-full.txt` e o `.md` de cada seção) saem do `tools/docs.py`:
 
 ```
 cd tools/filme && npm install
@@ -71,7 +71,9 @@ As seções vêm de três lugares:
 - `Resources/Ajuda/<idioma>/*.md` do kite-browser: os artigos da Central de Ajuda, os mesmos que o app mostra e que a ferramenta `kite_help` do Servidor MCP lê.
 - `Sources/Kite/Features/Features.swift` e `Resources/l10n/traducoes.tsv` do kite-browser: a lista de Recursos, com o que cada um faz e o que muda desligado.
 
-A ordem da barra lateral fica em `NAV`, no `docs.py`. Um artigo novo da Ajuda que não está lá entra no fim de Navegação, com um aviso. Rode de novo depois de cada versão do app para a documentação acompanhar. O estilo fica em `docs.css` e o comportamento (item atual, filtro, Copiar Markdown) em `docs.js`.
+A ordem da barra lateral fica em `NAV`, no `docs.py`. Um artigo novo da Ajuda que não está lá entra no fim de Navegação, com um aviso. Rode de novo depois de cada versão do app para a documentação acompanhar. O estilo fica em `docs.css` e o comportamento em `docs.js`: trocar de assunto sem recarregar a página, item atual, filtro e Copiar Markdown. Sem JavaScript, cada página funciona sozinha. Os links antigos (`docs/#assunto`) abrem na página certa. Depois, rode `python3 tools/seo.py` para o `sitemap.xml`.
+
+O que está no ar saiu do kite-browser no commit `4720c73f`, a versão estável. Para mexer só no site, gere a partir dele, senão entram artigos de recursos que só o Beta tem.
 
 ## SEO, ícones e imagens de compartilhamento
 

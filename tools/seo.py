@@ -1,7 +1,7 @@
 # Cabeçalho de SEO das páginas do site (início e documentação), nos dois idiomas.
 # Endereço canônico, hreflang, Open Graph, cartão do X, ícones e dados estruturados (JSON-LD).
 # INDEXAR = False põe de volta o noindex em todas as páginas.
-import json, html
+import json, html, os
 
 BASE = 'https://savannabrowser.com/'
 INDEXAR = True
@@ -78,18 +78,21 @@ def app(k, desc, version, faq=None):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]})
     return out
 
-def docs(k, title, desc, secoes):
-    """A documentação (TechArticle) com o caminho Início > Documentação. secoes: [(id, título)]."""
-    url = BASE + ('docs/' if k == 'en' else 'pt/docs/')
+def docs(k, title, desc, path, raiz, assuntos, nome):
+    """Uma página da documentação (TechArticle) com o caminho Início > Documentação > Assunto.
+    raiz: o título da documentação. assuntos: [(pasta, título)] na abertura, None nas outras. nome: o título do assunto."""
+    inicio = BASE + ('docs/' if k == 'en' else 'pt/docs/')
+    url = BASE + path
     home = BASE + ('' if k == 'en' else 'pt/')
     return [
-        {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title, 'description': desc, 'url': url,
+        {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title if assuntos else nome, 'description': desc, 'url': url,
          'inLanguage': HREFLANG[k], 'image': BASE + ('og-docs-en.png' if k == 'en' else 'og-docs-pt.png'),
          'about': {'@type': 'SoftwareApplication', 'name': NOME, 'operatingSystem': 'macOS', 'applicationCategory': 'BrowserApplication'},
-         'hasPart': [{'@type': 'WebPageElement', 'name': n, 'url': url + '#' + s} for s, n in secoes]},
+         **({'hasPart': [{'@type': 'TechArticle', 'name': n, 'url': inicio + s} for s, n in assuntos]} if assuntos else {'isPartOf': {'@type': 'TechArticle', 'name': raiz, 'url': inicio}})},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': NOME, 'item': home},
-            {'@type': 'ListItem', 'position': 2, 'name': title, 'item': url}]},
+            {'@type': 'ListItem', 'position': 2, 'name': raiz, 'item': inicio}]
+            + ([] if assuntos else [{'@type': 'ListItem', 'position': 3, 'name': nome, 'item': url}])},
     ]
 
 def robots():
@@ -97,12 +100,22 @@ def robots():
     regra = 'Disallow: /tools/' if INDEXAR else 'Disallow: /'
     return f'User-agent: *\n{regra}\n\nSitemap: {BASE}sitemap.xml\n'
 
-PAGINAS = [{'en': '', 'pt': 'pt/'}, {'en': 'docs/', 'pt': 'pt/docs/'}]
+def paginas():
+    """A inicial, a abertura da documentação e uma página por assunto (as pastas de docs/)."""
+    docs = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+    pags = [{'en': '', 'pt': 'pt/'}, {'en': 'docs/', 'pt': 'pt/docs/'}]
+    for d in sorted(os.listdir(docs)):
+        arq = os.path.join(docs, d, 'index.html')
+        if os.path.isfile(arq):
+            # O endereço em português é outro: está no hreflang da própria página.
+            pt = open(arq, encoding='utf-8').read().split(f'hreflang="pt-BR" href="{BASE}')[1].split('"')[0]
+            pags.append({'en': f'docs/{d}/', 'pt': pt})
+    return pags
 
 def sitemap(data):
     """sitemap.xml com as duas línguas de cada página ligadas por hreflang."""
     urls = []
-    for pag in PAGINAS:
+    for pag in paginas():
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[k]}" href="{BASE + pag[k]}"/>' for k in ('en', 'pt'))
         alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE + pag["en"]}"/>'
         for k in ('en', 'pt'):
@@ -117,7 +130,7 @@ def manifest():
                                  {'src': 'icon.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1) + '\n'
 
 if __name__ == '__main__':
-    import os, datetime
+    import datetime
     site = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     open(os.path.join(site, 'sitemap.xml'), 'w').write(sitemap(datetime.date.today().isoformat()))
     open(os.path.join(site, 'site.webmanifest'), 'w').write(manifest())

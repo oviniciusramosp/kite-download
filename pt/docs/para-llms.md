@@ -13,7 +13,7 @@ Esta documentação também existe em texto puro, pensado para IAs. Assim, o Cla
 | [`/pt/llms-full.txt`](https://savannabrowser.com/pt/llms-full.txt) | A documentação inteira em português, num arquivo só |
 | `/pt/docs/<seção>.md` | Cada seção em Markdown, como [comecar.md](https://savannabrowser.com/pt/docs/comecar.md) |
 
-Em cada seção desta página, o botão **Copiar Markdown** copia o texto dela, e no topo **Copiar Tudo** copia a documentação inteira, para colar numa conversa.
+Em cada página, o botão **Copiar Markdown** copia o texto dela. O **Copiar Tudo**, na [primeira página](https://savannabrowser.com/pt/docs/comecar.md), copia a documentação inteira, para colar numa conversa.
 
 ## Dar à Sua IA
 
