@@ -5,6 +5,18 @@
     <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
     <language>pt-BR</language>
     <item>
+      <title>Kite 0.1277</title>
+      <pubDate>Tue, 29 Dec 2026 04:20:33 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1277</sparkle:version>
+      <sparkle:shortVersionString>0.1277</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Avisos Junto da Ferramenta</b> Ao apagar uma tarefa, um favorito ou um item do Ler Depois, o aviso com Desfazer desce logo abaixo do painel aberto, e não mais na barra lateral</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>Notices Next to the Tool</b> When you delete a task, a bookmark or a Read Later item, the notice with Undo drops right below the open panel instead of in the sidebar</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Avisos Junto a la Herramienta</b> Al borrar una tarea, un favorito o un elemento de Leer Después, el aviso con Deshacer baja justo debajo del panel abierto, y ya no en la barra lateral</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1277/Savanna-0.1277.zip" length="16573522" type="application/octet-stream" sparkle:edSignature="7FXFNBMiYcH5byB55WFTASRaNSoSgbNZIfZUQqCPGQQPfo+YWlbDeMl1UfbgZfOzAwcXMvFewVTS3k096GUcBg=="/>
+    </item>
+    <item>
       <title>Kite 0.1272</title>
       <pubDate>Tue, 29 Dec 2026 02:15:04 GMT</pubDate>
       <sparkle:channel>beta</sparkle:channel>
