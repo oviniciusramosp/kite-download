@@ -41,8 +41,8 @@
   onScroll();
 
   // Animações ligadas à rolagem: cada [data-p] ganha --p de 0 (entrando por baixo) a 1 (perto do meio da tela).
-  // Os prints começam mostrando a janela inteira e aproximam até a parte que importa. Os balões do pedido à IA
-  // aparecem um a um conforme a conversa sobe. Com "Reduzir movimento", tudo fica no estado final.
+  // Os prints começam mostrando a janela inteira e aproximam até a parte que importa. Com "Reduzir
+  // movimento", tudo fica no estado final.
   const parts = [...document.querySelectorAll('[data-p]')];
   let busy = false;
   const progress = () => {
@@ -53,16 +53,26 @@
       if (r.bottom < -vh || r.top > vh * 2) continue;
       const p = calm.matches ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * .6)));
       el.style.setProperty('--p', p.toFixed(3));
-      if (el.classList.contains('asks')) {
-        const bs = el.querySelectorAll('.bubble');
-        bs.forEach((b, n) => b.classList.toggle('on', p >= (n + 1) / (bs.length + .5)));
-      }
     }
   };
   addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(progress); } }, { passive: true });
   addEventListener('resize', progress);
   calm.addEventListener?.('change', progress);
   progress();
+
+  // Os balões do pedido à IA entram um a um quando a conversa inteira está na tela, cada um depois do tempo de ler o
+  // anterior, e não no ritmo da rolagem. Uma vez só. Com "Reduzir movimento", já estão todos lá.
+  document.querySelectorAll('.asks').forEach(el => {
+    const bs = [...el.querySelectorAll('.bubble')], entra = b => b.classList.add('on');
+    if (calm.matches) return bs.forEach(entra);
+    const vez = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      vez.disconnect();
+      let t = 200;
+      bs.forEach(b => { setTimeout(entra, t, b); t += 700 + b.textContent.split(' ').length * 130; });
+    }, { threshold: .8 });
+    vez.observe(el);
+  });
 
   // Aba do capítulo que está na tela.
   const tabs = [...document.querySelectorAll('nav.tabs .tab')];

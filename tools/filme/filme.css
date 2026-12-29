@@ -24,6 +24,12 @@ html, body { margin: 0; background: #fbfbfd; overflow: hidden; }
 [data-cena=abertura] .dots { display: none; }
 /* Na troca de perfil só o conteúdo desliza: a linha da direita é da barra, não de cada lado. */
 .sv .sbs .sb { border-right: 0; } .sv .sbs::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: rgba(0, 0, 0, .09); }
+/* Na abertura: Estudos na tela, Pessoal entrando pela esquerda e Trabalho pela direita. */
+[data-cena=abertura] .sbs .p1 { transform: translateX(-100%); } [data-cena=abertura] .pes:not(.trab) .sbs .p1, [data-cena=abertura] .trab .sbs .p2 { transform: none; }
+[data-cena=abertura] .pes .sbs .p3 { transform: translateX(100%); }
+[data-cena=abertura] .sbs .p1 .pname, [data-cena=abertura] .pes .sbs .p3 .pname { opacity: 0; } [data-cena=abertura] .pes:not(.trab) .sbs .p1 .pname { opacity: 1; transition-delay: .36s; }
+[data-cena=abertura] .pes { --tint: #4f82ee !important; } [data-cena=abertura] .trab { --tint: #ec8a3c !important; }
+[data-cena=abertura] .apple { transition: opacity .1s; } [data-cena=abertura] .pes .apple { opacity: 0; }
 /* A faixa dos perfis: 240 x 56, com o centro dos pontos onde eles ficam na barra lateral. */
 .faixa { position: absolute; left: 12px; bottom: 39px; width: 240px; height: 56px; z-index: 3; }
 .faixa .pf { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; display: grid; place-items: center; background: var(--c); }

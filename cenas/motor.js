@@ -205,7 +205,9 @@
           var n = c.write(els[0], 0);
           for (i = 1; i <= n; i++) {
             els.forEach(function (e) { c.write(e, i); });
-            await c.rest((p[2] || .045) * 1000);
+            // Letra a letra, no ritmo de quem digita: nunca duas iguais, e um respiro depois do espaço.
+            var ritmo = els[0].dataset.por === 'palavra' ? 1 : .78 + .44 * ((Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1) + (els[0].dataset.texto[i - 1] === ' ' ? .35 : 0);
+            await c.rest((p[2] || .045) * 1000 * ritmo);
           }
           return;
         case 'count':
