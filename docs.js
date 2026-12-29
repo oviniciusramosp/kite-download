@@ -51,7 +51,7 @@
 
   // Trocar de assunto sem recarregar: busca a página do assunto e troca só o conteúdo, o título e o endereço. A barra
   // lateral e a do topo ficam no lugar. Se algo falhar, o navegador abre a página do jeito normal.
-  var base = new URL(document.body.dataset.docs, location.href).pathname, paginas = {}, vez = 0;
+  var base = new URL(document.body.dataset.docs, location.href).pathname, paginas = {}, vez = 0, entrada;
   // O endereço muda sem a página recarregar, então os links que ficam precisam ser absolutos.
   document.querySelectorAll('header a, aside a').forEach(function (a) { if (a.getAttribute('href') !== '#') a.href = a.href; });
   document.querySelectorAll('header img').forEach(function (i) { i.src = i.src; });
@@ -90,7 +90,9 @@
       });
       main.replaceChildren.apply(main, [].slice.call(document.importNode(nova.querySelector('main'), true).childNodes));
       main.classList.remove('entra'); void main.offsetWidth;
-      if (!document.hidden) main.classList.add('entra'); // Numa aba de fundo a animação não anda, e o texto ficaria escondido.
+      main.classList.add('entra');
+      // Numa aba de fundo a animação não anda. O relógio garante que o texto nunca fique escondido.
+      clearTimeout(entrada); entrada = setTimeout(function () { main.classList.remove('entra'); }, 500);
       if (y != null) scrollTo({ top: y, behavior: 'instant' }); else vaiPara(url.hash);
       var titulo = main.querySelector('.t1');
       titulo.tabIndex = -1; titulo.focus({ preventScroll: true });
@@ -98,7 +100,6 @@
       spy();
     });
   }
-  main.addEventListener('animationend', function (e) { if (e.target === main) main.classList.remove('entra'); });
   var atual = location.pathname;
   function linkDe(e) {
     var a = e.target.closest && e.target.closest('a[href]');
