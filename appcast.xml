@@ -5,6 +5,18 @@
     <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
     <language>pt-BR</language>
     <item>
+      <title>Kite 0.1472</title>
+      <pubDate>Thu, 31 Dec 2026 00:20:54 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1472</sparkle:version>
+      <sparkle:shortVersionString>0.1472</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Histórico em Timeline</b> Veja o que estava aberto ao mesmo tempo e volte àquele momento. Em ⌘Y, escolha Timeline, arraste para marcar um período e restaure uma aba ou todas. Guarda 30 dias, a partir de hoje</li><li><b>Aviso de Favorito Repetido</b> Chega de guardar o mesmo site duas vezes. Se a página já está nos Favoritos, o Savanna avisa na hora e mostra em que pasta ela ficou</li><li><b>Salvar Quadro do Vídeo</b> Aquela cena do vídeo vira imagem, sem os controles por cima. Clique nela com o botão direito e escolha Salvar ou Copiar Quadro do Vídeo. Funciona no YouTube também, e com ⌥ o clique abre o menu do site</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>History as a Timeline</b> See what was open at the same time and go back to that moment. In ⌘Y, choose Timeline, drag to mark a period and restore one tab or all of them. It keeps 30 days, starting today</li><li><b>Repeated Bookmark Notice</b> No more saving the same site twice. If the page is already in Bookmarks, Savanna tells you right away and shows which folder it&#x27;s in</li><li><b>Save Video Frame</b> Turn that moment in a video into an image, with no controls in the way. Right-click it and pick Save or Copy Video Frame. It works on YouTube too, and holding ⌥ brings up the site&#x27;s own menu</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Historial en Cronología</b> Mira qué estaba abierto a la vez y vuelve a ese momento. En ⌘Y, elige Cronología, arrastra para marcar un período y restaura una pestaña o todas. Guarda 30 días, a partir de hoy</li><li><b>Aviso de Marcador Repetido</b> Ya no guardarás el mismo sitio dos veces. Si la página ya está en Marcadores, Savanna te avisa al momento y muestra en qué carpeta quedó</li><li><b>Guardar Fotograma del Video</b> Esa escena del video se convierte en imagen, sin los controles encima. Haz clic derecho y elige Guardar o Copiar Fotograma del Video. También sirve en YouTube, y con ⌥ el clic abre el menú del sitio</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1472/Savanna-0.1472.zip" length="22217066" type="application/octet-stream" sparkle:edSignature="xGoN4LC2hp8/CAVuhUc+AUfi21jjeiVwTiHguPHMjZCW/NjzUj30OaP70zP+pzFgWZSb0Vhrcw1Abc7wbqt3Dw=="/>
+    </item>
+    <item>
       <title>Kite 0.1465</title>
       <pubDate>Wed, 30 Dec 2026 19:44:18 GMT</pubDate>
       <sparkle:channel>beta</sparkle:channel>
