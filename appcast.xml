@@ -5,6 +5,18 @@
     <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
     <language>pt-BR</language>
     <item>
+      <title>Kite 0.1543</title>
+      <pubDate>Fri, 01 Jan 2027 19:58:21 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1543</sparkle:version>
+      <sparkle:shortVersionString>0.1543</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Perfis na Sua Ordem</b> O perfil que você mais usa merece o primeiro lugar. Arraste os pontos embaixo da barra lateral até ficarem do seu jeito. O menu Perfis e a troca pelo teclado seguem a mesma ordem</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>Profiles in Your Order</b> The profile you use most deserves the first spot. Drag the dots below the sidebar until they&#x27;re how you like them. The Profiles menu and keyboard switching follow the same order</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Perfiles en Tu Orden</b> El perfil que más usas merece el primer lugar. Arrastra los puntos debajo de la barra lateral hasta dejarlos a tu gusto. El menú Perfiles y el cambio con el teclado siguen el mismo orden</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1543/Savanna-0.1543.zip" length="22383310" type="application/octet-stream" sparkle:edSignature="VlLQappCJEDpA7vbHtsd1QuDOD+OZ2h4imVeP9qC102nqxBtIhqcCGjrQFan2k9RhCGl2IBOl1wme/VPOYk5Bw=="/>
+    </item>
+    <item>
       <title>Kite 0.1501</title>
       <pubDate>Thu, 31 Dec 2026 07:44:49 GMT</pubDate>
       <sparkle:channel>beta</sparkle:channel>
