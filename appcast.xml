@@ -5,6 +5,18 @@
     <link>https://raw.githubusercontent.com/oviniciusramosp/kite-download/main/appcast.xml</link>
     <language>pt-BR</language>
     <item>
+      <title>Kite 0.1580</title>
+      <pubDate>Sat, 02 Jan 2027 04:27:06 GMT</pubDate>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:version>1580</sparkle:version>
+      <sparkle:shortVersionString>0.1580</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="pt-BR"><![CDATA[<ul><li><b>Aviso Quando o Produto Voltar</b> Produto esgotado também entra no Comprar Depois. O Savanna olha a loja a cada 3 horas e manda uma notificação quando ele volta. Você não precisa ficar abrindo a página para ver</li><li><b>Mostre Onde Está o Preço</b> Quando o Savanna não acha o preço de um produto, clique nele na própria página. Ele guarda o lugar e avisa se baixar. Se preferir, digite o valor e ele fica fixo</li><li><b>Músicas em MP3</b> Leve uma faixa do YouTube Music para ouvir sem internet. Abra a música e clique em Baixar Áudio na barra do topo. Num álbum ou playlist, marque as faixas que quer. O arquivo já vem com artista e capa</li></ul>]]></description>
+      <description xml:lang="en"><![CDATA[<ul><li><b>Know When It&#x27;s Back in Stock</b> Sold-out products can go in Buy Later too. Savanna looks at the store every 3 hours and sends a notification when yours is back. No need to keep opening the page to check</li><li><b>Show Where the Price Is</b> When Savanna can&#x27;t find a product&#x27;s price, click it right on the page. It remembers the spot and tells you if the price drops. You can also type the amount, and it stays fixed</li><li><b>Music as MP3</b> Take a YouTube Music track with you to play offline. Open the song and click Download Audio in the top bar. On an album or playlist, check the tracks you want. Files come with the artist and cover</li></ul>]]></description>
+      <description xml:lang="es"><![CDATA[<ul><li><b>Aviso Cuando Vuelva el Producto</b> Un producto agotado también entra en Comprar Después. Savanna mira la tienda cada 3 horas y manda una notificación cuando vuelve. No hace falta abrir la página a cada rato</li><li><b>Muestra Dónde Está el Precio</b> Cuando Savanna no encuentra el precio de un producto, haz clic en él en la misma página. Recuerda el lugar y avisa si baja. También puedes escribir el valor, y queda fijo</li><li><b>Música en MP3</b> Llévate una canción de YouTube Music para oírla sin internet. Ábrela y haz clic en Descargar Audio en la barra superior. En un álbum o lista, marca las canciones que quieras. El archivo trae artista y portada</li></ul>]]></description>
+      <enclosure url="https://github.com/oviniciusramosp/kite-download/releases/download/v0.1580/Savanna-0.1580.zip" length="22525732" type="application/octet-stream" sparkle:edSignature="nDFUUcfs4GHuiY0xizr9GFCfh/I/PlL9aP4nrsBo6aJUDK7RgsDZHwI3aA+nDHPzfl7RKGIaiLJ2cXt5Br0kBw=="/>
+    </item>
+    <item>
       <title>Kite 0.1543</title>
       <pubDate>Fri, 01 Jan 2027 19:58:21 GMT</pubDate>
       <sparkle:channel>beta</sparkle:channel>
